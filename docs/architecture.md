@@ -10,11 +10,15 @@
 ## Tech Stack
 - **Frontend framework:** **React** (confirmed) — best fit for the app's complexity (daily unlock logic, progress tracking, role-based views) and strongest Capacitor pairing + Claude Code proficiency
 - **Build tool:** **Vite** (confirmed) — standard modern pairing with React, fast dev server, clean handoff to `npx cap sync`
-- **Styling:** Design direction established (see `/design/mockup.html`):
-  - Dark theme — bg `#141312`, raised surfaces `#1c1a18`/`#211f1c`, text `#f6f3ee`
-  - Brand accent: orange `#f2711f` (with darker variant `#c65102`), matching the Point 1 logo
-  - Status colors: green `#4ac47a` (complete/success), amber `#e0a736` (in-progress)
-  - Typography: **Barlow Condensed** (display/headings) + **Barlow** (body), via Google Fonts
+- **Styling:** landing-v2 direction for the whole app (approved 2026-12-15; see `/design/landing-v2/`). Replaces the dark `/design/mockup.html` palette:
+  - Ground `#F3F0EA` (warm off-white), cards `#FFFFFF`, sand band `#E9E4DB`, hairlines `#E2DBD0`
+  - Ink `#1D1D1B` (text and dark bands — matches the logo background), dark surfaces `#2A2926`, dark hairline `#3A3833`
+  - Muted text `#5E5850` on light, `#B5ADA2` / `#CFC8BD` on dark
+  - Brand orange `#F2711F` — **fills only** (buttons, offer bar, women-only band) with ink text on it; for orange *text* on light backgrounds use `#A84A0E` (passes AA)
+  - Status pills: New `#8A3A06` on `#FDE3D2`, Joined/Live `#1F6B3A` on `#DDF1E4`, neutral `#5E5850` on `#ECE8E2`
+  - Typography (English): **Archivo** (display — heavy, slightly expanded, uppercase) + **Inter** (body). Arabic: **Cairo** (display) + **IBM Plex Sans Arabic** (body), no uppercase or letter-spacing. All via Google Fonts
+  - Shape: cards 20–24px radius, buttons fully rounded (pill), inputs 10–12px; minimum 44px touch targets
+  - Bilingual: Arabic (RTL) and English (LTR); CSS logical properties only; copy in translation files
 - **Backend:** **Supabase** (confirmed) — Postgres-based, fits the app's relational data (Challenge → Days → Workouts/Nutrition, Customer → DailyLogs) far better than a NoSQL alternative; built-in auth with role support covers the customer/coach split; auto-generated APIs reduce custom backend work
 - **Database:** **Postgres, via Supabase**
 - **Push notifications (future, if needed):** Supabase has no native push service — would require a Postgres trigger → Edge Function → Firebase Cloud Messaging/APNs pipeline. Not needed for v1; revisit if daily reminders become a priority feature.
@@ -168,12 +172,13 @@ Folder structure mirrors the three user flows directly:
 ```
 src/
   routes/
-    public/     — marketing site, no auth (Home, ChallengeList, CaseStudies, Team, Login)
+    public/     — marketing site, no auth (Home landing page, Login); available in ar + en
     customer/   — logged-in customer flow (Today, DayDetail, Workout, Nutrition, Progress, Achievements, Profile)
-    admin/      — coach/admin panel (Customers, Challenges, Workouts, Nutrition, Leads)
+    admin/      — coach/admin panel (Leads, Offers, Memberships, Hours & contact, Coaches, Transformations; later Customers, Challenges, Workouts, Nutrition)
   components/   — shared, reusable UI
   layouts/      — per-flow page shells (PublicLayout, CustomerLayout, AdminLayout)
-  theme/        — design tokens as real CSS/JS, extracted from /design/mockup.html
+  theme/        — design tokens as real CSS/JS (landing-v2 palette and type above)
+  i18n/         — translation files (ar, en); no copy hardcoded in components
   lib/          — API clients, auth helpers, utilities
   hooks/        — custom React hooks
 ```
@@ -310,9 +315,17 @@ The leads form is a public, unauthenticated endpoint — these get spammed.
 | 2026-09-09 | Accessibility target WCAG 2.1 AA, 44px touch targets | Mobile app used mid-workout with imprecise taps; far cheaper to build in than retrofit. Brand orange needs a contrast check for body text. |
 | 2026-09-09 | Leads form: honeypot + server-side Zod validation, Turnstile if needed | Public unauthenticated endpoints get spammed; client-side validation is UX, never a security control |
 | 2026-09-09 | Committed seed data (`supabase/seed.sql`) | Fresh environments otherwise start empty, making mid-challenge screens (day 12, streaks) untestable |
+| 2026-12-11 | Build order: frontend locally first (public site, then admin panel) on mock data; Supabase setup after | Lets the design and flows be reviewed before backend work. All mock data sits behind the same TanStack Query fetch functions the real app will use, so switching to Supabase replaces the data source, not the screens. Admin edits do not persist until Supabase is connected. |
+| 2026-12-11 | Public site is gym-first; WhatsApp is the primary call to action, with a floating WhatsApp button on public pages | The landing page markets the studio as a whole; challenges are one offering, shown as "coming soon" until the challenge flow ships |
+| 2026-12-12 | Memberships shown on the public site as a preview only: 3-month and 1-year packages with one "starting from 3,000 EGP" figure; details on WhatsApp | Gives visitors a sense of cost without publishing a full price list that needs updating with every change; no payment layer implied |
+| 2026-12-15 | Public site is bilingual, Arabic (RTL) and English (LTR) — proposed | Most of the gym's audience reads Arabic. Building RTL in from the start is far cheaper than retrofitting: use CSS logical properties (`margin-inline-start`, not `margin-left`), set `dir` per language, mirror directional icons, keep phone inputs LTR, and keep all copy in translation files rather than in components (i18n library to be chosen, e.g. react-i18next). Arabic needs its own fonts (e.g. Cairo + IBM Plex Sans Arabic) and no letter-spacing or uppercase styling. |
+| 2026-12-11 | Keep the call-back leads form alongside WhatsApp | WhatsApp chats can't reach the admin leads list; the form keeps lead capture in the product, with the existing honeypot + server-side Zod rules |
+| 2026-12-15 | Approved: the landing-v2 visual direction (light warm ground, near-black, logo orange; Archivo + Inter, Cairo + IBM Plex Sans Arabic) applies to the **whole app** — public site, admin panel and member screens — replacing the dark `/design/mockup.html` look | One look across all three flows is cheaper to build and maintain; the admin panel is already designed in it. Member screens will be redesigned in this style when that feature starts, using the old mockup for structure only |
 
 ## Design Reference
-Full design direction and screen mockups: `/design/mockup.html`. Covers foundations (color/type tokens), public homepage, and member + coach/admin screen flows:
+**Current:** `/design/landing-v2/` — exported screens of the landing page (English + Arabic, desktop + phone) and the admin panel (leads on desktop + phone, offers builder). Live canvas: https://claude.ai/artifact/77K6hC1JmYQwwCn2YtJ6iv
+
+**Earlier (superseded for visual style):** `/design/mockup.html` — still the reference for the member flow's screen list and structure. Covers:
 - **Public:** Hero & CTA, Challenge list (card gallery), Log in
 - **Member:** Today, Day detail, Workout overview, Video & movement, Workout complete, Today's meals, Meal breakdown, Daily check-in, Progress, Achievements, Profile
 - **Coach/admin:** Customers, Challenges, Workouts, Nutrition, Leads

@@ -6,10 +6,21 @@ A mobile-responsive gym web app, built as a webview-wrapped web app (Capacitor, 
 ## User Flows
 
 ### 1. Public / Marketing Site (no login required)
-- Landing page with case studies and top transformations
-- Team section
-- Basic leads capture form
-- Entry point into the challenge section, with login/register flow
+The landing page presents **the gym first**, with challenges as one of its offerings (decided 2026-12-11).
+- Hero with the studio's main call to action: **contact on WhatsApp**
+- Services as a compact "I'm interested in" strip overlapping the bottom of the hero: personal training, gym membership, classes, nutrition plans, women-only hours. Each is an icon + name tile that routes the visitor: a WhatsApp chat with a prefilled message naming the service, or a jump to the matching section. No descriptions. Challenges are left out of the strip and keep their own "coming soon" section
+- Section order (decided 2026-12-12, for conversion): hero → services → transformations → memberships → women-only hours → coaches → visit us + call-back form → challenges (coming soon) → footer
+- **Women-only hours:** a dedicated section showing the weekly days and times the studio is reserved for women, with its own WhatsApp call to action; also shown in the hero and the opening-hours block
+- **Bilingual: Arabic (RTL) and English (LTR).** Every public page exists in both languages, with Egyptian Arabic copy matching the gym's own voice (friendly, colloquial). Prefilled WhatsApp messages follow the page language. Open: which language is the default, and where the language switcher sits
+- **Offers** (shown only while an offer is running; optional live countdown to the end date, e.g. "ends in 16d 04:12:36", in the top bar and the Offers section; when several offers are live, the top bar shows the one ending soonest and the section lists each): a slim bar at the top of the page linking to an Offers section placed right before Memberships. The section shows the offer name, end date, the offer price against the regular price for each plan (1 month 2,500 · 3 months 6,000 · 1 year 10,000 EGP), any bonus (e.g. free months when 2+ people join together), the terms, and a WhatsApp button with a prefilled message. Hidden entirely when no offer is active, so an expired offer never stays on the site
+- **Memberships:** a short preview of the two packages (3 months, 1 year) with what each includes and a single "starting from 3,000 EGP" figure. Each plan's details and current offers are handled on WhatsApp. This is display only: no online payment (see the open payment/subscription question)
+- Challenges section — shown as **"coming soon"** with a "notify me on WhatsApp" action until the challenge flow launches
+- Transformations (before/after case studies) — dummy content until real photos with written member consent are available
+- Team / coaches section
+- Visit us: address, opening hours, women-only hours, phone, map and directions
+- **Leads capture:** a "request a call back" form (name, phone, interest) whose submissions go to the admin panel's leads list. Interest options: 3-month membership, 1-year membership, personal training, classes, nutrition plan, women-only hours, challenges
+- **Floating WhatsApp button** on every public page, always visible while scrolling
+- Footer (no separate closing call-to-action section; the floating WhatsApp button covers it) with member log-in entry point (login/register flow for the challenge section) and social links
 
 ### 2. Customer Flow (logged in)
 - Daily challenge tracking (e.g. 30-day format) — customer logs daily achievement
@@ -21,7 +32,9 @@ A mobile-responsive gym web app, built as a webview-wrapped web app (Capacitor, 
 ### 3. Admin/Coach Flow
 - Manage challenges, workout schedules, nutrition plans, and video links
 - Manage/view customer progress
-- Manage leads captured from the public form
+- **Leads:** list of call-back requests with a simple status pipeline (New → Contacted → Joined / Not interested), a note per lead, one-tap Call and WhatsApp, filters by status, search, and a few headline counts (new this week, waiting for a call, joined this month, top interest). Each lead shows its selected interest and which site language it came from
+- **Website content (decided 2026-12-15):** offers (several can run or be scheduled at once, each with start/end dates; the site shows and hides them automatically. A flexible builder per offer: choose which plans are included, and per plan a new price, a % off or no discount, plus optional bonus months that can be limited to 2+ people joining together; a live preview shows the result; offers can be duplicated), memberships & prices (plans, regular prices, the "starting from" figure, what every membership includes), hours & contact (opening hours, women-only times, address, phone, WhatsApp number), coaches, and transformations. Every text field is entered in English and Arabic side by side. The services strip stays fixed in code for v1
+- Admin panel UI is available in English and Arabic (switch in the header) and works on both desktop and phone
 - Manage team/case study content shown on the public site
 
 ## Design Priority
@@ -48,6 +61,10 @@ Must be genuinely user-friendly — this is a consumer-facing fitness product, n
 - **Content authoring burden.** A 30-day challenge is 30 days × workouts × movements × nutrition plans. Entering each day manually is punishing for a coach. Needs a duplication/templating mechanism (copy a previous challenge, copy a day, reusable movement library) — otherwise the admin panel is technically complete but practically unusable.
 - **Enrollment path.** Does a customer self-enroll from the public challenge list, or does a coach assign/approve them? Affects both the public flow and the enrollment data model.
 - **Coach vs admin.** This doc treats them as one flow. Are they genuinely one role, or two with different permissions (e.g. a coach sees only their own customers; an admin manages team/case-study content and all customers)? Affects the role enum and every RLS policy.
+
+### Surfaced during landing-page design (2026-12-11)
+- **Resolved 2026-12-15:** studio info, memberships and offers are admin-editable (see Admin/Coach Flow).
+- **WhatsApp leads.** Conversations started on WhatsApp do not reach the admin leads list. Is that acceptable, or should coaches log WhatsApp leads manually in the panel?
 
 ## Assets
 - Gym logo — [to be added to project knowledge base separately]
