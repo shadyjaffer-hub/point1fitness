@@ -37,7 +37,7 @@ Rule of thumb: local UI state → React `useState`. Anything that comes from or 
 ## High-Level System Structure
 
 ### Public Site
-- Static/marketing pages (landing, case studies, team, leads form)
+- Gym-first landing page in Arabic and English (offers, memberships, women-only hours, transformations, coaches, visit us, call-back form, challenges teaser); content read from admin-managed data
 - No auth required
 - Leads form submits to backend for admin visibility
 
@@ -53,8 +53,8 @@ Rule of thumb: local UI state → React `useState`. Anything that comes from or 
 - Challenge management (create/edit challenge structure, days, content)
 - Workout + nutrition content management per challenge day
 - Customer progress visibility
-- Leads management
-- Team/case study content management
+- Leads management (status pipeline, notes, call/WhatsApp)
+- Website content management: offers, memberships & prices, hours & contact, coaches, transformations — every text field in Arabic and English
 
 ## Data Model
 
@@ -108,9 +108,10 @@ Covers everything structurally certain. The two relationships that genuinely dep
 - `profile_id` (FK), `type`, `earned_at`, `enrollment_id` (**nullable**)
 - **Open:** nullable `enrollment_id` deliberately supports both answers to the loyalty question — populated if achievements are per-challenge, left null if they're lifetime/cross-challenge. Costs nothing to keep both doors open.
 
-**`leads`** — public form submissions
-- `name`, `email`, `phone`, `message`, `source`, `status` (`new` | `contacted` | `converted`)
-- Insert-only for anonymous users via RLS; readable only by coach/admin
+**`leads`** — call-back requests from the public form
+- `name`, `phone`, `interest` (one of the form's options, e.g. `membership_3m`, `membership_1y`, `personal_training`, `classes`, `nutrition`, `women_only`, `challenges`), `locale` (`ar` | `en` — the site language the lead came from), `source` (e.g. `callback_form`), `note` (coach-written), `status` (`new` | `contacted` | `joined` | `not_interested`)
+- `email` and `message` dropped: the call-back form asks only for name, phone and interest
+- Insert-only for anonymous users via RLS (status, note and other admin fields not settable on insert); readable and updatable only by coach/admin
 
 **`team_members`** and **`case_studies`** — public marketing content managed from the admin panel
 - Both: `title`/`name`, `body`/`bio`, `image_url`, `order_index`, `published` (boolean)
@@ -255,7 +256,7 @@ Target: **WCAG 2.1 AA**. Cheaper to build in than to retrofit.
 - Semantic HTML, proper heading hierarchy, labelled form inputs
 - Full keyboard navigability and visible focus states
 - Meaningful `alt` text on images; captions/transcripts considered for movement videos
-- **Action item:** verify the brand orange `#f2711f` against the dark background `#141312` for contrast. It likely passes for large display text but **may fail AA for body text** — if so, define a lighter accent variant for small text rather than compromising the brand colour on headings.
+- **Brand orange contrast (resolved 2026-12-15 with the landing-v2 palette):** orange `#F2711F` is used only as a fill, with ink `#1D1D1B` text on it; orange text on light backgrounds uses `#A84A0E`, which passes AA. Muted text on dark uses `#B5ADA2` or lighter.
 - Respect `prefers-reduced-motion`
 
 ## Abuse Protection
@@ -312,13 +313,13 @@ The leads form is a public, unauthenticated endpoint — these get spammed.
 | 2026-09-09 | Scheduled pg_dump backups now; paid Supabase tier as a launch prerequisite | Free-tier backup coverage is insufficient for data as trust-critical as a customer's 30-day streak |
 | 2026-09-09 | PostHog (free) for analytics, drop-off day as key metric | Engagement is the product premise; funnel/retention analysis matters more than page views |
 | 2026-09-09 | Lazy-load YouTube iframes until clicked | Highest-impact single performance win — a workout page would otherwise load one full player per movement on mobile |
-| 2026-09-09 | Accessibility target WCAG 2.1 AA, 44px touch targets | Mobile app used mid-workout with imprecise taps; far cheaper to build in than retrofit. Brand orange needs a contrast check for body text. |
+| 2026-09-09 | Accessibility target WCAG 2.1 AA, 44px touch targets | Mobile app used mid-workout with imprecise taps; far cheaper to build in than retrofit. (Brand orange contrast later resolved by the landing-v2 palette — see Accessibility.) |
 | 2026-09-09 | Leads form: honeypot + server-side Zod validation, Turnstile if needed | Public unauthenticated endpoints get spammed; client-side validation is UX, never a security control |
 | 2026-09-09 | Committed seed data (`supabase/seed.sql`) | Fresh environments otherwise start empty, making mid-challenge screens (day 12, streaks) untestable |
 | 2026-12-11 | Build order: frontend locally first (public site, then admin panel) on mock data; Supabase setup after | Lets the design and flows be reviewed before backend work. All mock data sits behind the same TanStack Query fetch functions the real app will use, so switching to Supabase replaces the data source, not the screens. Admin edits do not persist until Supabase is connected. |
 | 2026-12-11 | Public site is gym-first; WhatsApp is the primary call to action, with a floating WhatsApp button on public pages | The landing page markets the studio as a whole; challenges are one offering, shown as "coming soon" until the challenge flow ships |
 | 2026-12-12 | Memberships shown on the public site as a preview only: 3-month and 1-year packages with one "starting from 3,000 EGP" figure; details on WhatsApp | Gives visitors a sense of cost without publishing a full price list that needs updating with every change; no payment layer implied |
-| 2026-12-15 | Public site is bilingual, Arabic (RTL) and English (LTR) — proposed | Most of the gym's audience reads Arabic. Building RTL in from the start is far cheaper than retrofitting: use CSS logical properties (`margin-inline-start`, not `margin-left`), set `dir` per language, mirror directional icons, keep phone inputs LTR, and keep all copy in translation files rather than in components (i18n library to be chosen, e.g. react-i18next). Arabic needs its own fonts (e.g. Cairo + IBM Plex Sans Arabic) and no letter-spacing or uppercase styling. |
+| 2026-12-15 | Public site and admin panel are bilingual, Arabic (RTL) and English (LTR) — approved | Most of the gym's audience reads Arabic. Building RTL in from the start is far cheaper than retrofitting: use CSS logical properties (`margin-inline-start`, not `margin-left`), set `dir` per language, mirror directional icons, keep phone inputs LTR, and keep all copy in translation files rather than in components (i18n library to be chosen, e.g. react-i18next). Arabic needs its own fonts (e.g. Cairo + IBM Plex Sans Arabic) and no letter-spacing or uppercase styling. |
 | 2026-12-11 | Keep the call-back leads form alongside WhatsApp | WhatsApp chats can't reach the admin leads list; the form keeps lead capture in the product, with the existing honeypot + server-side Zod rules |
 | 2026-12-15 | Approved: the landing-v2 visual direction (light warm ground, near-black, logo orange; Archivo + Inter, Cairo + IBM Plex Sans Arabic) applies to the **whole app** — public site, admin panel and member screens — replacing the dark `/design/mockup.html` look | One look across all three flows is cheaper to build and maintain; the admin panel is already designed in it. Member screens will be redesigned in this style when that feature starts, using the old mockup for structure only |
 
