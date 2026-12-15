@@ -6,7 +6,8 @@ A mobile-responsive gym web app for Point 1 Fitness, acting as a tool for coache
 ## Reference docs — read these for full detail
 - Full scope: `/docs/scope.md`
 - Full architecture: `/docs/architecture.md`
-- Design direction & screen mockups: `/design/mockup.html`
+- Design (current): `/design/landing-v2/` — landing page (EN + AR, desktop + phone) and admin panel screens. Live design canvas: https://claude.ai/artifact/77K6hC1JmYQwwCn2YtJ6iv
+- Earlier dark mockup: `/design/mockup.html` — **superseded for visual style**; still a reference for the member flow's screen list and structure only
 - Code review checklist: `/docs/code-review-checklist.md`
 
 Don't duplicate their content here — read them when you need the detail. This file only holds the facts that should apply to every session by default.
@@ -15,12 +16,14 @@ Don't duplicate their content here — read them when you need the detail. This 
 - Not native — never suggest native iOS/Android code. Native tooling (Xcode/Android Studio) is only touched for the final build/sign/publish step via Capacitor.
 - Three user flows: public marketing site (no login), customer flow (logged in), admin/coach flow (logged in, separate role)
 - Daily challenge content unlocks **server-side**, gated by date/day-count — not just hidden in the UI
-- Design tokens are already established (dark theme, orange brand accent `#f2711f`, Barlow Condensed/Barlow typefaces) — see `/design/mockup.html` and `/docs/architecture.md` for the full palette. Follow this direction rather than introducing a new visual style.
+- The visual style is the **landing-v2 direction** for the whole app (public site, admin panel and member screens): light warm ground, near-black, logo orange; Archivo + Inter for English, Cairo + IBM Plex Sans Arabic for Arabic. Tokens are in `/docs/architecture.md` (Styling). Follow it rather than the old dark mockup or a new style. Member screens have not been redesigned in it yet — design them in this style, using `/design/mockup.html` only for structure.
+- The public site and admin panel are **bilingual: Arabic (RTL) and English (LTR)**. All copy lives in translation files, never hardcoded in components. Use CSS logical properties (`margin-inline-start`, not `margin-left`), set `dir` per language, mirror directional icons, and never use letter-spacing or uppercase on Arabic text.
 
 ## Current build state
 - Architecture is fully decided (see `/docs/architecture.md` decisions log) — stack: React + Vite + Capacitor + Supabase + YouTube video embeds
 - No production app code written yet — this is the scaffolding starting point
-- Design prototype exists: `/design/mockup.html` (static HTML/CSS design direction + screen gallery, not production code)
+- Design references: `/design/landing-v2/` (current) and `/design/mockup.html` (old dark direction, member-flow structure only). Neither is production code.
+- Build order: frontend first on mock data (public site, then admin panel), Supabase after — see the 2026-12-11 decision log entry
 
 ## Open questions — do not silently assume answers
 - Can a customer join multiple challenges simultaneously, or one at a time?
@@ -53,4 +56,4 @@ These come from `/docs/architecture.md` and apply to every session. Do not devia
 - Propose options with tradeoffs before implementing anything architecturally significant
 - Keep `/docs/architecture.md`'s Key Architectural Decisions Log updated when a real decision gets made (date + rationale)
 - Favor simplicity and clarity — this is a consumer-facing fitness product, not an internal tool
-- Don't modify `/design/mockup.html` — treat it as a reference, not a file to build on top of directly
+- Don't modify `/design/mockup.html` or `/design/landing-v2/` — treat them as references, not files to build on top of directly
