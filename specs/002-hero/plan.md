@@ -1,0 +1,104 @@
+# Implementation Plan: Hero
+
+**Branch**: `feature/002-hero` | **Date**: 2026-12-21 | **Spec**: [spec.md](./spec.md)
+
+## Summary
+
+Add the landing page's first section: a dark band right under the 001 header, with an orange eyebrow (dummy area), the page's `h1` headline, an intro line, a primary WhatsApp pill (general message) and an outlined "See memberships" pill. Until 006 registers a `memberships` section, that pill opens WhatsApp about memberships; afterwards it links to `#memberships`. Below the buttons, two hours lines (opening hours, women-only sessions) are built from gym-info data. Beside the text on desktop and below it on phones is a free-licence stock gym photo. Gym info gains closed days and a women-only sessions list, and the mock data gets the studio's real hours. A pure time describer plus `hours.*` translation keys produce the colloquial Arabic times from the design ("1 الضهر", "11 بالليل"). 007 and 009 will reuse that formatting.
+
+## Technical Context
+
+**Language/Version**: TypeScript ~6.0, React 19, Node ≥ 24
+
+**Primary Dependencies**: React Router 8, TanStack Query 5, react-i18next 18, Zod 4 (all installed; no new dependencies). ImageMagick is used once, offline, to resize the photo.
+
+**Storage**: Mock JSON `src/lib/mock/gym.json` via `src/lib/api/gym.ts` → `useGymInfo` (existing)
+
+**Testing**: Vitest + Testing Library (jsdom)
+
+**Target Platform**: Mobile and desktop browsers (iOS 15+, Android 10+, evergreen); later the Capacitor webview
+
+**Project Type**: Single-page web app (`src/`)
+
+**Performance Goals**: Interactive within ~3 s on a mid-range Android over 4G. The photo is the only new network weight (≤ ~200 kB per size, responsive `srcset`), loads without blocking text, and has reserved space.
+
+**Constraints**: CSS logical properties only; all copy in translation files; no hardcoded hours; 44×44 px targets; WCAG 2.1 AA on the dark band; no letter-spacing or uppercase for Arabic
+
+**Scale/Scope**: 1 section, 3 small components, 1 hook, 1 pure helper, 1 schema change, mock data update
+
+## Constitution Check
+
+*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+
+Read fresh from `CLAUDE.md`: "Non-negotiable technical rules" and "Branching & code review".
+
+| Rule | Status | Notes |
+|---|---|---|
+| Day-unlock computed server-side | N/A | No challenge content |
+| Timestamps `timestamptz` UTC | N/A | Opening times are wall-clock `HH:MM` in the studio's local time, not timestamps. No instants are stored |
+| RLS on every table | N/A | No tables (mock data). The admin-edited hours record will need RLS when it moves to Supabase |
+| Schema changes via migrations | N/A | No database changes; Zod schema only |
+| Soft deletes | N/A | No deletes |
+| Shared Zod schemas in `lib/`, server-side enforcement | Pass | Closed entries and women-only sessions are defined in `src/lib/schemas/gym.ts`. Server-side enforcement comes with Supabase |
+| Server state via TanStack Query | Pass | Hours read through `useGymInfo`; no `useEffect` fetching; no new state library |
+| YouTube lazy-loaded | N/A | No video |
+| Tests for unlock/streak/achievements/RLS | N/A | None touched. Tests are still added for the schema, time describer, hours text and the button modes, because 007 and 009 reuse them |
+| Never log secrets/personal data | Pass | Nothing logged |
+| Own branch; checklist review before merge | Pass | `feature/002-hero`; `docs/code-review-checklist.md` at review |
+| Feature scope only | Pass | Doesn't touch the strip (003), offer bar (005), Memberships (006) or admin |
+
+**Result**: Pass, no violations. Re-checked after Phase 1 design: unchanged.
+
+## Project Structure
+
+### Documentation (this feature)
+
+```text
+specs/002-hero/
+├── plan.md
+├── research.md
+├── data-model.md
+├── quickstart.md
+├── contracts/
+│   ├── hours.md
+│   └── see-memberships.md
+├── design/
+├── checklists/requirements.md
+└── tasks.md             # /speckit-tasks
+```
+
+### Source Code (repository root)
+
+```text
+src/
+├── routes/public/
+│   ├── HomePage.tsx                     # renders <Hero /> first
+│   └── hero/
+│       ├── Hero.tsx (+ Hero.module.css)         # new: band, copy, buttons, hours, photo
+│       ├── HeroHours.tsx                         # new: opening + women-only lines
+│       ├── SeeMembershipsButton.tsx              # new: WhatsApp until 'memberships' is registered, then #memberships
+│       └── *.test.tsx
+├── components/
+│   └── WhatsAppButton.tsx (+ .module.css)        # extended: 'hero' variant
+├── hooks/
+│   └── useHoursText.ts (+ .test.tsx)             # new: language-bound hours formatters
+├── lib/
+│   ├── hours.ts (+ .test.ts)                     # new: pure describeTime()
+│   ├── schemas/gym.ts (+ gym.test.ts)            # changed: closed entries, womenOnlyHours
+│   └── mock/gym.json                             # real hours + women-only sessions
+├── assets/photos/
+│   ├── hero-gym-800.jpg, hero-gym-1400.jpg       # new: stock photo, resized
+│   └── README.md                                 # source, author, licence, date
+└── i18n/{ar,en}/common.json                      # hero.*, hours.* keys
+```
+
+**Structure Decision**: Single web app in `src/`, following 001. Each landing section gets a folder under `src/routes/public/`, starting with `hero/`. Hours formatting goes in `src/lib/` and `src/hooks/` because 007 and 009 will reuse it.
+
+## Dependencies and risks
+
+- **Stock photo download**: `images.unsplash.com` and `images.pexels.com` aren't on this session's network allowlist. Before or during implement, either the user adds the chosen photo, or the user allows one of those hosts. Everything else can be built without it, because the panel already handles a missing image.
+- **Arabic time words** (research §3) are a copy choice. The studio can reword them in the translation files.
+
+## Complexity Tracking
+
+No violations.
