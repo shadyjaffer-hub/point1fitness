@@ -17,6 +17,7 @@
 - Q: Where should the language switch sit? → A: In the header, next to the WhatsApp button, on every screen size.
 - Q: On phones, should the header menu wrap or fold into a menu button? → A: Fold behind a menu button; logo, WhatsApp button and language switch stay visible.
 - Q: Before sections exist, should menus show all items or only those whose section exists? → A: Only items whose section exists; menus are empty until later features add sections; tests use test-only sections.
+- Q: If the studio has no profile on a social network, what does the footer do? → A: Hide that link; only networks with a profile appear.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -109,7 +110,7 @@ The header shows the logo and a menu of the page's sections. Tapping a menu item
 **Footer**
 
 - **FR-009**: Every public page MUST show a footer with the logo, the section links, a "Member log in" link to the member log-in page, links to the studio's Instagram, Facebook and TikTok, and a copyright line.
-- **FR-010**: Social links MUST open in a new tab.
+- **FR-010**: Social links MUST open in a new tab. A social network with no profile set MUST NOT be shown; if none are set, the social links group is hidden.
 
 **Floating WhatsApp button**
 
