@@ -31,6 +31,7 @@ Decided upfront so they aren't picked ad hoc mid-feature, which is how codebases
 - **React Router** — routing across the three flows (public / customer / admin), with route guards enforcing role access
 - **TanStack Query** — all server state (fetching, caching, refetching, optimistic updates) against Supabase. Prevents hand-rolled `useEffect` + loading/error state scattered across every screen.
 - **React Hook Form + Zod** — forms and validation. Zod schemas live in `lib/` and are shared between client-side validation and server-side checks, so a rule is defined once rather than duplicated and drifting.
+- **react-i18next** (with i18next) — translations for Arabic and English. One JSON file per language per namespace in `src/i18n/<lang>/`; keys are type-checked, and a key missing from Arabic fails the build.
 
 Rule of thumb: local UI state → React `useState`. Anything that comes from or goes to the database → TanStack Query. No global state library (Redux/Zustand) unless a concrete need appears — the two categories above cover this app.
 
@@ -181,6 +182,9 @@ src/
   theme/        — design tokens as real CSS/JS (landing-v2 palette and type above)
   i18n/         — translation files (ar, en); no copy hardcoded in components
   lib/          — API clients, auth helpers, utilities
+    schemas/    — shared Zod schemas
+    api/        — data fetch functions used by TanStack Query (mock now, Supabase later)
+    mock/       — dummy JSON read only through lib/api/ until Supabase is connected
   hooks/        — custom React hooks
 ```
 `ios/` and `android/` are Capacitor-generated — not hand-edited directly.
@@ -196,8 +200,8 @@ src/
 - Concrete variables TBD until backend/auth/video hosting are decided
 
 ## CI
-- Minimal for now: GitHub Actions workflow running `npm install && npm run build` on every push — just catches broken builds
-- Revisit (tests, deployment) once real code and a test suite exist — not urgent pre-build
+- GitHub Actions (`.github/workflows/ci.yml`) on every push and pull request: `npm ci`, `npm run lint` (ESLint), `npm run build` (type-check + Vite build), `npm test` (Vitest). Node version comes from `.nvmrc`
+- Revisit deployment once hosting is confirmed
 
 ## Branching & Version Control Strategy
 - **Trunk-based + feature branches:** `main` stays always-deployable; every feature or fix gets its own branch, merged via PR
@@ -322,6 +326,11 @@ The leads form is a public, unauthenticated endpoint — these get spammed.
 | 2026-12-15 | Public site and admin panel are bilingual, Arabic (RTL) and English (LTR) — approved | Most of the gym's audience reads Arabic. Building RTL in from the start is far cheaper than retrofitting: use CSS logical properties (`margin-inline-start`, not `margin-left`), set `dir` per language, mirror directional icons, keep phone inputs LTR, and keep all copy in translation files rather than in components (i18n library to be chosen, e.g. react-i18next). Arabic needs its own fonts (e.g. Cairo + IBM Plex Sans Arabic) and no letter-spacing or uppercase styling. |
 | 2026-12-11 | Keep the call-back leads form alongside WhatsApp | WhatsApp chats can't reach the admin leads list; the form keeps lead capture in the product, with the existing honeypot + server-side Zod rules |
 | 2026-12-15 | Approved: the landing-v2 visual direction (light warm ground, near-black, logo orange; Archivo + Inter, Cairo + IBM Plex Sans Arabic) applies to the **whole app** — public site, admin panel and member screens — replacing the dark `/design/mockup.html` look | One look across all three flows is cheaper to build and maintain; the admin panel is already designed in it. Member screens will be redesigned in this style when that feature starts, using the old mockup for structure only |
+| 2026-12-21 | i18n library: react-i18next (with i18next) | The most widely used React i18n library; covers both RTL/LTR switching (`i18n.dir()` drives `<html dir>`) and typed keys. Translations are bundled (two small languages, no lazy loading needed yet). Chosen with the scaffold (backlog 000) |
+| 2026-12-21 | TypeScript (strict) for all app code | Typed Zod schemas and translation keys catch mismatches at build time, including a key missing from Arabic. Made with the scaffold (backlog 000); easy to revisit now, expensive later |
+| 2026-12-21 | Component styles in CSS Modules; tokens as CSS variables in `src/theme/` | Built into Vite, no extra dependency, scoped class names. Tokens stay plain CSS so they work everywhere, including outside React |
+| 2026-12-21 | Node 26 LTS, pinned in `.nvmrc` (minimum 24 in `package.json`) | Capacitor 9's CLI requires Node 24 or newer; CI reads the same `.nvmrc` |
+| 2026-12-21 | CI runs lint, build and tests on every push and PR | A test suite now exists (backlog 000); lint catches stray `console` calls and hook mistakes before review. Supersedes the 2026-09-09 build-check-only entry |
 
 ## Design Reference
 **Current:** `/design/landing-v2/` — exported screens of the landing page (English + Arabic, desktop + phone) and the admin panel (leads on desktop + phone, offers builder). Live canvas: https://claude.ai/artifact/77K6hC1JmYQwwCn2YtJ6iv

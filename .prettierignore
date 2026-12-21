@@ -1,0 +1,12 @@
+dist
+coverage
+node_modules
+package-lock.json
+ios
+android
+# Docs, design and Spec Kit files are hand-formatted; don't reflow them.
+*.md
+design
+specs
+.specify
+.claude

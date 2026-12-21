@@ -1,0 +1,15 @@
+{
+  "phone": "+20 100 000 0000",
+  "openingHours": [
+    {
+      "days": { "en": "Saturday to Thursday", "ar": "من السبت للخميس" },
+      "opens": "06:00",
+      "closes": "23:00"
+    },
+    {
+      "days": { "en": "Friday", "ar": "الجمعة" },
+      "opens": "14:00",
+      "closes": "22:00"
+    }
+  ]
+}
