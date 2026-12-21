@@ -90,5 +90,26 @@
   "newTab": "(opens in a new tab)",
   "sections": {
     "services": "Services"
+  },
+  "hero": {
+    "whatsapp": "Chat with us on WhatsApp",
+    "seeMemberships": "See memberships",
+    "openLabel": "Open",
+    "womenOnlyLabel": "Women-only:"
+  },
+  "hours": {
+    "time": "{{hour}} {{period}}",
+    "timeWithMinutes": "{{hour}}:{{minute}} {{period}}",
+    "range": "{{from}} – {{to}}",
+    "entry": "{{days}} · {{range}}",
+    "closed": "{{days}} closed",
+    "separator": " · ",
+    "period": {
+      "lateNight": "AM",
+      "morning": "AM",
+      "noon": "PM",
+      "afternoon": "PM",
+      "evening": "PM"
+    }
   }
 }

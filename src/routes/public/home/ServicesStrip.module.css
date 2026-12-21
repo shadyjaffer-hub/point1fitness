@@ -1,12 +1,14 @@
 /*
  * Services strip (specs/003-services-strip). Logical properties only.
  *
- * The card overlaps the dark band above it (the hero once 002 lands; the dark header until then).
- * The section draws that band itself, so nothing above needs to know about the strip
- * (research.md §5). --strip-band is how far the dark band reaches behind the card.
+ * The card overlaps the bottom of the dark hero (research.md §5). The hero (002) leaves
+ * --hero-strip-overlap (4rem, src/routes/public/hero/Hero.module.css) of dark space at its bottom;
+ * the strip pulls up by the same amount and paints that strip of the band again behind the card,
+ * so the join is seamless. Keep --strip-band equal to the hero's --hero-strip-overlap.
  */
 .section {
-  --strip-band: 3rem;
+  --strip-band: 4rem;
+  margin-block-start: calc(-1 * var(--strip-band));
   padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
   padding-block-end: 2.5rem;
   background: linear-gradient(
@@ -25,7 +27,7 @@
   box-shadow: 0 12px 32px rgb(29 29 27 / 0.12);
 }
 
-/* Small muted label. English: uppercase, tracked. Arabic: neither (CLAUDE.md). */
+/* Small muted label. The tokens make it uppercase and tracked in English, neither in Arabic. */
 .heading {
   margin-block-end: 0.875rem;
   color: var(--color-muted);
@@ -33,11 +35,11 @@
   font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1.3;
+  text-transform: var(--display-transform);
+  letter-spacing: var(--eyebrow-tracking);
 }
 
 .heading:lang(en) {
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   font-size: 0.75rem;
 }
 
@@ -107,9 +109,17 @@ a.tile:hover {
   transform: scaleX(-1);
 }
 
+/*
+ * No hero above (it renders nothing if its content fails to load): don't pull up over the header;
+ * the strip's own dark band continues the header instead.
+ */
+.section:first-child {
+  --strip-band: 3rem;
+  margin-block-start: 0;
+}
+
 @media (min-width: 1080px) {
   .section {
-    --strip-band: 3.5rem;
     padding-inline: 2rem;
     padding-block-end: 3.5rem;
   }

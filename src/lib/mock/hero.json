@@ -1,0 +1,26 @@
+{
+  "eyebrow": {
+    "en": "Fitness studio · New Cairo",
+    "ar": "فيتنس ستوديو · التجمع الخامس، القاهرة"
+  },
+  "headline": {
+    "en": "Train with a point.",
+    "ar": "ابدأ من النقطة الصح."
+  },
+  "intro": {
+    "en": "Personal training, open gym, classes and nutrition plans under one roof — with dedicated women-only hours. Send us a message and a coach will get you started.",
+    "ar": "تدريب شخصي، جيم، كلاسات وأنظمة أكل في مكان واحد، ومواعيد مخصوصة للسيدات. ابعتلنا رسالة وكوتش هيبدأ معاك من أول يوم."
+  },
+  "photo": {
+    "sources": [
+      { "url": "/images/hero/hero-gym-800.webp", "width": 800 },
+      { "url": "/images/hero/hero-gym-1400.webp", "width": 1400 }
+    ],
+    "width": 1400,
+    "height": 933,
+    "alt": {
+      "en": "Gym training floor",
+      "ar": "صالة تدريب في جيم"
+    }
+  }
+}

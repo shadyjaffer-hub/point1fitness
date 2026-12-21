@@ -19,10 +19,11 @@
 - **Decision**: Display labels under `servicesStrip.tiles.<serviceId>` ("Personal training" / "تدريب شخصي"); the WhatsApp messages keep using `services.<serviceId>` ("personal training" / "التدريب الشخصي"), which read correctly inside a sentence.
 - **Rationale**: Capitalisation and Arabic definiteness differ between a label and a sentence fragment.
 
-## 5. Overlapping the hero without depending on it
-- **Decision**: The strip's section draws a dark (`--color-ink`) band behind the top part of the card and the light ground behind the rest (a two-stop background on the section). No negative margins.
-- **Rationale**: Before 002 merges, the band continues the dark header, so the strip still looks intentional; after 002, it continues the hero's dark band, giving the designed overlap. Nothing in the hero needs to know about the strip. Band height (≈ half the card's heading row plus the card's top padding) is tuned against the hero once 002 is on `main`.
-- **Alternatives**: Negative top margin pulling the card into the hero (overlaps the header while there is no hero; couples the two features' spacing); having the hero render the strip (breaks feature separation).
+## 5. Overlapping the hero
+- **Decision (final, after 002 merged)**: The hero (002) leaves `--hero-strip-overlap` (4rem) of dark space at its bottom. The strip pulls up by the same 4rem (`margin-block-start`) and paints a 4rem dark band behind the top of the card, so the card overlaps the hero with a seamless join. When the strip is the first element in the page body (the hero renders nothing if its content fails to load the first time), it does not pull up over the header and keeps a 3rem dark band of its own that continues the header.
+- **Rationale**: Uses the room 002 reserved (002 FR-018) without editing the hero (003 FR-017), and still looks right with no hero.
+- **Planned first**: band only, no pull-up. Rejected once 002 landed: the hero's reserved space plus the band put the card ~6.5rem below the hero's content instead of overlapping it.
+- **Keep in step**: the strip's `--strip-band` must equal the hero's `--hero-strip-overlap` (noted in the strip's CSS; the hero's file is 002's and is left untouched).
 
 ## 6. Breakpoint
 - **Decision**: One row of five at `min-width: 1080px`, a stacked list below — no intermediate grid (clarification Q1). In the row, tile names may wrap to two lines ("Women-only hours").
