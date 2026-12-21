@@ -1,0 +1,126 @@
+/* Hero (002). Dark band continuing the header; logical properties only. */
+
+.hero {
+  /* Room for the services strip (003) to overlap the bottom edge (FR-018). */
+  --hero-strip-overlap: 4rem;
+
+  min-block-size: 36rem; /* also holds the space while the content loads */
+  padding-block: 1.5rem calc(2.5rem + var(--hero-strip-overlap));
+  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  background: var(--color-ink);
+  color: var(--color-card);
+}
+
+/* While the content loads: fill the screen so nothing below (the footer) jumps when it arrives. */
+.loading {
+  min-block-size: 100svh;
+}
+
+.inner {
+  display: grid;
+  gap: 2rem;
+  max-inline-size: 75rem;
+  margin-inline: auto;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-inline-size: 0;
+}
+
+.eyebrow {
+  color: var(--color-orange); /* ≈5.8:1 on ink: AA */
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: var(--display-transform);
+  letter-spacing: var(--eyebrow-tracking);
+}
+
+.title {
+  font-size: clamp(2.5rem, 7.5vw + 0.75rem, 5.5rem);
+  line-height: var(--display-leading);
+  overflow-wrap: break-word;
+}
+
+.intro {
+  max-inline-size: 34rem;
+  color: var(--color-muted-on-dark-soft);
+  font-size: 1.0625rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block-start: 0.5rem;
+}
+
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3rem;
+  padding-inline: 1.5rem;
+  border: 1.5px solid var(--color-card);
+  border-radius: var(--radius-pill);
+  color: var(--color-card);
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.secondary:hover {
+  background: color-mix(in srgb, var(--color-card) 10%, transparent);
+}
+
+.hours {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-block-size: 3rem; /* the lines arrive with gym info; the buttons above don't move */
+  margin-block-start: 0.5rem;
+  color: var(--color-muted-on-dark);
+  font-size: 0.8125rem;
+}
+
+/* Lines break between entries first, inside one only when it alone is too wide. */
+.entry {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
+.photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-card-lg);
+  background: var(--color-dark-surface); /* shows while the photo loads or if it fails */
+}
+
+.photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding-block: 3.5rem calc(3.5rem + var(--hero-strip-overlap));
+    padding-inline: 2rem;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 3rem;
+  }
+
+  /* Closer to the design's near-square desktop panel. */
+  .photo {
+    aspect-ratio: 10 / 11;
+  }
+}

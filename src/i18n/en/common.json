@@ -75,5 +75,26 @@
     "facebook": "Facebook",
     "tiktok": "TikTok"
   },
-  "newTab": "(opens in a new tab)"
+  "newTab": "(opens in a new tab)",
+  "hero": {
+    "whatsapp": "Chat with us on WhatsApp",
+    "seeMemberships": "See memberships",
+    "openLabel": "Open",
+    "womenOnlyLabel": "Women-only:"
+  },
+  "hours": {
+    "time": "{{hour}} {{period}}",
+    "timeWithMinutes": "{{hour}}:{{minute}} {{period}}",
+    "range": "{{from}} – {{to}}",
+    "entry": "{{days}} · {{range}}",
+    "closed": "{{days}} closed",
+    "separator": " · ",
+    "period": {
+      "lateNight": "AM",
+      "morning": "AM",
+      "noon": "PM",
+      "afternoon": "PM",
+      "evening": "PM"
+    }
+  }
 }

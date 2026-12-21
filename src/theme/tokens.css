@@ -55,6 +55,8 @@
   --display-transform: uppercase;
   --display-stretch: 112.5%; /* "slightly expanded" Archivo */
   --display-tracking: 0.01em;
+  --display-leading: 0.95; /* tight, for the big uppercase Archivo headline */
+  --eyebrow-tracking: 0.12em; /* small uppercase labels above headlines */
 }
 
 /* Arabic: own fonts, never uppercase or letter-spacing. */
@@ -64,4 +66,6 @@
   --display-transform: none;
   --display-stretch: normal;
   --display-tracking: normal;
+  --display-leading: 1.25; /* Arabic needs room for ascenders and dots */
+  --eyebrow-tracking: normal;
 }

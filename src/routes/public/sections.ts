@@ -15,3 +15,10 @@ export interface PageSection {
  * and renders itself in HomePage with id={id}. See specs/001-page-shell/contracts/page-sections.md.
  */
 export const PAGE_SECTIONS: readonly PageSection[] = [];
+
+/**
+ * The Memberships section's id (006). The hero's "See memberships" button links here once a
+ * section with this id is registered, and opens WhatsApp until then
+ * (specs/002-hero/contracts/see-memberships.md).
+ */
+export const MEMBERSHIPS_SECTION_ID = 'memberships';

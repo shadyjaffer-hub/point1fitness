@@ -9,10 +9,10 @@
   "openingHours": [
     {
       "days": {
-        "en": "Saturday to Thursday",
+        "en": "Sat – Thu",
         "ar": "من السبت للخميس"
       },
-      "opens": "06:00",
+      "opens": "13:00",
       "closes": "23:00"
     },
     {
@@ -20,8 +20,25 @@
         "en": "Friday",
         "ar": "الجمعة"
       },
-      "opens": "14:00",
-      "closes": "22:00"
+      "closed": true
+    }
+  ],
+  "womenOnlyHours": [
+    {
+      "days": {
+        "en": "Sat, Sun, Tue",
+        "ar": "السبت والحد والتلات"
+      },
+      "starts": "17:00",
+      "ends": "20:00"
+    },
+    {
+      "days": {
+        "en": "Mon, Wed, Thu",
+        "ar": "الاتنين والأربع والخميس"
+      },
+      "starts": "09:00",
+      "ends": "13:00"
     }
   ]
 }
