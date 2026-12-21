@@ -45,11 +45,11 @@ description: "Tasks for 002 Hero"
 
 **Independent Test**: In each language, on a phone and on desktop, the eyebrow, headline, intro and photo show, and the main button opens a WhatsApp chat with a prefilled message in that language. Changing `hero.json` changes the hero.
 
-- [ ] T011 [P] [US1] Hero tests: eyebrow, headline (the only `h1`), intro, photo `srcset` and alt come from the hero-content data in the current language; the main button is a wa.me link with the general message; while the content is loading the band keeps its height and shows no copy; if the content fails to load, the hero isn't rendered, in `src/routes/public/hero/Hero.test.tsx`
+- [ ] T011 [P] [US1] Hero tests: eyebrow, headline (the only `h1`), intro, photo `srcset` and alt come from the hero-content data in the current language; the main button is a wa.me link with the general message; while the content is loading the band keeps its height and shows no copy; if the content fails to load, the hero isn't rendered; the main button is absent while the WhatsApp number is unavailable (FR-009), in `src/routes/public/hero/Hero.test.tsx`
 - [ ] T012 [P] [US1] Add a `hero` variant to `WhatsAppButton` (larger orange pill, label `hero.whatsapp`) in `src/components/WhatsAppButton.tsx` and `src/components/WhatsAppButton.module.css`, and add `hero.whatsapp` ("Chat with us on WhatsApp" / "كلمنا على واتساب") to `src/i18n/en/common.json` and `src/i18n/ar/common.json` (research.md §6)
 - [ ] T013 [US1] Render the eyebrow, headline (`h1#hero-title`), intro and the `hero` WhatsApp button from `useHeroContent()` in `src/routes/public/hero/Hero.tsx`, with a reserved `min-block-size` while loading and nothing on error (spec Edge Cases, research.md §9)
 - [ ] T014 [US1] Render the photo from the hero-content data as `<img srcset sizes width height alt loading="eager" decoding="async">` inside a panel with a fixed `aspect-ratio`, `object-fit: cover`, rounded corners and the dark-surface background (FR-006, research.md §7), in `src/routes/public/hero/Hero.tsx` and `src/routes/public/hero/Hero.module.css`
-- [ ] T015 [US1] Lay out the hero per research.md §8 in `src/routes/public/hero/Hero.module.css`: two columns from 900 px (text on the reading-start side), one column below with the photo after the text, `clamp()` headline size so the headline, intro and main button fit above the fold at 360 px, orange eyebrow, `--hero-strip-overlap` bottom padding (FR-018), logical properties only
+- [ ] T015 [US1] Lay out the hero per research.md §8 in `src/routes/public/hero/Hero.module.css`: two columns from 900 px (text on the reading-start side), one column below with the photo after the text, `clamp()` headline size so the headline, intro and main button fit above the fold at 360 px, orange eyebrow styled with the `--display-*` tokens (uppercase in English, never in Arabic, FR-017), `--hero-strip-overlap` bottom padding (FR-018), logical properties only
 
 **Checkpoint**: the MVP hero works with copy, photo and WhatsApp in both languages.
 
@@ -91,7 +91,7 @@ description: "Tasks for 002 Hero"
 - [ ] T025 [P] Accessibility pass on the hero in both languages: contrast of eyebrow, intro, hours lines and both buttons on the dark band (WCAG 2.1 AA), visible focus, 44×44 px targets, keyboard order (FR-020); fix in `src/routes/public/hero/Hero.module.css`
 - [ ] T026 [P] Check for physical left/right CSS, uppercase or letter-spacing outside the `--display-*` tokens, and text written in components across `src/routes/public/hero/` and `src/components/WhatsAppButton.*`
 - [ ] T027 [P] Add decision log entries (hero content as admin-editable data; opening-hours entries can be closed; women-only sessions in gym info) to `docs/architecture.md` → Key Architectural Decisions Log
-- [ ] T028 Run `npm run lint`, `npm test` and `npm run build`, then the manual checks in `specs/002-hero/quickstart.md` in Chromium at 360 px and 1280 px in both languages; record results (and build sizes) under a "Results" heading in `specs/002-hero/quickstart.md`
+- [ ] T028 Run `npm run lint`, `npm test` and `npm run build`, then the manual checks in `specs/002-hero/quickstart.md` in Chromium at 320 px, 360 px and 1280 px in both languages (including headline and intro wrapping at 320 px), and a Lighthouse mobile performance run (or a size comparison with 001) confirming the photo isn't render-blocking and the ~3 s target holds (SC-007); record results (and build sizes) under a "Results" heading in `specs/002-hero/quickstart.md`
 
 ---
 

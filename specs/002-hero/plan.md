@@ -10,7 +10,7 @@ Add the landing page's first section: a dark band right under the 001 header, wi
 
 **Language/Version**: TypeScript ~6.0, React 19, Node ≥ 24
 
-**Primary Dependencies**: React Router 8, TanStack Query 5, react-i18next 18, Zod 4 (all installed; no new dependencies). ImageMagick is used once, offline, to resize the photo.
+**Primary Dependencies**: React Router 8, TanStack Query 5, react-i18next 18, Zod 4 (all installed; no new dependencies).
 
 **Storage**: Mock JSON via `src/lib/api/` → TanStack Query hooks: `gym.json` → `useGymInfo` (existing), new `hero.json` → `useHeroContent`
 
@@ -101,7 +101,7 @@ public/images/hero/
 
 ## Dependencies and risks
 
-- **Stock photo transfer**: the chosen photo is resized and waiting in Composio's sandbox. Bringing it in needs `backend.composio.dev` allowed for this session, or the user adds the two files by hand. Everything else can be built without it, because the panel already handles a missing image.
+- **Stock photo**: resolved 2026-12-21. The chosen photo is in `public/images/hero/` (T001).
 - **Admin editing** of hero content and hours is not in this feature. When Supabase arrives, the records need tables, migrations and RLS (public read, admin write).
 - **Arabic time words** (research §3) are a copy choice. The studio can reword them in the translation files.
 
