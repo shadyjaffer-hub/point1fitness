@@ -104,7 +104,7 @@ The header shows the logo and a menu of the page's sections. Tapping a menu item
 
 - **FR-006**: Every public page MUST show a header with the studio logo (linking to the top of the home page), a menu of the page's sections and a WhatsApp button.
 - **FR-007**: The section menu MUST list, in page order, the sections defined in `docs/scope.md` that have menu entries in the design (Services, Results, Offers, Memberships, Women-only, Coaches, Visit us), and MUST only show an item when its section is present on the page.
-- **FR-007a**: On phone widths the section menu MUST fold behind a menu button that opens and closes it; the logo, WhatsApp button and language switch MUST stay visible in the header. The menu button MUST be keyboard-operable and announce whether the menu is open.
+- **FR-007a**: On phone widths the section menu MUST fold behind a menu button that opens and closes it; the logo, WhatsApp button and language switch MUST stay visible in the header. The menu button MUST be keyboard-operable and announce whether the menu is open. When there are no sections on the page, no menu button is shown.
 - **FR-008**: Tapping a menu item MUST scroll to its section, leaving the section heading visible below the header.
 
 **Footer**

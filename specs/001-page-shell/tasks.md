@@ -30,8 +30,8 @@ description: "Tasks for 001 Landing Page Shell"
 - [ ] T004 Add a dummy `whatsapp` number and dummy `socials` URLs to `src/lib/mock/gym.json` (clearly fake values)
 - [ ] T005 [P] Create the service enum per data-model.md `Service` in `src/lib/schemas/service.ts`
 - [ ] T006 [P] Create the empty page-section registry `PAGE_SECTIONS` with its `PageSection` type per data-model.md `PageSection.id` and `PageSection.labelKey` in `src/routes/public/sections.ts`, documented per `contracts/page-sections.md`
-- [ ] T007 Create the `Logo` component from `src/assets/brand/logo-source.jpg`, cropped to the wordmark via CSS (`object-fit`/`object-position`), translated alt text, linking to `/` (research.md §8), in `src/components/Logo.tsx` with `src/components/Logo.module.css`
-- [ ] T008 Rewrite `src/layouts/PublicLayout.tsx` as the frame: `SiteHeader`, `<main>` with `Outlet`, `SiteFooter`, floating WhatsApp button slot; dark header and footer per landing-v2 tokens; header not sticky (research.md §6)
+- [ ] T007 Create the `Logo` component from `src/assets/brand/logo-source.jpg`, cropped to the wordmark via CSS (`object-fit`/`object-position`), translated alt text, linking to the top of the home page: on `/` it scrolls to the top, on any other page it goes to `/` (FR-006, research.md §8), in `src/components/Logo.tsx` with `src/components/Logo.module.css`
+- [ ] T008 Create bare `SiteHeader` (logo only) and `SiteFooter` (logo only) with their CSS in `src/layouts/public/SiteHeader.tsx`, `SiteHeader.module.css`, `SiteFooter.tsx` and `SiteFooter.module.css`, and rewrite `src/layouts/PublicLayout.tsx` as the frame: `SiteHeader`, `<main>` with `Outlet`, `SiteFooter`, floating WhatsApp button slot; later tasks fill these files in; dark header and footer per landing-v2 tokens; header not sticky (research.md §6)
 
 **Checkpoint**: frame renders with logo, empty body, no WhatsApp or menu yet.
 
@@ -81,7 +81,7 @@ description: "Tasks for 001 Landing Page Shell"
 - [ ] T022 [P] [US3] Tests for the phone menu (button `aria-expanded`, closes on item tap, Escape returning focus, outside tap; button hidden with no sections) in `src/layouts/public/SiteHeader.test.tsx`
 - [ ] T023 [P] [US3] Tests for `SocialLinks` (only configured networks; group hidden when none) in `src/components/SocialLinks.test.tsx`
 - [ ] T024 [US3] Implement `SectionMenu` taking `sections` (default `PAGE_SECTIONS`), `#id` links, labels from `sections.<id>` keys, in `src/layouts/public/SectionMenu.tsx`
-- [ ] T025 [US3] Complete `SiteHeader`: logo, `SectionMenu` inline at ≥ 900 px, menu button + panel below 900 px with close on item tap / Escape / outside tap (research.md §5), in `src/layouts/public/SiteHeader.tsx` and `src/layouts/public/SiteHeader.module.css`
+- [ ] T025 [US3] Complete `SiteHeader`: logo, `SectionMenu` inline at ≥ 900 px, menu button + panel below 900 px with close on item tap / Escape / outside tap, and no menu button when there are no sections (FR-007a, research.md §5), in `src/layouts/public/SiteHeader.tsx` and `src/layouts/public/SiteHeader.module.css`
 - [ ] T026 [US3] Implement `SocialLinks` from `GymInfo.socials` (data-model.md), new tab, accessible names, in `src/components/SocialLinks.tsx`
 - [ ] T027 [US3] Implement `SiteFooter`: logo, `SectionMenu`, "Member log in" link to `/login`, `SocialLinks`, copyright, in `src/layouts/public/SiteFooter.tsx` and `src/layouts/public/SiteFooter.module.css`
 - [ ] T028 [US3] Add header/footer/menu/log-in/social/copyright translation keys in both languages in `src/i18n/ar/common.json` and `src/i18n/en/common.json`
@@ -95,7 +95,7 @@ description: "Tasks for 001 Landing Page Shell"
 
 - [ ] T030 [P] Check every shell control for 44 px targets, visible focus, AA contrast on dark and orange, in both languages; fix in the relevant `.module.css`
 - [ ] T031 [P] Compare header, footer and floating button with `specs/001-page-shell/design/` at 375 px and 1280 px in both languages; adjust CSS
-- [ ] T032 Run `npm run lint && npm test && npm run build` and the manual steps in `specs/001-page-shell/quickstart.md`
+- [ ] T032 Run `npm run lint && npm test && npm run build` and the manual steps in `specs/001-page-shell/quickstart.md`; from the build output, record the public page's JS + CSS size (gzipped) and the logo's size in `specs/001-page-shell/quickstart.md`, and flag anything that threatens the ~3 s target (SC-007)
 - [ ] T033 Set 001's status to `In review` in `docs/features.md`
 
 ---
@@ -104,7 +104,7 @@ description: "Tasks for 001 Landing Page Shell"
 
 - Setup (T001–T002) → Foundational (T003–T008) → stories.
 - US1 (T009–T016) and US2 (T017–T020) are independent; both touch `SiteHeader.tsx`, so do T015 and T019 one after the other.
-- US3 depends on Foundational only; T016 (footer padding) needs T027's file, so if US3 goes first, T016 edits the finished footer.
+- US3 depends on Foundational only. T008 creates the header and footer files, so stories fill them in in any order.
 - Polish after the stories it checks.
 
 ## Parallel Examples
