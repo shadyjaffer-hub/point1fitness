@@ -336,7 +336,7 @@ The leads form is a public, unauthenticated endpoint — these get spammed.
 | 2026-12-21 | Component styles in CSS Modules; tokens as CSS variables in `src/theme/` | Built into Vite, no extra dependency, scoped class names. Tokens stay plain CSS so they work everywhere, including outside React |
 | 2026-12-21 | Node 26 LTS, pinned in `.nvmrc` (minimum 24 in `package.json`) | Capacitor 9's CLI requires Node 24 or newer; CI reads the same `.nvmrc` |
 | 2026-12-21 | CI runs lint, build and tests on every push and PR | A test suite now exists (backlog 000); lint catches stray `console` calls and hook mistakes before review. Supersedes the 2026-09-09 build-check-only entry |
-| 2026-12-21 | Hosting: Cloudflare Workers (static assets) (replaces the proposed Vercel) | Free plan allows commercial use, with unlimited bandwidth and automatic preview links per branch/PR for reviewing each feature. Vercel's free plan is non-commercial only, so it would have cost ~$20/month from launch. Supabase is unaffected |
+| 2026-12-21 | Hosting: Cloudflare Workers with static assets (replaces the proposed Vercel) | Free plan allows commercial use, with unlimited bandwidth and automatic preview links per branch/PR for reviewing each feature. Vercel's free plan is non-commercial only, so it would have cost ~$20/month from launch. Supabase is unaffected |
 
 ## Design Reference
 **Current:** `/design/landing-v2/` — exported screens of the landing page (English + Arabic, desktop + phone) and the admin panel (leads on desktop + phone, offers builder). Live canvas: https://claude.ai/artifact/77K6hC1JmYQwwCn2YtJ6iv
