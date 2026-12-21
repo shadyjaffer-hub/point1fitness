@@ -9,6 +9,7 @@ A mobile-responsive gym web app for Point 1 Fitness, acting as a tool for coache
 - Design (current): `/design/landing-v2/` — landing page (EN + AR, desktop + phone) and admin panel screens. Live design canvas: https://claude.ai/artifact/77K6hC1JmYQwwCn2YtJ6iv
 - Earlier dark mockup: `/design/mockup.html` — **superseded for visual style**; still a reference for the member flow's screen list and structure only
 - Code review checklist: `/docs/code-review-checklist.md`
+- Feature backlog: `/docs/features.md`; one folder per feature in `/specs/` (see Feature workflow below)
 
 Don't duplicate their content here — read them when you need the detail. This file only holds the facts that should apply to every session by default.
 
@@ -31,6 +32,18 @@ Don't duplicate their content here — read them when you need the detail. This 
 - Is there a payment/subscription layer, or is access free once registered?
 
 If a task depends on one of these, stop and ask rather than picking an answer.
+
+## Feature workflow — the standard for all product work
+Every product feature follows this, one feature at a time. (Setup and tooling work stays a plain `chore/` branch.)
+
+1. **Backlog.** Features are listed in build order in `/docs/features.md`. Pick the next one with status `Next`.
+2. **Branch.** Create `feature/NNN-short-name` from `main` (NNN = the feature's number in the backlog).
+3. **Spec.** Run `/speckit-specify` with the feature brief. Spec Kit creates the feature's folder `specs/NNN-short-name/` with `spec.md`. Run `/speckit-clarify` until no open questions remain. If `.specify/feature.json` doesn't point at this folder, set it before any other `/speckit-*` command.
+4. **Design.** Screens are designed outside the repo, then exported into `specs/NNN-short-name/design/` and linked in the spec's **Design** section. If the design changes what the feature does, update `spec.md` first.
+5. **Build.** `/speckit-plan` → `/speckit-tasks` → `/speckit-analyze` (fix anything it flags) → `/speckit-implement`. Implement only this feature's tasks — anything outside the spec goes back to the backlog, not into this branch.
+6. **Review and merge.** Run `/docs/code-review-checklist.md` against the spec, open a PR, merge. Set the feature's status in `/docs/features.md` to `Done`.
+
+One feature folder = one branch = one PR. Don't start the next feature until the current one is merged.
 
 ## Branching & code review — mandatory, not optional
 - Every feature/fix is done on its own branch (`feature/xxx`, `fix/xxx`, `chore/xxx`) — never commit directly to `main`

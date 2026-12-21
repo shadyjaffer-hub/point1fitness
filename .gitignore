@@ -1,1 +1,4 @@
 .DS_Store
+
+# Spec Kit's pointer to the feature in progress — local to each checkout
+.specify/feature.json

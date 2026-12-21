@@ -1,6 +1,8 @@
 # Feature Specification: [FEATURE NAME]
 
-**Feature Branch**: `[###-feature-name]`
+**Feature Branch**: `feature/[###-feature-name]`
+
+**Spec Folder**: `specs/[###-feature-name]/`
 
 **Created**: [DATE]
 
@@ -77,6 +79,19 @@
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
+
+## Design *(mandatory for any feature with screens)*
+
+<!--
+  Point to the screens this feature must match. Exports live in this feature's
+  own folder: specs/[###-feature-name]/design/. Link the live design canvas too.
+  If a design change alters WHAT the feature does, update this spec first —
+  the plan reads the spec, not the canvas.
+-->
+
+- **Screens**: `specs/[###-feature-name]/design/` — [list the exported images]
+- **Live canvas**: [link]
+- **Design system**: landing-v2 (tokens in `/docs/architecture.md` → Styling)
 
 ## Requirements *(mandatory)*
 
