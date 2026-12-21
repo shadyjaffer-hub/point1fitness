@@ -10,6 +10,14 @@
 
 **Input**: User description: "Feature 003: landing page services strip for Point 1 Fitness Studio. Use feature number 003 and short name "services-strip" (folder specs/003-services-strip/). Approved exception: this runs in parallel with feature 002 (hero) on another branch. Touch only what this section needs; expect to update from main after 002 merges. A compact "I'm interested in" strip directly below the hero, in Arabic (default, RTL) and English (LTR): five tiles, each an icon and a name with no description — personal training, gym membership, classes, nutrition plans, women-only hours. Each tile leads somewhere: personal training, classes and nutrition plans open WhatsApp with a prefilled message naming that service (classes asks for this week's schedule), using the shared WhatsApp link. Gym membership and women-only hours jump to their sections, which arrive in features 006 and 007, so decide what those two tiles do until then. On a phone the tiles stack as a list; on desktop one row of five. Design: the services strip in design/landing-v2/ (it overlaps the bottom of the hero). Scope: docs/scope.md (Public site). In docs/features.md set 003 to In spec."
 
+## Clarifications
+
+### Session 2026-12-21
+
+- Q: At in-between widths (tablet / narrow laptop), where five tiles in one row would be cramped, how should the strip lay out? → A: Stacked list (the phone layout) until there is room for one row of five; no in-between grid.
+- Q: Until the Women-only hours section exists, what should the women-only tile's prefilled WhatsApp message say? → A: Name the service, using the shared wording ("I'm interested in the women-only hours. Can you tell me more?"); it does not ask for the times.
+- Q: Should tiles that open WhatsApp look different from tiles that jump down the page? → A: No; all five end in the same chevron, as in the design. Only the accessible name says a tile opens WhatsApp in a new tab.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Ask about a service on WhatsApp in one tap (Priority: P1)
@@ -58,7 +66,7 @@ Directly below the hero, the visitor sees a white card titled "I'm interested in
 **Acceptance Scenarios**:
 
 1. **Given** a desktop-width screen, **When** the page shows, **Then** the five tiles sit in one row in this order: personal training, gym membership, classes, nutrition plans, women-only hours.
-2. **Given** a phone-width screen, **When** the page shows, **Then** the tiles stack vertically in the same order, each spanning the card's width.
+2. **Given** a phone- or tablet-width screen (too narrow for one row of five), **When** the page shows, **Then** the tiles stack vertically in the same order, each spanning the card's width.
 3. **Given** Arabic, **When** the page shows, **Then** the first tile is at the reading start (right), the title and names use the Arabic copy without letter-spacing or uppercase, and tile arrows point left.
 4. **Given** the header or footer menu, **When** the visitor taps "Services", **Then** the page scrolls to the strip.
 
@@ -97,14 +105,15 @@ Directly below the hero, the visitor sees a white card titled "I'm interested in
 - **FR-006**: The personal training and nutrition plans tiles MUST open a WhatsApp chat with the studio, with a prefilled message in the page's current language naming that service, built with the site's shared WhatsApp link.
 - **FR-007**: The classes tile MUST open a WhatsApp chat with a prefilled message, in the page's current language, asking for this week's class schedule, built with the same shared WhatsApp link.
 - **FR-008**: The gym membership tile MUST jump to the Memberships section when that section is on the page; otherwise it MUST open a WhatsApp chat with a prefilled message naming a gym membership.
-- **FR-009**: The women-only hours tile MUST jump to the Women-only hours section when that section is on the page; otherwise it MUST open a WhatsApp chat with a prefilled message naming the women-only hours.
+- **FR-009**: The women-only hours tile MUST jump to the Women-only hours section when that section is on the page; otherwise it MUST open a WhatsApp chat with the shared service message naming the women-only hours (it does not ask for the times; only classes gets a schedule request).
 - **FR-010**: The choice between jump and WhatsApp in FR-008/FR-009 MUST follow automatically from whether the target section is on the page, so features 006 and 007 need no change to the strip.
 - **FR-011**: A jump MUST scroll to the target section with its heading visible below the header, the same way the header menu does. WhatsApp tiles MUST open in a new tab, as every WhatsApp link on the site does.
+- **FR-011a**: All five tiles MUST look the same whatever they lead to (icon, name, chevron at the reading end); no WhatsApp glyph or other visual cue marks WhatsApp tiles. The difference is conveyed only in the accessible name.
 - **FR-012**: While the studio's WhatsApp number is unavailable, WhatsApp tiles MUST NOT offer a broken link (see Edge Cases).
 
 **Layout & direction**
 
-- **FR-013**: At desktop widths the tiles MUST sit in one row of five; at phone widths they MUST stack as a vertical list, one tile per row.
+- **FR-013**: The tiles MUST sit in one row of five only when the row has room for every tile at its designed size (each name on at most two lines); at any narrower width, including tablets, they MUST stack as a vertical list, one tile per row. There is no in-between grid (e.g. 3 + 2).
 - **FR-014**: The strip's card MUST overlap the bottom edge of the hero as in the design when the hero is on the page, and MUST still display correctly when it is not.
 - **FR-015**: Arabic MUST lay out right-to-left (first tile at the right, chevrons pointing left) and English left-to-right; Arabic text MUST NOT use letter-spacing or uppercase.
 
@@ -143,5 +152,4 @@ Directly below the hero, the visitor sees a white card titled "I'm interested in
 - Feature 002 (hero) is built in parallel on another branch (approved exception to "one feature at a time"). The strip must not depend on the hero being present; the final overlap is checked when this branch is updated from `main` after 002 merges.
 - The prefilled messages reuse the shared service wording from feature 001 for personal training, nutrition plans, gym membership and women-only hours. Classes gets its own short message asking for this week's schedule (e.g. "Hi Point 1! Can you send me this week's class schedule?" and an Egyptian Arabic equivalent); the studio can reword it later in the translation files.
 - Tile names follow the design: "Personal training", "Gym membership", "Classes", "Nutrition plans", "Women-only hours" / "تدريب شخصي", "اشتراك جيم", "كلاسات", "نظام أكل", "مواعيد السيدات". These are display labels, separate from the in-sentence service names the WhatsApp messages use.
-- "Desktop" and "phone" widths follow the breakpoints already used by the page shell; between them the row may wrap as long as the order is kept.
 - WhatsApp leads not reaching the admin leads list remains an open item in `docs/scope.md` and is not addressed here.
