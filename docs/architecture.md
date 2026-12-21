@@ -143,13 +143,13 @@ The core mechanic of the app depends on "what day is it for this customer" — a
 
 Two environments, both on free tiers — chosen deliberately to stay at $0 given resource constraints:
 
-- **`dev`** — a separate Supabase project. All development and testing runs here. Vercel preview deployments (per branch/PR) point at this database.
+- **`dev`** — a separate Supabase project. All development and testing runs here. Cloudflare Pages preview deployments (per branch/PR) point at this database.
 - **`prod`** — a separate Supabase project holding real customer data. Only the `main` branch deploys here.
 
 Rules:
 - **Migrations are applied to `dev` first, verified, then to `prod`.** Never the other way round.
 - **Never hand-edit `prod`** via the Supabase dashboard — same rule as schema changes generally.
-- Each environment has its own Supabase URL/keys, supplied via environment variables (`.env` locally, Vercel environment settings for deployments).
+- Each environment has its own Supabase URL/keys, supplied via environment variables (`.env` locally, Cloudflare Pages environment variables for deployments — separate values for Production and Preview).
 
 ## Testing Strategy
 
@@ -214,8 +214,13 @@ src/
 - RLS (Row Level Security) policies are mandatory on every table from the start — without them, the Supabase auto-generated API allows any authenticated user to read/write other users' data
 
 ## Hosting (frontend/public deployment)
-- **Proposed: Vercel** — zero-config deploy from GitHub, free tier sufficient at this stage, automatic SSL, preview deployments per branch/PR (useful given the branching strategy above), pairs commonly with Supabase
-- **Not yet confirmed** — revisit alongside CI decision, since Vercel's per-push build may make the separate GitHub Actions build-check redundant
+- **Confirmed: Cloudflare Pages** (2026-12-21), connected to the GitHub repo
+  - `main` deploys to production; every branch and PR gets its own preview link (used to review each feature before merging)
+  - Build command `npm run build`, output folder `dist`; Node version from `.nvmrc`
+  - Single-page app routing works without extra config (Pages serves `index.html` for unknown paths when the site has no `404.html`)
+  - Free plan: unlimited bandwidth and requests, 500 builds/month — enough at this stage
+- **Why not Vercel:** Vercel's free Hobby plan is for non-commercial use only; a gym's marketing site is commercial, so it would need the paid Pro plan from day one
+- GitHub Actions CI stays as the quality gate (lint, build, tests); Cloudflare's build only deploys
 
 ## Error Handling, Logging & Monitoring
 
@@ -331,6 +336,7 @@ The leads form is a public, unauthenticated endpoint — these get spammed.
 | 2026-12-21 | Component styles in CSS Modules; tokens as CSS variables in `src/theme/` | Built into Vite, no extra dependency, scoped class names. Tokens stay plain CSS so they work everywhere, including outside React |
 | 2026-12-21 | Node 26 LTS, pinned in `.nvmrc` (minimum 24 in `package.json`) | Capacitor 9's CLI requires Node 24 or newer; CI reads the same `.nvmrc` |
 | 2026-12-21 | CI runs lint, build and tests on every push and PR | A test suite now exists (backlog 000); lint catches stray `console` calls and hook mistakes before review. Supersedes the 2026-09-09 build-check-only entry |
+| 2026-12-21 | Hosting: Cloudflare Pages (replaces the proposed Vercel) | Free plan allows commercial use, with unlimited bandwidth and automatic preview links per branch/PR for reviewing each feature. Vercel's free plan is non-commercial only, so it would have cost ~$20/month from launch. Supabase is unaffected |
 
 ## Design Reference
 **Current:** `/design/landing-v2/` — exported screens of the landing page (English + Arabic, desktop + phone) and the admin panel (leads on desktop + phone, offers builder). Live canvas: https://claude.ai/artifact/77K6hC1JmYQwwCn2YtJ6iv
