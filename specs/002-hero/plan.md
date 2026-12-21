@@ -93,7 +93,7 @@ src/
 │   └── mock/hero.json                            # new: eyebrow, headline, intro, photo
 └── i18n/{ar,en}/common.json                      # hero.* interface labels, hours.* keys
 public/images/hero/
-├── hero-gym-800.jpg, hero-gym-1400.jpg           # stock photo, resized
+├── hero-gym-800.webp, hero-gym-1400.webp         # stock photo, resized
 └── README.md                                     # source, licence, date, author note
 ```
 

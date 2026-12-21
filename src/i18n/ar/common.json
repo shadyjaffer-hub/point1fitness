@@ -75,5 +75,26 @@
     "facebook": "فيسبوك",
     "tiktok": "تيك توك"
   },
-  "newTab": "(بيفتح في تاب جديدة)"
+  "newTab": "(بيفتح في تاب جديدة)",
+  "hero": {
+    "whatsapp": "كلمنا على واتساب",
+    "seeMemberships": "شوف الاشتراكات",
+    "openLabel": "مفتوحين",
+    "womenOnlyLabel": "مواعيد السيدات:"
+  },
+  "hours": {
+    "time": "{{hour}} {{period}}",
+    "timeWithMinutes": "{{hour}}:{{minute}} {{period}}",
+    "range": "من {{from}} لـ {{to}}",
+    "entry": "{{days}} · {{range}}",
+    "closed": "{{days}} إجازة",
+    "separator": " · ",
+    "period": {
+      "lateNight": "بالليل",
+      "morning": "الصبح",
+      "noon": "الضهر",
+      "afternoon": "العصر",
+      "evening": "بالليل"
+    }
+  }
 }

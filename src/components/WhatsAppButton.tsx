@@ -5,8 +5,11 @@ import { WhatsAppIcon } from './icons';
 import styles from './WhatsAppButton.module.css';
 
 interface WhatsAppButtonProps {
-  /** `header`: pill in the site header. `floating`: fixed pill in the bottom corner. */
-  variant: 'header' | 'floating';
+  /**
+   * `header`: pill in the site header. `floating`: fixed pill in the bottom corner.
+   * `hero`: the hero's main call to action (002).
+   */
+  variant: 'header' | 'floating' | 'hero';
   service?: Service;
 }
 
@@ -15,8 +18,11 @@ export function WhatsAppButton({ variant, service }: WhatsAppButtonProps) {
   const href = useWhatsAppLink(service);
   if (!href) return null;
 
-  const label = variant === 'floating' ? t('whatsapp.floating') : t('whatsapp.cta');
-  const name = variant === 'floating' ? t('whatsapp.floatingLabel') : t('whatsapp.cta');
+  const { label, name } = {
+    header: { label: t('whatsapp.cta'), name: t('whatsapp.cta') },
+    floating: { label: t('whatsapp.floating'), name: t('whatsapp.floatingLabel') },
+    hero: { label: t('hero.whatsapp'), name: t('hero.whatsapp') },
+  }[variant];
 
   return (
     <a

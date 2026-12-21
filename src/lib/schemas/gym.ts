@@ -3,10 +3,27 @@ import { localizedTextSchema } from './localized';
 
 const timeOfDay = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Expected HH:MM (24-hour)');
 
-export const openingHoursSchema = z.object({
+/**
+ * One line of the opening hours: either open with both times, or closed with neither
+ * (specs/002-hero/contracts/hours.md). Strict, so half-filled entries fail to parse.
+ */
+export const openingHoursSchema = z.union([
+  z.strictObject({
+    days: localizedTextSchema,
+    opens: timeOfDay,
+    closes: timeOfDay,
+  }),
+  z.strictObject({
+    days: localizedTextSchema,
+    closed: z.literal(true),
+  }),
+]);
+
+/** A weekly time slot when the whole studio is reserved for women. */
+export const womenOnlySessionSchema = z.strictObject({
   days: localizedTextSchema,
-  opens: timeOfDay,
-  closes: timeOfDay,
+  starts: timeOfDay,
+  ends: timeOfDay,
 });
 
 /** International number, digits only, no "+" (E.164 without the plus): what wa.me expects. */
@@ -28,8 +45,11 @@ export const gymInfoSchema = z.object({
   whatsapp: whatsappNumberSchema,
   socials: socialsSchema,
   openingHours: z.array(openingHoursSchema),
+  womenOnlyHours: z.array(womenOnlySessionSchema),
 });
 
 export type GymInfo = z.infer<typeof gymInfoSchema>;
+export type OpeningHoursEntry = z.infer<typeof openingHoursSchema>;
+export type WomenOnlySession = z.infer<typeof womenOnlySessionSchema>;
 export type Socials = z.infer<typeof socialsSchema>;
 export type SocialNetwork = keyof Socials;

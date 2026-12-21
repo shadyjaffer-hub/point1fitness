@@ -59,7 +59,7 @@ Admin-editable later (website content); mock data for now. Read through `useHero
 | `photo.width`, `photo.height` | integer | intrinsic size, used to reserve space |
 | `photo.alt` | `LocalizedText` | must not claim the photo shows the studio |
 
-Mock values: EN eyebrow "Fitness studio · New Cairo" *(area is a dummy)*, headline "Train with a point.", intro "Personal training, open gym, classes and nutrition plans under one roof — with dedicated women-only hours. Send us a message and a coach will get you started." Arabic from the spec's Assumptions. Photo sources `/images/hero/hero-gym-800.jpg` (800) and `/images/hero/hero-gym-1400.jpg` (1400), size 1400×933, alt "Gym training floor" / "صالة تدريب في جيم".
+Mock values: EN eyebrow "Fitness studio · New Cairo" *(area is a dummy)*, headline "Train with a point.", intro "Personal training, open gym, classes and nutrition plans under one roof — with dedicated women-only hours. Send us a message and a coach will get you started." Arabic from the spec's Assumptions. Photo sources `/images/hero/hero-gym-800.webp` (800) and `/images/hero/hero-gym-1400.webp` (1400), size 1400×933, alt "Gym training floor" / "صالة تدريب في جيم".
 
 ## Hero interface text — `src/i18n/{ar,en}/common.json`
 
