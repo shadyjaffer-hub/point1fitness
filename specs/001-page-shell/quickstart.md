@@ -20,3 +20,11 @@ Expected to cover: link builder (encoding, Arabic text, invalid number), message
 5. Header and footer show no section links (registry is empty); the phone menu button is hidden.
 6. Footer: member log in goes to `/login`; social links open in a new tab.
 7. Keyboard only: every control reachable, visible focus; compare against `design/` screenshots.
+
+## Results (2026-12-21)
+
+- `npm run lint`, `npm test` (23 tests), `npm run build`: pass.
+- Build size, gzipped: shared app code 127.9 kB JS + 1.0 kB CSS; public layout 27.4 kB JS + 1.0 kB CSS; home page 0.06 kB. Logo 18.7 kB (JPG, cropped from `src/assets/brand/logo-source.jpg`). Nothing here threatens the ~3 s target; fonts (Google Fonts) are the largest remaining load.
+- No physical left/right CSS in the shell; uppercase and letter-spacing only through the `--display-*` tokens (off for Arabic).
+- No text written directly in shell components; the WhatsApp number appears only in `src/lib/mock/gym.json`.
+- Checked in Chromium at 375 px and 1280 px in both languages, including the phone menu with temporary sections. Below 420 px the header WhatsApp pill is icon-only so the menu button fits (its accessible name stays); the floating pill keeps its words.

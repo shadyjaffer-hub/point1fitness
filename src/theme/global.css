@@ -60,3 +60,12 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* In-page section links (header/footer menus). Reduced motion turns this off above. */
+html {
+  scroll-behavior: smooth;
+}
+
+main [id] {
+  scroll-margin-block-start: 1rem;
+}

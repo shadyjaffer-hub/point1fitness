@@ -1,17 +1,20 @@
+/* Inherits its colour, so it works on the dark public header and the light member/admin headers. */
 .switch {
   min-block-size: var(--touch-target);
   min-inline-size: var(--touch-target);
-  padding-inline: 1.125rem;
-  border: 1px solid var(--color-hairline);
+  padding-inline: 1rem;
+  border: 1px solid currentColor;
   border-radius: var(--radius-pill);
-  background: var(--color-card);
-  color: var(--color-ink);
+  background: transparent;
+  color: inherit;
   font: inherit;
   font-family: var(--font-body);
   font-weight: 600;
+  font-size: 0.875rem;
+  white-space: nowrap;
   cursor: pointer;
 }
 
 .switch:hover {
-  border-color: var(--color-ink);
+  background: color-mix(in srgb, currentColor 12%, transparent);
 }

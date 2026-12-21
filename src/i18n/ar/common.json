@@ -7,7 +7,6 @@
   },
   "nav": {
     "main": "القائمة الرئيسية",
-    "login": "تسجيل الدخول",
     "memberArea": "منطقة الأعضاء",
     "adminPanel": "لوحة الإدارة"
   },
@@ -37,45 +36,44 @@
     "retry": "جرّب تاني",
     "backToStart": "ارجع للبداية"
   },
-  "setupCheck": {
-    "title": "فحص الإعداد",
-    "intro": "صفحة مؤقتة لفحص الأساس: ألوان التصميم والخطوط وتبديل اللغة وبيانات التجربة.",
-    "language": "اللغة: {{language}} · الاتجاه: {{dir}}",
-    "colors": {
-      "title": "الألوان"
-    },
-    "type": {
-      "title": "الخطوط",
-      "displayLabel": "العناوين · Cairo",
-      "displaySample": "اتمرّن جامد. وتعالى كل يوم.",
-      "bodyLabel": "النص · IBM Plex Sans Arabic",
-      "bodySample": "كل يوم في التحدي بيفتح الساعة ١٢ بالليل بتوقيتك. سجّل تمرينك، شوف وجباتك، وكمّل سلسلتك."
-    },
-    "components": {
-      "title": "الأزرار والشارات والكروت",
-      "primary": "الإجراء الأساسي",
-      "secondary": "إجراء ثانوي",
-      "statusNew": "جديد",
-      "statusJoined": "اشترك",
-      "statusNeutral": "تم التواصل",
-      "card": "الكارت بيستخدم الحواف الكبيرة على الخلفية البيضا."
-    },
-    "form": {
-      "title": "فحص النموذج",
-      "nameLabel": "اسمك",
-      "nameTooShort": "اكتب حرفين على الأقل.",
-      "submit": "افحص",
-      "valid": "تمام. مفيش حاجة اتبعتت."
-    },
-    "data": {
-      "title": "بيانات التجربة",
-      "loading": "جاري التحميل…",
-      "error": "بيانات التجربة ماتحملتش. حمّل الصفحة تاني.",
-      "phone": "التليفون",
-      "hours": "مواعيد الفتح"
-    },
-    "routes": {
-      "title": "مجموعات الصفحات"
+  "logo": {
+    "alt": "بوينت 1 فيتنس ستوديو، الصفحة الرئيسية"
+  },
+  "whatsapp": {
+    "cta": "كلمنا واتساب",
+    "floatingLabel": "كلمنا على واتساب",
+    "floating": "واتساب",
+    "message": {
+      "general": "أهلاً Point 1! ممكن أعرف تفاصيل أكتر عن الجيم؟",
+      "service": "أهلاً Point 1! عندي اهتمام بـ{{service}}، ممكن تفاصيل أكتر؟"
     }
-  }
+  },
+  "services": {
+    "personalTraining": "التدريب الشخصي",
+    "gymMembership": "اشتراك الجيم",
+    "classes": "الكلاسات",
+    "nutritionPlans": "نظام الأكل",
+    "womenOnlyHours": "مواعيد السيدات",
+    "membership3Months": "اشتراك 3 شهور",
+    "membership1Year": "اشتراك السنة",
+    "offers": "العرض الحالي",
+    "challenges": "التحديات"
+  },
+  "header": {
+    "sections": "أقسام الصفحة",
+    "openMenu": "افتح القائمة",
+    "closeMenu": "اقفل القائمة"
+  },
+  "footer": {
+    "nav": "روابط الموقع",
+    "memberLogin": "دخول الأعضاء",
+    "social": "تابعنا",
+    "copyright": "© {{year}} بوينت 1 فيتنس ستوديو"
+  },
+  "social": {
+    "instagram": "إنستجرام",
+    "facebook": "فيسبوك",
+    "tiktok": "تيك توك"
+  },
+  "newTab": "(بيفتح في تاب جديدة)"
 }
