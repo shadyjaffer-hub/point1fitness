@@ -1,10 +1,13 @@
 import { z } from 'zod';
 import { localizedTextSchema } from './localized';
 
-/** A site-relative path ("/images/…") or an https URL (later: an admin upload in storage). */
+/**
+ * A site-relative path ("/images/…") or an https URL (later: an admin upload in storage).
+ * "//" and "/\" are refused: browsers read both as another site.
+ */
 const imageUrl = z
   .string()
-  .refine((url) => /^\/(?!\/)\S*$/.test(url) || /^https:\/\/\S+$/.test(url), {
+  .refine((url) => /^\/(?![/\\])\S*$/.test(url) || /^https:\/\/\S+$/.test(url), {
     message: 'Expected a site-relative path or an https URL',
   });
 

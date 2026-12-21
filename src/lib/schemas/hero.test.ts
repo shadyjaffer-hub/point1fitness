@@ -25,6 +25,10 @@ describe('heroContentSchema', () => {
       'a protocol-relative URL',
       withPhoto({ sources: [{ url: '//example.com/a.jpg', width: 800 }] }),
     ],
+    [
+      'a backslash path that browsers read as another site',
+      withPhoto({ sources: [{ url: '/\\example.com/a.jpg', width: 800 }] }),
+    ],
     ['a non-integer width', withPhoto({ width: 10.5 })],
   ])('rejects %s', (_, content) => {
     expect(heroContentSchema.safeParse(content).success).toBe(false);

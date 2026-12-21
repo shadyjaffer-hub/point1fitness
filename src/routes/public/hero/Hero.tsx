@@ -24,9 +24,10 @@ export function Hero({ sections }: HeroProps) {
   const language = isLanguage(i18n.resolvedLanguage) ? i18n.resolvedLanguage : DEFAULT_LANGUAGE;
   const { data: content, isError } = useHeroContent();
 
-  if (isError) return null; // the shell (header, floating WhatsApp) still works
-
   if (!content) {
+    // Left out if the first load fails (the shell still works). A failed refresh keeps
+    // the content already on screen, so this only checks isError when there is none.
+    if (isError) return null;
     return <section className={`${styles.hero} ${styles.loading}`} aria-busy="true" />;
   }
 

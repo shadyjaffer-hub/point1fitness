@@ -4,6 +4,7 @@ import gym from '../../../lib/mock/gym.json';
 import hero from '../../../lib/mock/hero.json';
 import { fetchGymInfo } from '../../../lib/api/gym';
 import { fetchHeroContent } from '../../../lib/api/hero';
+import { queryKeys } from '../../../lib/api/queryKeys';
 import { renderWithProviders } from '../../../test/render';
 import { Hero } from './Hero';
 
@@ -78,6 +79,15 @@ describe('Hero', () => {
     vi.mocked(fetchHeroContent).mockRejectedValue(new Error('offline'));
     const { container } = renderWithProviders(<Hero sections={[]} />);
     await waitFor(() => expect(container).toBeEmptyDOMElement());
+  });
+
+  it('keeps the content on screen when a later refresh fails', async () => {
+    const { client } = renderWithProviders(<Hero sections={[]} />);
+    await screen.findByRole('heading', { level: 1 });
+    vi.mocked(fetchHeroContent).mockRejectedValue(new Error('offline'));
+    await client.refetchQueries({ queryKey: queryKeys.heroContent });
+    expect(client.getQueryState(queryKeys.heroContent)?.status).toBe('error');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Train with a point.');
   });
 
   it('has no WhatsApp buttons or hours while the studio number is unavailable', async () => {
