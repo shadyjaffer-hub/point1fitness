@@ -10,6 +10,12 @@
 
 **Input**: User description: "Feature 001: landing page shell for Point 1 Fitness Studio. The frame every landing page section will sit in, in Arabic (default, RTL) and English (LTR): header with the logo, section menu and a WhatsApp button; language switch; footer with the logo, links, member log-in and social links; a floating WhatsApp button that stays visible while scrolling on every public page; and one shared way to build WhatsApp links with a prefilled message naming the service, in the page's language. The page body stays empty for now; each section is its own later feature. WhatsApp number is dummy for now. Design: design/landing-v2/ (header, footer and floating button). Scope: docs/scope.md (Public site). No admin panel work."
 
+## Clarifications
+
+### Session 2026-12-21
+
+- Q: Where should the language switch sit? → A: In the header, next to the WhatsApp button, on every screen size.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Reach the studio on WhatsApp from anywhere (Priority: P1)
@@ -87,7 +93,7 @@ The header shows the logo and a menu of the page's sections. Tapping a menu item
 
 - **FR-001**: The public site MUST be available in Arabic and English, with Arabic as the default for visitors who have not chosen a language.
 - **FR-002**: Arabic MUST display right-to-left and English left-to-right, with the whole frame (header, footer, floating button) mirroring accordingly.
-- **FR-003**: The header MUST contain a language switch that changes the language immediately and keeps the visitor's choice for later visits on the same device.
+- **FR-003**: The header MUST contain a language switch, placed next to the header WhatsApp button at every screen size, that changes the language immediately and keeps the visitor's choice for later visits on the same device.
 - **FR-004**: All shell text (menu items, button labels, footer links, prefilled messages) MUST come from the translation files, never be written into the page components.
 - **FR-005**: Arabic text MUST NOT use letter-spacing or uppercase styling; directional icons MUST mirror in RTL.
 
@@ -144,7 +150,6 @@ The header shows the logo and a menu of the page's sections. Tapping a menu item
 ## Assumptions
 
 - **Default language is Arabic** (decided by the user for this feature; recorded in `docs/scope.md`).
-- **Language switch sits in the header**, next to the WhatsApp button. `docs/scope.md` leaves its placement open and the design does not show one; the header is the most findable spot on both phone and desktop.
 - The language choice is remembered on the device only (no account needed).
 - Prefilled message wording is a short friendly line in Egyptian Arabic and plain English (e.g. "Hi Point 1, I'm interested in personal training"); the studio can reword it later in the translation files.
 - On phones the header menu wraps as shown in `landing-ar-phone-1.png` rather than collapsing into a menu icon; the plan may revisit this if it proves too tall.
