@@ -74,3 +74,61 @@ export function TikTokIcon(props: IconProps) {
     </Icon>
   );
 }
+
+/* Services strip (specs/003-services-strip). */
+
+export function PersonIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle {...stroke} cx="12" cy="8" r="3.5" />
+      <path {...stroke} d="M5 20a7 7 0 0 1 14 0" />
+    </Icon>
+  );
+}
+
+export function DumbbellIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path {...stroke} d="M3 10v4M6.5 7.5v9M17.5 7.5v9M21 10v4M6.5 12h11" />
+    </Icon>
+  );
+}
+
+export function PeopleIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle {...stroke} cx="9" cy="8.5" r="3" />
+      <circle {...stroke} cx="16.5" cy="9.5" r="2.5" />
+      <path {...stroke} d="M3 19.5a6 6 0 0 1 12 0M15 14.2a5 5 0 0 1 6 5.3" />
+    </Icon>
+  );
+}
+
+export function AppleIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path
+        {...stroke}
+        d="M12 7.5c-1.5-1-5.5-1.5-6.5 2.5-1 4 1.5 10 4 10 1 0 1.5-.5 2.5-.5s1.5.5 2.5.5c2.5 0 5-6 4-10-1-4-5-3.5-6.5-2.5z M12 7.5c0-2 1-3.5 3-4"
+      />
+    </Icon>
+  );
+}
+
+export function FemaleIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle {...stroke} cx="12" cy="9" r="5" />
+      <path {...stroke} d="M12 14v7M9 18h6" />
+    </Icon>
+  );
+}
+
+/** Points to the inline end in LTR; mirror it in RTL with CSS. */
+export function ChevronIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path {...stroke} d="M9.5 6l6 6-6 6" />
+    </Icon>
+  );
+}

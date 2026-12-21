@@ -10,15 +10,29 @@ export interface PageSection {
 }
 
 /**
- * Sections on the landing page, in page order. Empty until the section features (002–011)
- * land: each adds its entry here, its label under `sections.<id>` in both translation files,
- * and renders itself in HomePage with id={id}. See specs/001-page-shell/contracts/page-sections.md.
+ * Ids of landing-page sections that other features link to. One spelling per id, so a link to a
+ * section that is renamed fails the build instead of silently falling back.
+ * 003's strip jumps to `memberships` (006) and `women-only` (007) once they are registered
+ * (specs/003-services-strip/contracts/services-strip.md).
  */
-export const PAGE_SECTIONS: readonly PageSection[] = [];
+export const SECTION_IDS = {
+  services: 'services',
+  memberships: 'memberships',
+  womenOnly: 'women-only',
+} as const;
+
+/**
+ * Sections on the landing page, in page order. Each section feature (003–011) adds its entry
+ * here, its label under `sections.<id>` in both translation files, and renders itself in
+ * HomePage with id={id}. See specs/001-page-shell/contracts/page-sections.md.
+ */
+export const PAGE_SECTIONS: readonly PageSection[] = [
+  { id: SECTION_IDS.services, labelKey: 'sections.services' }, // 003 services strip
+];
 
 /**
  * The Memberships section's id (006). The hero's "See memberships" button links here once a
  * section with this id is registered, and opens WhatsApp until then
- * (specs/002-hero/contracts/see-memberships.md).
+ * (specs/002-hero/contracts/see-memberships.md). Same id the services strip uses.
  */
-export const MEMBERSHIPS_SECTION_ID = 'memberships';
+export const MEMBERSHIPS_SECTION_ID = SECTION_IDS.memberships;
