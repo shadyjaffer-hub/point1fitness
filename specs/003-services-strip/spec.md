@@ -1,6 +1,6 @@
 # Feature Specification: Landing Page Services Strip
 
-**Feature Branch**: `claude/kind-cori-q1dujz` (session branch; project convention is `feature/003-services-strip`)
+**Feature Branch**: `feature/003-services-strip`
 
 **Spec Folder**: `specs/003-services-strip/`
 

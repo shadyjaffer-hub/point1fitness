@@ -1,6 +1,6 @@
 # Implementation Plan: Landing Page Services Strip
 
-**Branch**: `claude/kind-cori-q1dujz` (session branch; convention `feature/003-services-strip`) | **Date**: 2026-12-21 | **Spec**: [spec.md](./spec.md)
+**Branch**: `feature/003-services-strip` | **Date**: 2026-12-21 | **Spec**: [spec.md](./spec.md)
 
 ## Summary
 
@@ -44,7 +44,7 @@ Read fresh from `CLAUDE.md` → "Non-negotiable technical rules" and "Branching 
 | YouTube lazy-loaded | N/A | No video |
 | Tests for unlock/streak/achievements/RLS | N/A | None touched. Cheap tests are still added for tile resolution (jump vs WhatsApp) and the classes message, since 006/007 rely on that behaviour |
 | Never log secrets/personal data | Pass | Nothing logged |
-| Own branch, checklist review before merge | Pass, with note | Session branch `claude/kind-cori-q1dujz` instead of `feature/003-services-strip` (session can only push there). Runs in parallel with 002 — user-approved exception to "one feature at a time". `docs/code-review-checklist.md` at review |
+| Own branch, checklist review before merge | Pass | `feature/003-services-strip` (moved from the session branch at analyze, with the user's OK). Runs in parallel with 002 — user-approved exception to "one feature at a time". `docs/code-review-checklist.md` at review |
 
 **Result**: Pass, no violations. Re-checked after Phase 1: unchanged.
 

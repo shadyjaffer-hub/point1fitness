@@ -20,7 +20,7 @@ description: "Tasks for 003 Landing Page Services Strip"
 ## Phase 1: Setup
 
 - [ ] T001 [P] Add decorative inline SVG icons `PersonIcon`, `DumbbellIcon`, `PeopleIcon`, `AppleIcon`, `FemaleIcon` and `ChevronIcon` (pointing to the inline end in LTR), matching the design's outline style and the existing stroke settings, in `src/components/icons/index.tsx`
-- [ ] T002 [P] Add translations in both `src/i18n/en/common.json` and `src/i18n/ar/common.json`: `sections.services` ("Services" / "الخدمات"), `servicesStrip.heading` ("I'm interested in" / "أنا مهتم بـ"), `servicesStrip.tiles.<service>` for the five tiles (labels per spec Assumptions; research.md §4), `servicesStrip.opensWhatsApp` ("opens WhatsApp in a new tab" / Arabic equivalent) and `whatsapp.message.classesSchedule` ("Hi Point 1! Can you send me this week's class schedule?" / Egyptian Arabic equivalent; research.md §3)
+- [ ] T002 [P] Add translations in both `src/i18n/en/common.json` and `src/i18n/ar/common.json`: `sections.services` ("Services" / "الخدمات"), `servicesStrip.heading` ("I'm interested in" / "أنا مهتم بـ"), `servicesStrip.tiles.<service>` for the five tiles (labels per spec Assumptions; research.md §4), `servicesStrip.opensWhatsApp` ("opens WhatsApp in a new tab" / "بيفتح واتساب في تاب جديدة") and `whatsapp.message.classesSchedule` ("Hi Point 1! Can you send me this week's class schedule?" / "أهلاً Point 1! ممكن تبعتولي جدول الكلاسات بتاع الأسبوع ده؟"; research.md §3)
 
 ---
 
@@ -28,7 +28,7 @@ description: "Tasks for 003 Landing Page Services Strip"
 
 - [ ] T003 Add `SECTION_IDS` (`services`, `memberships`, `womenOnly` → `'women-only'`) to `src/routes/public/sections.ts`, documented per `contracts/services-strip.md` (research.md §2). Do not register `services` in `PAGE_SECTIONS` yet (that is US3)
 - [ ] T004 [P] Write a test for the `useWhatsAppLink` extension in `src/hooks/useWhatsAppLink.test.tsx`: with `{ messageKey: 'whatsapp.message.classesSchedule' }` the link's `text` is the classes message in the current language; without options behaviour is unchanged (`contracts/services-strip.md`)
-- [ ] T005 Extend `useWhatsAppLink(service?, options?: { messageKey?: ParseKeys })` in `src/hooks/useWhatsAppLink.ts` so `messageKey` replaces the general/service message, still built with `buildWhatsAppLink`; update the 001 contract note in `specs/001-page-shell/contracts/whatsapp-link.md` to point at the 003 extension (depends on T004)
+- [ ] T005 Extend `useWhatsAppLink(service?, options?: { messageKey?: ParseKeys })` in `src/hooks/useWhatsAppLink.ts` so `messageKey` replaces the general/service message, still built with `buildWhatsAppLink`; document it in the JSDoc only (the extension is specified in `specs/003-services-strip/contracts/services-strip.md`; do not edit 001's spec folder, FR-017) (depends on T004)
 - [ ] T006 Create the five-tile constant and `resolveTileTarget(tile, sections)` per data-model.md `ServiceTile.service`, `ServiceTile.icon`, `ServiceTile.messageKey`, `ServiceTile.section` and `TileTarget`, in fixed order (FR-002), in `src/routes/public/home/serviceTiles.ts` (depends on T001, T003)
 - [ ] T007 Create `ServicesStrip` (a `<section id={SECTION_IDS.services}>` labelled by its heading, the heading, and a `<ul>` of tiles from T006; prop `sections` defaulting to `PAGE_SECTIONS`) and `ServiceTile` (icon, name, chevron, all `aria-hidden` except the name; same look for every tile, FR-011a) in `src/routes/public/home/ServicesStrip.tsx` and `src/routes/public/home/ServiceTile.tsx`, with minimal styles in `src/routes/public/home/ServicesStrip.module.css`; render `<ServicesStrip />` in `src/routes/public/HomePage.tsx` (depends on T002, T006)
 
@@ -80,8 +80,9 @@ description: "Tasks for 003 Landing Page Services Strip"
 ## Phase 6: Polish & Cross-Cutting
 
 - [ ] T016 Run `npm run lint && npm test && npm run build` and fix any failures
-- [ ] T017 Walk through the manual checks in `specs/003-services-strip/quickstart.md` (both languages, ≥ 900 px, 600–899 px, ≈ 390 px, keyboard, floating button) and fix gaps; check contrast of heading, names and chevron against WCAG 2.1 AA (FR-018, SC-004, SC-006)
+- [ ] T017 Walk through the manual checks in `specs/003-services-strip/quickstart.md` (both languages, ≥ 900 px, 600–899 px, ≈ 390 px, keyboard, floating button) and fix gaps; check contrast of heading, names and chevron against WCAG 2.1 AA; at exactly 900 px in both languages confirm every tile name wraps to at most two lines in the row (raise the breakpoint in T015 if not, FR-013); at 360 px and 390 px confirm each name fits on one line in the list (spec Edge Cases); confirm the "Services" menu jump leaves the strip's heading visible (FR-011) (FR-018, SC-004, SC-006)
 - [ ] T018 Confirm no strip copy is hardcoded outside the translation files and no `wa.me` URL is built outside `src/lib/whatsapp.ts` (SC-005)
+- [ ] T019 After 002 (hero) merges: update this branch from `main`, resolve the expected additive conflicts (plan.md › Parallel work with 002), then re-check at ≥ 900 px and ≈ 390 px in both languages that the card overlaps the hero's bottom edge as in `design/`; tune the dark band height in `src/routes/public/home/ServicesStrip.module.css` if the join shows (FR-001, FR-014, research.md §5). Must be done before the PR
 
 ---
 
@@ -91,7 +92,7 @@ description: "Tasks for 003 Landing Page Services Strip"
 - US1 (T008–T009) depends on T005 and T007.
 - US2 (T010–T012): T010 and T011 can be written once T006/T007 exist; T012 depends on T009 (same file).
 - US3 (T013–T015) depends only on Foundational; T015 can run alongside US1/US2 (different file).
-- Polish after all stories.
+- Polish after all stories; T019 waits for 002 to merge and blocks the PR.
 
 Story order: US1 → US2 → US3. US3's styling is independent of US1/US2 logic and can be done in parallel.
 
@@ -106,4 +107,4 @@ Story order: US1 → US2 → US3. US3's styling is independent of US1/US2 logic 
 1. **MVP**: Setup + Foundational + US1 — the strip shows and three of five tiles reach WhatsApp.
 2. **Add US2**: all five tiles lead somewhere, and 006/007 can switch their tiles by registering sections.
 3. **Add US3**: design-accurate layout, RTL polish and the "Services" menu item.
-4. **After 002 merges**: update from `main`, re-check the overlap with the hero (quickstart, "After 002 merges").
+4. **After 002 merges**: T019.
