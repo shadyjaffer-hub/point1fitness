@@ -26,10 +26,19 @@ export const womenOnlySessionSchema = z.strictObject({
   ends: timeOfDay,
 });
 
-/** International number, digits only, no "+" (E.164 without the plus): what wa.me expects. */
+/**
+ * The studio's WhatsApp number, as wa.me expects it: digits only, country code first, no "+".
+ * For easy editing an Egyptian mobile number may also be written the local way (01029180407);
+ * it is turned into the international form (201029180407). Anything else starting with 0 is
+ * rejected, because wa.me would read it as the wrong number.
+ */
 export const whatsappNumberSchema = z
   .string()
-  .regex(/^\d{8,15}$/, 'Expected 8–15 digits, country code first, no "+"');
+  .regex(
+    /^(01\d{9}|[1-9]\d{7,14})$/,
+    'Expected an Egyptian mobile (01…, 11 digits) or 8–15 digits with the country code, no "+"',
+  )
+  .transform((number) => (number.startsWith('0') ? `20${number.slice(1)}` : number));
 
 const profileUrl = z.url({ protocol: /^https$/ });
 

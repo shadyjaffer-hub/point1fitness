@@ -13,7 +13,14 @@ describe('buildWhatsAppLink', () => {
     expect(url.searchParams.get('text')).toBe(message);
   });
 
-  it.each(['+201000000000', '20 100 000 0000', '12345', ''])('rejects %j', (number) => {
-    expect(() => buildWhatsAppLink(number, 'Hi')).toThrow();
+  it.each(['+201000000000', '20 100 000 0000', '12345', '', '0201029180407', '0102918040'])(
+    'rejects %j',
+    (number) => {
+      expect(() => buildWhatsAppLink(number, 'Hi')).toThrow();
+    },
+  );
+
+  it.each(['01029180407', '201029180407'])('links %j to the international number', (number) => {
+    expect(buildWhatsAppLink(number, 'Hi')).toMatch(/^https:\/\/wa\.me\/201029180407\?/);
   });
 });

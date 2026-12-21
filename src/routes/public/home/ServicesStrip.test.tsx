@@ -2,9 +2,13 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import { PAGE_SECTIONS } from '../sections';
 import i18n from '../../../i18n';
 import gym from '../../../lib/mock/gym.json';
+import { whatsappNumberSchema } from '../../../lib/schemas/gym';
 import { renderWithProviders } from '../../../test/render';
 import type { PageSection } from '../sections';
 import { ServicesStrip } from './ServicesStrip';
+
+/** The number as links use it (the mock may hold the local 01… form). */
+const studioNumber = whatsappNumberSchema.parse(gym.whatsapp);
 
 const messageOf = (link: HTMLElement) =>
   new URL(link.getAttribute('href') ?? '').searchParams.get('text');
@@ -24,7 +28,7 @@ describe('ServicesStrip', () => {
         const link = await screen.findByRole('link', { name: new RegExp(`^${label}`) });
         expect(link).toHaveAttribute(
           'href',
-          expect.stringMatching(`^https://wa\\.me/${gym.whatsapp}\\?`),
+          expect.stringMatching(`^https://wa\\.me/${studioNumber}\\?`),
         );
         expect(link).toHaveAttribute('target', '_blank');
         expect(link).toHaveAttribute('rel', 'noopener noreferrer');

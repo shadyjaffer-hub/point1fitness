@@ -3,7 +3,11 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import i18n from '../i18n';
 import gym from '../lib/mock/gym.json';
+import { whatsappNumberSchema } from '../lib/schemas/gym';
 import { useWhatsAppLink } from './useWhatsAppLink';
+
+/** The number as links use it (the mock may hold the local 01… form). */
+const studioNumber = whatsappNumberSchema.parse(gym.whatsapp);
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient();
@@ -21,7 +25,7 @@ describe('useWhatsAppLink', () => {
     const { result } = renderHook(() => useWhatsAppLink(), { wrapper });
     expect(result.current).toBeUndefined();
     await waitFor(() => expect(result.current).toBeDefined());
-    expect(result.current).toMatch(new RegExp(`^https://wa\\.me/${gym.whatsapp}\\?`));
+    expect(result.current).toMatch(new RegExp(`^https://wa\\.me/${studioNumber}\\?`));
   });
 
   it('uses the general message without a service', async () => {
