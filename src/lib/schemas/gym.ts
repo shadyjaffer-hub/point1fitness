@@ -26,10 +26,13 @@ export const womenOnlySessionSchema = z.strictObject({
   ends: timeOfDay,
 });
 
-/** International number, digits only, no "+" (E.164 without the plus): what wa.me expects. */
+/**
+ * International number, digits only, no "+" (E.164 without the plus): what wa.me expects.
+ * Starts with the country code, so never with 0: Egyptian 010… is written 2010….
+ */
 export const whatsappNumberSchema = z
   .string()
-  .regex(/^\d{8,15}$/, 'Expected 8–15 digits, country code first, no "+"');
+  .regex(/^[1-9]\d{7,14}$/, 'Expected 8–15 digits, country code first (no leading 0), no "+"');
 
 const profileUrl = z.url({ protocol: /^https$/ });
 
