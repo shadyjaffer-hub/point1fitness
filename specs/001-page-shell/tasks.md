@@ -65,7 +65,7 @@ description: "Tasks for 001 Landing Page Shell"
 - [ ] T017 [P] [US2] Extend tests: default Arabic, invalid stored value falls back to Arabic, choice persists, in `src/components/LanguageSwitch.test.tsx`
 - [ ] T018 [US2] Remove the "PROVISIONAL" note now that Arabic is decided, and check `index.html` has `lang="ar" dir="rtl"`, in `src/i18n/languages.ts` and `index.html`
 - [ ] T019 [US2] Restyle `LanguageSwitch` for the dark header (44 px target, outline pill) and place it next to the header WhatsApp button at every width, in `src/components/LanguageSwitch.module.css` and `src/layouts/public/SiteHeader.tsx`
-- [ ] T020 [US2] Mirror directional icons in RTL (`:dir(rtl)` transform) and confirm no physical left/right properties in the shell CSS, in `src/layouts/public/*.module.css` and `src/components/*.module.css`
+- [ ] T020 [US2] Mirror directional icons in RTL (`:dir(rtl)` transform) confirm no physical left/right properties in the shell CSS, and confirm uppercase and letter-spacing only come through the `--display-*` tokens so Arabic never gets them (FR-005), in `src/layouts/public/*.module.css` and `src/components/*.module.css`
 
 **Checkpoint**: US1 and US2 both work in either language.
 
@@ -95,7 +95,7 @@ description: "Tasks for 001 Landing Page Shell"
 
 - [ ] T030 [P] Check every shell control for 44 px targets, visible focus, AA contrast on dark and orange, in both languages; fix in the relevant `.module.css`
 - [ ] T031 [P] Compare header, footer and floating button with `specs/001-page-shell/design/` at 375 px and 1280 px in both languages; adjust CSS
-- [ ] T032 Run `npm run lint && npm test && npm run build` and the manual steps in `specs/001-page-shell/quickstart.md`; from the build output, record the public page's JS + CSS size (gzipped) and the logo's size in `specs/001-page-shell/quickstart.md`, and flag anything that threatens the ~3 s target (SC-007)
+- [ ] T032 Run `npm run lint && npm test && npm run build` and the manual steps in `specs/001-page-shell/quickstart.md`; from the build output, record the public page's JS + CSS size (gzipped) and the logo's size in `specs/001-page-shell/quickstart.md`, and flag anything that threatens the ~3 s target (SC-007); search the shell components for text written directly in the code instead of translation keys, and confirm the WhatsApp number appears only in `src/lib/mock/gym.json` (SC-005)
 - [ ] T033 Set 001's status to `In review` in `docs/features.md`
 
 ---
