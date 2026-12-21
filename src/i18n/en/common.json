@@ -7,7 +7,6 @@
   },
   "nav": {
     "main": "Main",
-    "login": "Log in",
     "memberArea": "Member area",
     "adminPanel": "Admin panel"
   },
@@ -37,45 +36,44 @@
     "retry": "Try again",
     "backToStart": "Back to the start"
   },
-  "setupCheck": {
-    "title": "Setup check",
-    "intro": "A temporary page for checking the scaffold: design tokens, fonts, the language switch and the mock data layer.",
-    "language": "Language: {{language}} · Direction: {{dir}}",
-    "colors": {
-      "title": "Colours"
-    },
-    "type": {
-      "title": "Type",
-      "displayLabel": "Display · Archivo",
-      "displaySample": "Train hard. Show up daily.",
-      "bodyLabel": "Body · Inter",
-      "bodySample": "Every day of the challenge unlocks at your local midnight. Log your workout, check your meals, and keep your streak going."
-    },
-    "components": {
-      "title": "Buttons, pills and cards",
-      "primary": "Primary action",
-      "secondary": "Secondary action",
-      "statusNew": "New",
-      "statusJoined": "Joined",
-      "statusNeutral": "Contacted",
-      "card": "A card uses the large radius on the white surface."
-    },
-    "form": {
-      "title": "Form check",
-      "nameLabel": "Your name",
-      "nameTooShort": "Enter at least 2 characters.",
-      "submit": "Check",
-      "valid": "Looks good. Nothing was sent anywhere."
-    },
-    "data": {
-      "title": "Mock data layer",
-      "loading": "Loading…",
-      "error": "The mock data couldn't load. Reload the page to try again.",
-      "phone": "Phone",
-      "hours": "Opening hours"
-    },
-    "routes": {
-      "title": "Route groups"
+  "logo": {
+    "alt": "Point 1 Fitness Studio, home"
+  },
+  "whatsapp": {
+    "cta": "WhatsApp us",
+    "floatingLabel": "Chat with us on WhatsApp",
+    "floating": "WhatsApp",
+    "message": {
+      "general": "Hi Point 1! I'd like to know more about the studio.",
+      "service": "Hi Point 1! I'm interested in {{service}}. Can you tell me more?"
     }
-  }
+  },
+  "services": {
+    "personalTraining": "personal training",
+    "gymMembership": "a gym membership",
+    "classes": "classes",
+    "nutritionPlans": "a nutrition plan",
+    "womenOnlyHours": "the women-only hours",
+    "membership3Months": "the 3-month membership",
+    "membership1Year": "the 1-year membership",
+    "offers": "your current offer",
+    "challenges": "the challenges"
+  },
+  "header": {
+    "sections": "Page sections",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "footer": {
+    "nav": "Site links",
+    "memberLogin": "Member log in",
+    "social": "Follow us",
+    "copyright": "© {{year}} Point 1 Fitness Studio"
+  },
+  "social": {
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "tiktok": "TikTok"
+  },
+  "newTab": "(opens in a new tab)"
 }

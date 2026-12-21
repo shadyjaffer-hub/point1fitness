@@ -1,0 +1,50 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: var(--touch-target);
+  padding-inline: 1.125rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-orange);
+  color: var(--color-on-orange);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pill:hover {
+  background: color-mix(in srgb, var(--color-orange) 88%, white);
+}
+
+.header {
+  composes: pill;
+}
+
+.floating {
+  composes: pill;
+  position: fixed;
+  z-index: 50;
+  inset-block-end: calc(1rem + env(safe-area-inset-bottom));
+  inset-inline-end: 1rem;
+  min-block-size: 3rem;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.25);
+}
+
+/* Phones: the header pill keeps its icon and drops the words so the menu button fits; the floating pill still has words. */
+@media (max-width: 419px) {
+  .header span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .header {
+    padding-inline: 0;
+    min-inline-size: var(--touch-target);
+  }
+}

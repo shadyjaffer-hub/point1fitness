@@ -1,0 +1,12 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-target);
+  flex-shrink: 0;
+}
+
+.image {
+  display: block;
+  block-size: 2.5rem;
+  inline-size: auto;
+}

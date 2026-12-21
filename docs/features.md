@@ -6,9 +6,20 @@ Statuses: `Next` → `In spec` → `In design` → `In build` → `In review` �
 
 | # | Feature | Status | Spec folder | Notes |
 |---|---|---|---|---|
-| 000 | Project scaffold (Vite + React, routing, TanStack Query, i18n with RTL, design tokens, lint, Vitest, CI build check, mock data layer) | In review | — (`chore/scaffold`, not a Spec Kit feature) | Prerequisite for everything below |
-| 001 | Public landing page (Arabic + English, dummy data) | Planned | `specs/001-landing-page/` | Scoped in `/docs/scope.md`; designed in `/design/landing-v2/` |
-| 002 | Leads: call-back form saves to the database + admin leads screen | Planned | `specs/002-leads/` | First feature that needs Supabase |
-| 003 | Admin content editing: memberships & prices, hours & contact, coaches, transformations | Planned | `specs/003-admin-content/` | |
-| 004 | Offers: multi-offer builder + site countdown | Planned | `specs/004-offers/` | |
-| 005 | Member challenge flow | Planned | — | Blocked: missed-day policy and other open scope questions must be decided first |
+| 000 | Project scaffold (Vite + React, routing, TanStack Query, i18n with RTL, design tokens, lint, Vitest, CI build check, mock data layer) | Done | — (`chore/scaffold`, not a Spec Kit feature) | Prerequisite for everything below |
+| 001 | Page shell: header, language switch, footer, floating WhatsApp button, shared WhatsApp links | In review | `specs/001-page-shell/` | Designed in `/design/landing-v2/` |
+| 002 | Hero | Planned |  |  |
+| 003 | Services strip | Planned |  |  |
+| 004 | Transformations | Planned |  |  |
+| 005 | Offers (offer bar, section, countdown) | Planned |  |  |
+| 006 | Memberships | Planned |  |  |
+| 007 | Women-only hours | Planned |  |  |
+| 008 | Coaches | Planned |  |  |
+| 009 | Visit us | Planned |  |  |
+| 010 | Call-back form | Planned |  | Validation only; saving is admin-panel work |
+| 011 | Challenges teaser | Planned |  |  |
+
+## Later — not planned yet
+
+- Admin panel: save call-back form + leads screen, content editing, offers builder
+- Member challenge flow — blocked: open scope questions

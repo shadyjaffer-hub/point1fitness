@@ -1,13 +1,25 @@
 {
   "phone": "+20 100 000 0000",
+  "whatsapp": "201000000000",
+  "socials": {
+    "instagram": "https://www.instagram.com/example",
+    "facebook": "https://www.facebook.com/example",
+    "tiktok": "https://www.tiktok.com/@example"
+  },
   "openingHours": [
     {
-      "days": { "en": "Saturday to Thursday", "ar": "من السبت للخميس" },
+      "days": {
+        "en": "Saturday to Thursday",
+        "ar": "من السبت للخميس"
+      },
       "opens": "06:00",
       "closes": "23:00"
     },
     {
-      "days": { "en": "Friday", "ar": "الجمعة" },
+      "days": {
+        "en": "Friday",
+        "ar": "الجمعة"
+      },
       "opens": "14:00",
       "closes": "22:00"
     }
