@@ -32,8 +32,8 @@
 - **Decision**: `position: fixed; inset-block-end; inset-inline-end` — bottom-right in English, bottom-left in Arabic. Footer gets extra `padding-block-end` equal to the pill's height + gap so nothing is hidden at the bottom (FR-012). Respects `env(safe-area-inset-bottom)` for the Capacitor webview.
 
 ## 8. Logo
-- **Decision**: `docs/scope.md` says the logo asset hasn't been added. Build a `Logo` component rendering a text wordmark "POINT 1" in display type for now; swapping in the SVG later changes one file.
-- **Flag**: the real logo file is needed before launch.
+- **Decision**: Use the studio's logo, provided 2026-12-21 and saved as `src/assets/brand/logo-source.jpg` (960×957 JPG, white "POINT" with an orange "1", "FITNESS STUDIO" below, on near-black). A `Logo` component renders a version cropped to the wordmark, at the design's size, with alt text from translations ("Point 1 Fitness Studio"). Header and footer are both dark, so the logo's own dark background blends in.
+- **Follow-up**: a vector (SVG) or transparent PNG would be sharper and lighter. Ask the studio for one; swapping it in changes only `Logo`.
 
 ## 9. Setup-check page
 - **Decision**: Remove the temporary setup-check content from `HomePage` (it says it's replaced by feature 001). Its translation keys and `setupCheck` schema are removed too.

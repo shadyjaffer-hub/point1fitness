@@ -71,7 +71,7 @@ specs/001-page-shell/
 src/
 ├── components/
 │   ├── LanguageSwitch.tsx            # existing; restyled for the dark header
-│   ├── Logo.tsx                      # new: placeholder wordmark until the real asset arrives
+│   ├── Logo.tsx                      # new: studio logo (src/assets/brand/)
 │   ├── WhatsAppButton.tsx            # new: header pill + floating pill variants
 │   ├── SocialLinks.tsx               # new: shows only configured networks
 │   └── icons/                        # new: WhatsApp, menu, close, Instagram, Facebook, TikTok (inline SVG)

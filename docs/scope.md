@@ -67,7 +67,7 @@ Must be genuinely user-friendly — this is a consumer-facing fitness product, n
 - **WhatsApp leads.** Conversations started on WhatsApp do not reach the admin leads list. Is that acceptable, or should coaches log WhatsApp leads manually in the panel?
 
 ## Assets
-- Gym logo — [to be added to project knowledge base separately]
+- Gym logo — `src/assets/brand/logo-source.jpg` (added 2026-12-21; JPG on dark background. A vector or transparent version is still wanted)
 
 ## Status
 Planning / early scoping phase.
