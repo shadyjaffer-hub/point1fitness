@@ -15,6 +15,7 @@
 ### Session 2026-12-21
 
 - Q: Where should the language switch sit? → A: In the header, next to the WhatsApp button, on every screen size.
+- Q: On phones, should the header menu wrap or fold into a menu button? → A: Fold behind a menu button; logo, WhatsApp button and language switch stay visible.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -72,7 +73,7 @@ The header shows the logo and a menu of the page's sections. Tapping a menu item
 
 ### Edge Cases
 
-- On a narrow phone screen the header menu does not fit in one line: it must stay usable (wrap or collapse) without covering the page, and the WhatsApp button stays reachable.
+- The phone menu is open and the visitor taps a section, taps outside it or presses Escape: the menu closes (after a section tap, the page scrolls to that section).
 - The floating WhatsApp button must not hide the footer's last links or the copyright line at the bottom of the page.
 - WhatsApp is not installed (desktop or phone): the link must still work by opening WhatsApp's web page for the same chat.
 - A visitor arrives with an unsupported or broken language choice saved: fall back to Arabic.
@@ -101,6 +102,7 @@ The header shows the logo and a menu of the page's sections. Tapping a menu item
 
 - **FR-006**: Every public page MUST show a header with the studio logo (linking to the top of the home page), a menu of the page's sections and a WhatsApp button.
 - **FR-007**: The section menu MUST list, in page order, the sections defined in `docs/scope.md` that have menu entries in the design (Services, Results, Offers, Memberships, Women-only, Coaches, Visit us), and MUST only show an item when its section is present on the page.
+- **FR-007a**: On phone widths the section menu MUST fold behind a menu button that opens and closes it; the logo, WhatsApp button and language switch MUST stay visible in the header. The menu button MUST be keyboard-operable and announce whether the menu is open.
 - **FR-008**: Tapping a menu item MUST scroll to its section, leaving the section heading visible below the header.
 
 **Footer**
@@ -152,7 +154,7 @@ The header shows the logo and a menu of the page's sections. Tapping a menu item
 - **Default language is Arabic** (decided by the user for this feature; recorded in `docs/scope.md`).
 - The language choice is remembered on the device only (no account needed).
 - Prefilled message wording is a short friendly line in Egyptian Arabic and plain English (e.g. "Hi Point 1, I'm interested in personal training"); the studio can reword it later in the translation files.
-- On phones the header menu wraps as shown in `landing-ar-phone-1.png` rather than collapsing into a menu icon; the plan may revisit this if it proves too tall.
+- The phone menu button departs from `landing-ar-phone-1.png`, which shows the menu wrapping; the button and open menu follow the landing-v2 style.
 - The member log-in page already exists as a placeholder route from the scaffold; this feature only links to it.
 - Social profile URLs are dummy values until the studio provides real ones.
 - WhatsApp leads not reaching the admin leads list remains an open item in `docs/scope.md` and is not addressed here.
