@@ -4,7 +4,7 @@
 
 ## Summary
 
-Add the landing page's first section: a dark band right under the 001 header, with an orange eyebrow (dummy area), the page's `h1` headline, an intro line, a primary WhatsApp pill (general message) and an outlined "See memberships" pill. Until 006 registers a `memberships` section, that pill opens WhatsApp about memberships; afterwards it links to `#memberships`. Below the buttons, two hours lines (opening hours, women-only sessions) are built from gym-info data. Beside the text on desktop and below it on phones is a free-licence stock gym photo. Gym info gains closed days and a women-only sessions list, and the mock data gets the studio's real hours. A pure time describer plus `hours.*` translation keys produce the colloquial Arabic times from the design ("1 الضهر", "11 بالليل"). 007 and 009 will reuse that formatting.
+Add the landing page's first section: a dark band right under the 001 header, with an orange eyebrow (dummy area), the page's `h1` headline, an intro line, a primary WhatsApp pill (general message) and an outlined "See memberships" pill. Until 006 registers a `memberships` section, that pill opens WhatsApp about memberships; afterwards it links to `#memberships`. Below the buttons, two hours lines (opening hours, women-only sessions) are built from gym-info data. Beside the text on desktop and below it on phones is a free-licence stock gym photo (Unsplash). The eyebrow, headline, intro and photo come from a hero-content record in the data layer (mock JSON now), so the admin dashboard can edit them later. Gym info gains closed days and a women-only sessions list, and the mock data gets the studio's real hours. A pure time describer plus `hours.*` translation keys produce the colloquial Arabic times from the design ("1 الضهر", "11 بالليل"). 007 and 009 will reuse that formatting.
 
 ## Technical Context
 
@@ -12,7 +12,7 @@ Add the landing page's first section: a dark band right under the 001 header, wi
 
 **Primary Dependencies**: React Router 8, TanStack Query 5, react-i18next 18, Zod 4 (all installed; no new dependencies). ImageMagick is used once, offline, to resize the photo.
 
-**Storage**: Mock JSON `src/lib/mock/gym.json` via `src/lib/api/gym.ts` → `useGymInfo` (existing)
+**Storage**: Mock JSON via `src/lib/api/` → TanStack Query hooks: `gym.json` → `useGymInfo` (existing), new `hero.json` → `useHeroContent`
 
 **Testing**: Vitest + Testing Library (jsdom)
 
@@ -24,7 +24,7 @@ Add the landing page's first section: a dark band right under the 001 header, wi
 
 **Constraints**: CSS logical properties only; all copy in translation files; no hardcoded hours; 44×44 px targets; WCAG 2.1 AA on the dark band; no letter-spacing or uppercase for Arabic
 
-**Scale/Scope**: 1 section, 3 small components, 1 hook, 1 pure helper, 1 schema change, mock data update
+**Scale/Scope**: 1 section, 3 small components, 2 hooks, 1 pure helper, 1 schema change + 1 new schema, mock data
 
 ## Constitution Check
 
@@ -39,8 +39,8 @@ Read fresh from `CLAUDE.md`: "Non-negotiable technical rules" and "Branching & c
 | RLS on every table | N/A | No tables (mock data). The admin-edited hours record will need RLS when it moves to Supabase |
 | Schema changes via migrations | N/A | No database changes; Zod schema only |
 | Soft deletes | N/A | No deletes |
-| Shared Zod schemas in `lib/`, server-side enforcement | Pass | Closed entries and women-only sessions are defined in `src/lib/schemas/gym.ts`. Server-side enforcement comes with Supabase |
-| Server state via TanStack Query | Pass | Hours read through `useGymInfo`; no `useEffect` fetching; no new state library |
+| Shared Zod schemas in `lib/`, server-side enforcement | Pass | Closed entries and women-only sessions in `src/lib/schemas/gym.ts`; hero content in `src/lib/schemas/hero.ts`. Server-side enforcement comes with Supabase |
+| Server state via TanStack Query | Pass | Hours through `useGymInfo`, hero content through `useHeroContent`; no `useEffect` fetching; no new state library |
 | YouTube lazy-loaded | N/A | No video |
 | Tests for unlock/streak/achievements/RLS | N/A | None touched. Tests are still added for the schema, time describer, hours text and the button modes, because 007 and 009 reuse them |
 | Never log secrets/personal data | Pass | Nothing logged |
@@ -61,6 +61,7 @@ specs/002-hero/
 ├── quickstart.md
 ├── contracts/
 │   ├── hours.md
+│   ├── hero-content.md
 │   └── see-memberships.md
 ├── design/
 ├── checklists/requirements.md
@@ -81,22 +82,27 @@ src/
 ├── components/
 │   └── WhatsAppButton.tsx (+ .module.css)        # extended: 'hero' variant
 ├── hooks/
-│   └── useHoursText.ts (+ .test.tsx)             # new: language-bound hours formatters
+│   ├── useHoursText.ts (+ .test.tsx)             # new: language-bound hours formatters
+│   └── useHeroContent.ts                         # new: hero-content query
 ├── lib/
 │   ├── hours.ts (+ .test.ts)                     # new: pure describeTime()
 │   ├── schemas/gym.ts (+ gym.test.ts)            # changed: closed entries, womenOnlyHours
-│   └── mock/gym.json                             # real hours + women-only sessions
-├── assets/photos/
-│   ├── hero-gym-800.jpg, hero-gym-1400.jpg       # new: stock photo, resized
-│   └── README.md                                 # source, author, licence, date
-└── i18n/{ar,en}/common.json                      # hero.*, hours.* keys
+│   ├── schemas/hero.ts (+ hero.test.ts)          # new: hero-content schema
+│   ├── api/hero.ts, api/queryKeys.ts             # new fetch + query key
+│   ├── mock/gym.json                             # real hours + women-only sessions
+│   └── mock/hero.json                            # new: eyebrow, headline, intro, photo
+└── i18n/{ar,en}/common.json                      # hero.* interface labels, hours.* keys
+public/images/hero/
+├── hero-gym-800.jpg, hero-gym-1400.jpg           # stock photo, resized
+└── README.md                                     # source, licence, date, author note
 ```
 
 **Structure Decision**: Single web app in `src/`, following 001. Each landing section gets a folder under `src/routes/public/`, starting with `hero/`. Hours formatting goes in `src/lib/` and `src/hooks/` because 007 and 009 will reuse it.
 
 ## Dependencies and risks
 
-- **Stock photo download**: `images.unsplash.com` and `images.pexels.com` aren't on this session's network allowlist. Before or during implement, either the user adds the chosen photo, or the user allows one of those hosts. Everything else can be built without it, because the panel already handles a missing image.
+- **Stock photo transfer**: the chosen photo is resized and waiting in Composio's sandbox. Bringing it in needs `backend.composio.dev` allowed for this session, or the user adds the two files by hand. Everything else can be built without it, because the panel already handles a missing image.
+- **Admin editing** of hero content and hours is not in this feature. When Supabase arrives, the records need tables, migrations and RLS (public read, admin write).
 - **Arabic time words** (research §3) are a copy choice. The studio can reword them in the translation files.
 
 ## Complexity Tracking

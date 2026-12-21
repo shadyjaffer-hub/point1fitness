@@ -19,7 +19,8 @@
 - Q: Until the Memberships section (006) exists, what does "See memberships" do? → A: It opens a WhatsApp chat with the "gym membership" prefilled message (shared link builder); once 006 adds its section, it scrolls to it instead.
 - Q: What does the hero's women-only line show? → A: The actual days and times of every women-only session from the data (e.g. "Women-only: Sat, Sun, Tue · 5 PM – 8 PM · Mon, Wed, Thu · 9 AM – 1 PM"), not a session count.
 - Q: Can the opening-hours data mark a day as closed, so the hero can say so (design: "Closed Fridays")? → A: Yes. An opening-hours entry can be marked closed, with no times; the hero shows it as e.g. "Friday closed". The mock data marks Friday closed (see FR-011b).
-- Q: Until real gym photos exist, what fills the hero's photo panel? → A: A free-licence stock gym photo, so the page looks finished, replaced by a real studio photo later.
+- Q: Until real gym photos exist, what fills the hero's photo panel? → A: A free-licence stock gym photo, so the page looks finished, replaced by a real studio photo later. Chosen 2026-12-21: Unsplash "Dark gym interior with exercise equipment and weight machines" (https://unsplash.com/photos/iW79tgCbiMs).
+- Q: Must the hero's content be changeable later from the admin dashboard? → A: Yes. The eyebrow, headline, intro and photo (with its alt text) are a hero-content record in the data layer, in Arabic and English, like the hours. They are not in the translation files. The admin screen that edits them is later admin work. Button labels and the hours wording ("Open", "closed", time words) stay in the translation files as interface text; the hours themselves are already data.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -37,6 +38,7 @@ A visitor opens the site. The first thing they see, before scrolling, is what Po
 2. **Given** the same page in English, **When** it loads, **Then** the same content shows in English, left-to-right.
 3. **Given** the hero, **When** the visitor taps the main WhatsApp button, **Then** a WhatsApp chat opens with the studio's number and the general prefilled message in the page's language (the same message as the header button).
 4. **Given** a phone screen, **When** the page loads, **Then** the headline, intro line and the main WhatsApp button are visible without scrolling; the photo follows below the text.
+5. **Given** the eyebrow, headline, intro or photo is changed in the hero-content data, **When** the page reloads, **Then** the hero shows the new content in both languages with no code change.
 
 ---
 
@@ -75,14 +77,15 @@ A visitor who wants prices before messaging can tap "See memberships" next to th
 
 ### Edge Cases
 
-- The gym-info data is still loading or failed to load: the hero's headline, intro and photo still show; the hours lines and the WhatsApp button are left out rather than showing empty or broken text (the WhatsApp hook already returns nothing until the number is known). No layout jump large enough to move the buttons under the visitor's finger.
+- The gym-info data is still loading or failed to load: the hours lines and the WhatsApp buttons are left out rather than showing empty or broken text (the WhatsApp hook already returns nothing until the number is known). No layout jump large enough to move the buttons under the visitor's finger.
+- The hero content is still loading: the band keeps its size (no collapse and jump). If it fails to load, the hero band is not shown and the rest of the page, the header and the floating WhatsApp button still work.
 - There are no women-only hours in the data: the women-only line is not shown.
 - Several women-only sessions make the line long (e.g. on a 320 px phone): it wraps onto more lines, breaking between sessions where possible; nothing is truncated or clipped.
 - The opening hours have only one entry, or several: the line lists every entry in data order, separated the same way.
 - An opening-hours entry closes after midnight or at 23:59: times are shown as given, formatted for the language, with no attempt to reinterpret the day.
 - A long translated headline or intro line (e.g. a future copy change): text wraps; nothing is clipped or overlaps the photo at any width from 320 px up.
 - The services strip (003) will later overlap the hero's bottom edge: the hero must leave room for it at its bottom without this feature building the strip.
-- No real photo yet: a free-licence stock gym photo is used (FR-006); swapping in the real photo is a one-file change.
+- No real photo yet: a free-licence stock gym photo is used (FR-006); swapping in the real photo is a data change (later an admin upload), not a code change.
 - The photo fails to load or is slow: the panel keeps its size and shows the dark panel colour, so the text and buttons don't move.
 
 ## Design *(mandatory for any feature with screens)*
@@ -104,9 +107,10 @@ A visitor who wants prices before messaging can tap "See memberships" next to th
 **Content**
 
 - **FR-003**: The hero MUST show, in this order: an eyebrow line naming the studio type and location, a large headline, a one-paragraph intro line, the WhatsApp button and the "See memberships" button, the opening-hours line, the women-only hours line, and a gym photo.
-- **FR-004**: All hero copy (eyebrow, headline, intro, button labels, hours line wording, photo alt text) MUST come from the Arabic and English translation files. Arabic copy MUST be Egyptian Arabic in the gym's friendly, colloquial voice, starting from the copy in the design screens.
+- **FR-004**: The hero's content (eyebrow, headline, intro, photo and its alt text) MUST come from a hero-content record in the data layer, entered in Arabic and English, so the admin dashboard can change it later with no code change (FR-004a). Interface text (button labels, the hours-line labels and time words) MUST come from the Arabic and English translation files. Nothing is written into the hero components. Arabic copy MUST be Egyptian Arabic in the gym's friendly, colloquial voice, starting from the copy in the design screens.
+- **FR-004a**: The hero-content record MUST hold: eyebrow, headline and intro (each Arabic + English text), and the photo (image address(es) at one or more widths, its pixel size, and alt text in Arabic and English). It is validated by a shared schema like the gym info, read through the same data layer, and lives in mock data until the database exists. Editing it is part of the admin panel's website content (`docs/scope.md`), not this feature.
 - **FR-005**: The headline MUST be the page's main heading (one per page), so screen readers and search engines read it as the page title.
-- **FR-006**: Until real photos exist, the gym photo MUST be a stock gym photo whose licence allows commercial use without attribution (e.g. the Unsplash or Pexels licence). Its source and licence MUST be recorded in the repository next to the image. It MUST NOT show another gym's name, logo or branding, or a recognisable person's face used as if they were a member or coach. The photo is shipped with the site (not hotlinked), sized for the web, kept in one place so swapping in the real photo is a one-file change, and has a meaningful alt text in both languages that does not claim it shows the studio. It MUST NOT delay the text and buttons from appearing.
+- **FR-006**: Until real photos exist, the gym photo MUST be a stock gym photo whose licence allows commercial use without attribution (e.g. the Unsplash or Pexels licence). Its source and licence MUST be recorded in the repository next to the image. It MUST NOT show another gym's name, logo or branding, or a recognisable person's face used as if they were a member or coach. The photo is shipped with the site (not hotlinked), sized for the web, referenced from the hero-content record (FR-004a) so swapping in the real photo is a data change, and has a meaningful alt text in both languages (in that record) that does not claim it shows the studio. It MUST NOT delay the text and buttons from appearing.
 
 **Calls to action**
 
@@ -143,7 +147,8 @@ A visitor who wants prices before messaging can tap "See memberships" next to th
 
 - **Opening hours** (existing, part of gym info, extended here): per entry, days (Arabic and English text), and either opening and closing times or a closed mark.
 - **Women-only hours** (new, part of gym info): per session, days (Arabic and English text), start time, end time. Real values in the mock data (FR-011b); later admin-editable with the rest of hours & contact.
-- **Hero copy** (translation files): eyebrow, headline, intro, button labels, hours wording, photo alt text.
+- **Hero content** (new, data layer; later admin-editable): eyebrow, headline, intro (Arabic and English), photo (image at one or more widths, size, alt text in Arabic and English).
+- **Hero interface text** (translation files): button labels, hours-line labels, time words.
 
 ## Success Criteria *(mandatory)*
 
@@ -152,7 +157,7 @@ A visitor who wants prices before messaging can tap "See memberships" next to th
 - **SC-001**: On a 360 px wide phone and on desktop, a first-time visitor sees what the studio is, where it is, and the WhatsApp button without scrolling, in both languages.
 - **SC-002**: The hero's WhatsApp button opens a chat with the studio and a prefilled message in the page's language in one tap, 100% of the time once the number is loaded.
 - **SC-003**: Changing opening or women-only hours in the gym-info data changes the hero lines in both languages, with zero code changes.
-- **SC-004**: No hero text is found outside the translation files, and no hours appear hardcoded in hero code.
+- **SC-004**: Every piece of hero content (eyebrow, headline, intro, photo, alt text) and both hours lines change when the data changes, with zero code changes; no hero text is written in components.
 - **SC-005**: The hero matches the landing-v2 design at desktop and phone widths in both languages (excluding the strip and offer bar, which belong to other features).
 - **SC-006**: The hero passes a WCAG 2.1 AA check (contrast, keyboard, touch targets, heading structure) in both languages.
 - **SC-007**: The page, with the hero, stays interactive within ~3 s on a mid-range Android phone over 4G; the photo never blocks the text and buttons.
@@ -160,10 +165,10 @@ A visitor who wants prices before messaging can tap "See memberships" next to th
 ## Assumptions
 
 - The hero's WhatsApp button uses the same general prefilled message as the header and floating buttons (no hero-specific message).
-- Copy starts from the design screens: EN eyebrow "Fitness studio · New Cairo" (area is a dummy), headline "Train with a point.", intro "Personal training, open gym, classes and nutrition plans under one roof — with dedicated women-only hours. Send us a message and a coach will get you started."; AR eyebrow "فيتنس ستوديو · التجمع الخامس، القاهرة", headline "ابدأ من النقطة الصح.", intro "تدريب شخصي، جيم، كلاسات وأنظمة أكل في مكان واحد، ومواعيد مخصوصة للسيدات. ابعتلنا رسالة وكوتش هيبدأ معاك من أول يوم." The studio can reword them in the translation files.
+- The hero-content mock data starts from the design screens: EN eyebrow "Fitness studio · New Cairo" (area is a dummy), headline "Train with a point.", intro "Personal training, open gym, classes and nutrition plans under one roof — with dedicated women-only hours. Send us a message and a coach will get you started."; AR eyebrow "فيتنس ستوديو · التجمع الخامس، القاهرة", headline "ابدأ من النقطة الصح.", intro "تدريب شخصي، جيم، كلاسات وأنظمة أكل في مكان واحد، ومواعيد مخصوصة للسيدات. ابعتلنا رسالة وكوتش هيبدأ معاك من أول يوم." The studio can reword them in the data now, and from the admin dashboard later.
 - The hours given in the brief are the studio's real hours; they replace the earlier dummy mock values (Sat–Thu 06:00–23:00, Fri 14:00–22:00). Until the admin panel and database exist, the mock data is where they live.
 - Days with no entry in the opening hours are not mentioned; to say a day is closed, the data holds a closed entry for it (FR-011a).
-- The eyebrow's area is a dummy value ("New Cairo" from the design) kept as copy in the translation files, not part of the gym-info data, so the real area is a one-line change in each language; the full address belongs to Visit us (009).
+- The eyebrow's area is a dummy value ("New Cairo" from the design) inside the eyebrow text of the hero-content record, so the real area is a data change in each language; the full address belongs to Visit us (009).
 - "Women-only hours summary" in the brief is met by the days-and-times line decided in Clarifications (it covers all six weekly sessions in two entries).
 - "A placeholder image until real photos arrive" is met by the free-licence stock photo decided in Clarifications.
 - The stock photo departs from the design's neutral placeholder panel by the user's choice (Clarifications); its framing follows the design's panel (rounded, dark, same proportions).

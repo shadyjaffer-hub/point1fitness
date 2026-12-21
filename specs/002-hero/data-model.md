@@ -46,18 +46,29 @@ Array order is display order.
 
 `describeTime(hhmm) → { hour: 1–12, minute: string | null, period }`, where `minute` is `null` for `:00` and `period` is `lateNight | morning | noon | afternoon | evening` (bands in research §3). Turned into text only through translation keys.
 
-## Hero copy — `src/i18n/{ar,en}/common.json`
+## Hero content (new) — `src/lib/schemas/hero.ts`, mock `src/lib/mock/hero.json`
 
-| Key | English (from design) |
+Admin-editable later (website content); mock data for now. Read through `useHeroContent()`.
+
+| Field | Type | Rules |
+|---|---|---|
+| `eyebrow` | `LocalizedText` | both languages, non-empty |
+| `headline` | `LocalizedText` | both languages, non-empty |
+| `intro` | `LocalizedText` | both languages, non-empty |
+| `photo.sources` | `{ url, width }[]` | at least one; `url` is a site-relative path or `https://` URL; `width` a positive integer |
+| `photo.width`, `photo.height` | integer | intrinsic size, used to reserve space |
+| `photo.alt` | `LocalizedText` | must not claim the photo shows the studio |
+
+Mock values: EN eyebrow "Fitness studio · New Cairo" *(area is a dummy)*, headline "Train with a point.", intro "Personal training, open gym, classes and nutrition plans under one roof — with dedicated women-only hours. Send us a message and a coach will get you started." Arabic from the spec's Assumptions. Photo sources `/images/hero/hero-gym-800.jpg` (800) and `/images/hero/hero-gym-1400.jpg` (1400), size 1400×933, alt "Gym training floor" / "صالة تدريب في جيم".
+
+## Hero interface text — `src/i18n/{ar,en}/common.json`
+
+| Key | English |
 |---|---|
-| `hero.eyebrow` | Fitness studio · New Cairo *(area is a dummy)* |
-| `hero.title` | Train with a point. |
-| `hero.intro` | Personal training, open gym, classes and nutrition plans under one roof — with dedicated women-only hours. Send us a message and a coach will get you started. |
 | `hero.whatsapp` | Chat with us on WhatsApp |
 | `hero.seeMemberships` | See memberships |
 | `hero.openLabel` | Open |
 | `hero.womenOnlyLabel` | Women-only: |
-| `hero.photoAlt` | Gym training floor |
 | `hours.time` / `hours.timeWithMinutes` / `hours.range` / `hours.closed` / `hours.period.*` | see research §3–4 |
 
 The Arabic text is in the spec's Assumptions and research §3. Arabic must have every key English has (the existing compile-time check).
