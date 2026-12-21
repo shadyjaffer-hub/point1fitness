@@ -45,7 +45,8 @@
     "floating": "واتساب",
     "message": {
       "general": "أهلاً Point 1! ممكن أعرف تفاصيل أكتر عن الجيم؟",
-      "service": "أهلاً Point 1! عندي اهتمام بـ{{service}}، ممكن تفاصيل أكتر؟"
+      "service": "أهلاً Point 1! عندي اهتمام بـ{{service}}، ممكن تفاصيل أكتر؟",
+      "classesSchedule": "أهلاً Point 1! ممكن تبعتولي جدول الكلاسات بتاع الأسبوع ده؟"
     }
   },
   "services": {
@@ -58,6 +59,17 @@
     "membership1Year": "اشتراك السنة",
     "offers": "العرض الحالي",
     "challenges": "التحديات"
+  },
+  "servicesStrip": {
+    "heading": "أنا مهتم بـ",
+    "opensWhatsApp": "بيفتح واتساب في تاب جديدة",
+    "tiles": {
+      "personalTraining": "تدريب شخصي",
+      "gymMembership": "اشتراك جيم",
+      "classes": "كلاسات",
+      "nutritionPlans": "نظام أكل",
+      "womenOnlyHours": "مواعيد السيدات"
+    }
   },
   "header": {
     "sections": "أقسام الصفحة",
@@ -75,5 +87,8 @@
     "facebook": "فيسبوك",
     "tiktok": "تيك توك"
   },
-  "newTab": "(بيفتح في تاب جديدة)"
+  "newTab": "(بيفتح في تاب جديدة)",
+  "sections": {
+    "services": "الخدمات"
+  }
 }

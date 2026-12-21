@@ -10,8 +10,21 @@ export interface PageSection {
 }
 
 /**
- * Sections on the landing page, in page order. Empty until the section features (002–011)
- * land: each adds its entry here, its label under `sections.<id>` in both translation files,
+ * Ids of landing-page sections that other features link to. One spelling per id, so a link to a
+ * section that is renamed fails the build instead of silently falling back.
+ * 003's strip jumps to `memberships` (006) and `women-only` (007) once they are registered
+ * (specs/003-services-strip/contracts/services-strip.md).
+ */
+export const SECTION_IDS = {
+  services: 'services',
+  memberships: 'memberships',
+  womenOnly: 'women-only',
+} as const;
+
+/**
+ * Sections on the landing page, in page order. Each section feature (002–011) adds its entry here, its label under `sections.<id>` in both translation files,
  * and renders itself in HomePage with id={id}. See specs/001-page-shell/contracts/page-sections.md.
  */
-export const PAGE_SECTIONS: readonly PageSection[] = [];
+export const PAGE_SECTIONS: readonly PageSection[] = [
+  { id: SECTION_IDS.services, labelKey: 'sections.services' }, // 003 services strip
+];

@@ -25,8 +25,8 @@
 - **Alternatives**: Negative top margin pulling the card into the hero (overlaps the header while there is no hero; couples the two features' spacing); having the hero render the strip (breaks feature separation).
 
 ## 6. Breakpoint
-- **Decision**: One row of five at `min-width: 900px` (the shell's existing desktop breakpoint), a stacked list below — no intermediate grid (clarification Q1). In the row, tile names may wrap to two lines ("Women-only hours"); at 900 px with the card's inline padding each tile is ~150 px wide, which fits the icon, a two-line name and the chevron.
-- **Rationale**: Reuses the shell breakpoint so the header and strip switch together; the design's desktop frame (920 px) shows the row fitting at that width.
+- **Decision**: One row of five at `min-width: 1080px`, a stacked list below — no intermediate grid (clarification Q1). In the row, tile names may wrap to two lines ("Women-only hours").
+- **Rationale**: Planned as the shell's 900 px breakpoint, but measured during implementation (T017): at 900 px tiles are ~148 px wide and English "Women-only hours" wraps to three lines, breaking FR-013. 1080 px is the narrowest width where every name fits on two lines in both languages (tiles ~184 px). Tablets in landscape (1024 px) get the list, which Q1 allows.
 
 ## 7. Tile markup and accessibility
 - **Decision**: The tiles are an ordered list (`<ul>`; DOM order = reading order, so RTL places the first tile on the right automatically). Each tile is one `<a>` spanning the whole tile (≥ 44 px tall). WhatsApp tiles: `target="_blank" rel="noopener noreferrer"`, accessible name = tile name + "opens WhatsApp in a new tab". Jump tiles: `href="#<id>"`, accessible name = tile name. Icons and chevron are `aria-hidden`. The section is labelled by its heading. The chevron is mirrored in RTL with `:dir(rtl) { transform: scaleX(-1) }` (FR-015).

@@ -38,4 +38,18 @@ describe('useWhatsAppLink', () => {
     await act(() => i18n.changeLanguage('ar'));
     expect(messageOf(result.current)).toContain('التدريب الشخصي');
   });
+
+  it('uses a given message key instead of the service message', async () => {
+    const { result } = renderHook(
+      () => useWhatsAppLink('classes', { messageKey: 'whatsapp.message.classesSchedule' }),
+      { wrapper },
+    );
+    await waitFor(() => expect(result.current).toBeDefined());
+    expect(messageOf(result.current)).toBe(i18n.t('whatsapp.message.classesSchedule'));
+
+    await act(() => i18n.changeLanguage('ar'));
+    expect(messageOf(result.current)).toBe(
+      i18n.t('whatsapp.message.classesSchedule', { lng: 'ar' }),
+    );
+  });
 });

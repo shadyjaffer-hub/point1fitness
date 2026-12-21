@@ -13,13 +13,13 @@ Expected: all pass. Tests cover tile resolution (jump vs WhatsApp, see [contract
 ```bash
 npm run dev
 ```
-Open the printed URL. Compare against `design/` at a desktop width (≥ 900 px) and a phone width (≈ 390 px), in Arabic (default) and English (header language switch).
+Open the printed URL. Compare against `design/` at a desktop width (≥ 1080 px) and a phone width (≈ 390 px), in Arabic (default) and English (header language switch).
 
 | # | Check | Expected | Spec |
 |---|---|---|---|
 | 1 | Page loads in Arabic | Strip right after the hero (or header, before 002), card overlapping the dark band; heading "أنا مهتم بـ"; first tile on the right; chevrons point left; no letter-spacing/uppercase | FR-001, FR-002, FR-014, FR-015 |
-| 2 | Width ≥ 900 px | One row of five, order: personal training, gym membership, classes, nutrition plans, women-only hours | FR-013 |
-| 3 | Width 600–899 px and ≈ 390 px | Stacked list, one tile per row, same order; no 3 + 2 grid | FR-013 (Q1) |
+| 2 | Width ≥ 1080 px | One row of five, order: personal training, gym membership, classes, nutrition plans, women-only hours | FR-013 |
+| 3 | Width 600–1079 px and ≈ 390 px | Stacked list, one tile per row, same order; no 3 + 2 grid | FR-013 (Q1) |
 | 4 | Tap Personal training / Nutrition plans | New tab, wa.me with the studio number, message names the service in the page language | FR-006 |
 | 5 | Tap Classes | Message asks for this week's class schedule, in the page language | FR-007 |
 | 6 | Tap Gym membership / Women-only hours (before 006/007) | WhatsApp, shared message naming the service | FR-008, FR-009 |

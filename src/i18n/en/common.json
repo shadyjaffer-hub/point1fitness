@@ -45,7 +45,8 @@
     "floating": "WhatsApp",
     "message": {
       "general": "Hi Point 1! I'd like to know more about the studio.",
-      "service": "Hi Point 1! I'm interested in {{service}}. Can you tell me more?"
+      "service": "Hi Point 1! I'm interested in {{service}}. Can you tell me more?",
+      "classesSchedule": "Hi Point 1! Can you send me this week's class schedule?"
     }
   },
   "services": {
@@ -58,6 +59,17 @@
     "membership1Year": "the 1-year membership",
     "offers": "your current offer",
     "challenges": "the challenges"
+  },
+  "servicesStrip": {
+    "heading": "I'm interested in",
+    "opensWhatsApp": "opens WhatsApp in a new tab",
+    "tiles": {
+      "personalTraining": "Personal training",
+      "gymMembership": "Gym membership",
+      "classes": "Classes",
+      "nutritionPlans": "Nutrition plans",
+      "womenOnlyHours": "Women-only hours"
+    }
   },
   "header": {
     "sections": "Page sections",
@@ -75,5 +87,8 @@
     "facebook": "Facebook",
     "tiktok": "TikTok"
   },
-  "newTab": "(opens in a new tab)"
+  "newTab": "(opens in a new tab)",
+  "sections": {
+    "services": "Services"
+  }
 }

@@ -4,7 +4,7 @@
 
 ## Summary
 
-Add the "I'm interested in" strip as the first section of the landing page body (it will sit right after the 002 hero): a white card with a small heading and five fixed service tiles (icon, name, chevron). Each tile is a single link. Personal training, classes and nutrition plans link to WhatsApp through the shared link hook from 001; classes uses its own "send me this week's class schedule" message. Gym membership and women-only hours link to `#memberships` / `#women-only` when those sections are in the page-section registry, and to WhatsApp (shared service message) until then — so 006 and 007 switch the tiles just by registering their sections. One row of five from 900 px up, a stacked list below. The strip registers itself as the "Services" section so it joins the header and footer menus. The overlap with the hero comes from the strip's own dark top band, so it looks right with or without the hero.
+Add the "I'm interested in" strip as the first section of the landing page body (it will sit right after the 002 hero): a white card with a small heading and five fixed service tiles (icon, name, chevron). Each tile is a single link. Personal training, classes and nutrition plans link to WhatsApp through the shared link hook from 001; classes uses its own "send me this week's class schedule" message. Gym membership and women-only hours link to `#memberships` / `#women-only` when those sections are in the page-section registry, and to WhatsApp (shared service message) until then — so 006 and 007 switch the tiles just by registering their sections. One row of five from 1080 px up (measured; see research §6), a stacked list below. The strip registers itself as the "Services" section so it joins the header and footer menus. The overlap with the hero comes from the strip's own dark top band, so it looks right with or without the hero.
 
 ## Technical Context
 
@@ -74,7 +74,7 @@ src/
 │   ├── sections.ts                      # + SECTION_IDS constants; + { id: 'services' } entry
 │   └── home/
 │       ├── ServicesStrip.tsx            # new: the section (card, heading, tile list)
-│       ├── ServicesStrip.module.css     # new: card, dark top band, row ≥ 900 px / list below
+│       ├── ServicesStrip.module.css     # new: card, dark top band, row ≥ 1080 px / list below
 │       ├── ServiceTile.tsx              # new: one tile; link, or inert while its WhatsApp link isn't ready
 │       ├── serviceTiles.ts              # new: the five tiles (id, icon, target) + resolveTileTarget()
 │       ├── serviceTiles.test.ts         # new: jump vs WhatsApp resolution
