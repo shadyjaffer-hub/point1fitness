@@ -8,7 +8,7 @@ Statuses: `Next` → `In spec` → `In design` → `In build` → `In review` �
 |---|---|---|---|---|
 | 000 | Project scaffold (Vite + React, routing, TanStack Query, i18n with RTL, design tokens, lint, Vitest, CI build check, mock data layer) | Done | — (`chore/scaffold`, not a Spec Kit feature) | Prerequisite for everything below |
 | 001 | Page shell: header, language switch, footer, floating WhatsApp button, shared WhatsApp links | Done | `specs/001-page-shell/` | Designed in `/design/landing-v2/` |
-| 002 | Hero | Planned |  |  |
+| 002 | Hero | In spec | `specs/002-hero/` | Designed in `/design/landing-v2/` |
 | 003 | Services strip | Planned |  |  |
 | 004 | Transformations | Planned |  |  |
 | 005 | Offers (offer bar, section, countdown) | Planned |  |  |
