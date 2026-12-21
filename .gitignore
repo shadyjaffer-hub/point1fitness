@@ -1,4 +1,19 @@
-.DS_Store
-
 # Spec Kit's pointer to the feature in progress — local to each checkout
 .specify/feature.json
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Local env files (.env.example is committed)
+.env
+.env.*
+!.env.example
+*.local
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/

@@ -22,7 +22,7 @@ Don't duplicate their content here — read them when you need the detail. This 
 
 ## Current build state
 - Architecture is fully decided (see `/docs/architecture.md` decisions log) — stack: React + Vite + Capacitor + Supabase + YouTube video embeds
-- No production app code written yet — this is the scaffolding starting point
+- Project scaffold in place (backlog 000): routing, data layer on mock data, i18n, tokens, lint, tests, CI. No product features built yet
 - Design references: `/design/landing-v2/` (current) and `/design/mockup.html` (old dark direction, member-flow structure only). Neither is production code.
 - Build order: frontend first on mock data (public site, then admin panel), Supabase after — see the 2026-12-11 decision log entry
 
