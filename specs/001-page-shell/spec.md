@@ -16,6 +16,7 @@
 
 - Q: Where should the language switch sit? → A: In the header, next to the WhatsApp button, on every screen size.
 - Q: On phones, should the header menu wrap or fold into a menu button? → A: Fold behind a menu button; logo, WhatsApp button and language switch stay visible.
+- Q: Before sections exist, should menus show all items or only those whose section exists? → A: Only items whose section exists; menus are empty until later features add sections; tests use test-only sections.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -59,7 +60,7 @@ The header shows the logo and a menu of the page's sections. Tapping a menu item
 
 **Why this priority**: Navigation matters once sections exist; until then the menu has nowhere to go, so it ranks below contact and language.
 
-**Independent Test**: With placeholder anchors for each section, tap each header and footer menu item and check the page moves to the matching anchor; tap the logo and return to the top; tap member log-in and land on the log-in page; tap each social link and open that profile in a new tab.
+**Independent Test**: With test-only sections on the page, tap each header and footer menu item and check the page moves to the matching anchor; tap the logo and return to the top; tap member log-in and land on the log-in page; tap each social link and open that profile in a new tab.
 
 **Acceptance Scenarios**:
 
@@ -124,7 +125,7 @@ The header shows the logo and a menu of the page's sections. Tapping a menu item
 
 **Scope limits**
 
-- **FR-017**: The page body between header and footer MUST stay empty in this feature apart from placeholder anchors needed to test navigation; no section content is built here.
+- **FR-017**: The page body between header and footer MUST stay empty in this feature; no section content and no placeholder anchors ship. Each later section feature makes its own menu item appear by adding its section. Navigation is tested with test-only sections that never ship.
 - **FR-018**: This feature MUST NOT add any admin panel screen or behaviour.
 
 **Quality**
