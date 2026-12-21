@@ -32,5 +32,6 @@
 ## Notes
 
 - Two [NEEDS CLARIFICATION] markers ("See memberships" behaviour before 006; women-only line format) were resolved in `/speckit-clarify` on 2026-12-21, along with closed days in the hours data and the stand-in photo.
+- 2026-12-21 second pass: spec updated from the revised brief (real hours into mock data, dummy area in the eyebrow); re-validated, all items pass.
 - Repo paths (gym-info data, HomePage, shared WhatsApp link) are named as references to what 001 built, matching the 001 spec's convention; no new technology is prescribed.
 - Items marked incomplete require spec updates before `/speckit-clarify` or `/speckit-plan`
