@@ -200,7 +200,7 @@ src/
 - Concrete variables TBD until backend/auth/video hosting are decided
 
 ## CI
-- GitHub Actions (`.github/workflows/ci.yml`) on every push and pull request: `npm ci`, `npm run build` (type-check + Vite build), `npm test` (Vitest). Node version comes from `.nvmrc`
+- GitHub Actions (`.github/workflows/ci.yml`) on every push and pull request: `npm ci`, `npm run lint` (ESLint), `npm run build` (type-check + Vite build), `npm test` (Vitest). Node version comes from `.nvmrc`
 - Revisit deployment once hosting is confirmed
 
 ## Branching & Version Control Strategy
@@ -330,7 +330,7 @@ The leads form is a public, unauthenticated endpoint — these get spammed.
 | 2026-12-21 | TypeScript (strict) for all app code | Typed Zod schemas and translation keys catch mismatches at build time, including a key missing from Arabic. Made with the scaffold (backlog 000); easy to revisit now, expensive later |
 | 2026-12-21 | Component styles in CSS Modules; tokens as CSS variables in `src/theme/` | Built into Vite, no extra dependency, scoped class names. Tokens stay plain CSS so they work everywhere, including outside React |
 | 2026-12-21 | Node 26 LTS, pinned in `.nvmrc` (minimum 24 in `package.json`) | Capacitor 9's CLI requires Node 24 or newer; CI reads the same `.nvmrc` |
-| 2026-12-21 | CI runs build and tests on every push and PR | A test suite now exists (backlog 000); supersedes the 2026-09-09 build-check-only entry |
+| 2026-12-21 | CI runs lint, build and tests on every push and PR | A test suite now exists (backlog 000); lint catches stray `console` calls and hook mistakes before review. Supersedes the 2026-09-09 build-check-only entry |
 
 ## Design Reference
 **Current:** `/design/landing-v2/` — exported screens of the landing page (English + Arabic, desktop + phone) and the admin panel (leads on desktop + phone, offers builder). Live canvas: https://claude.ai/artifact/77K6hC1JmYQwwCn2YtJ6iv
