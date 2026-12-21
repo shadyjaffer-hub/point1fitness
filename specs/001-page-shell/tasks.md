@@ -19,7 +19,7 @@ description: "Tasks for 001 Landing Page Shell"
 
 ## Phase 1: Setup
 
-- [ ] T001 Remove the temporary setup-check page: empty `src/routes/public/HomePage.tsx` to a bare body (no sections), delete `src/routes/public/HomePage.module.css` and `src/lib/schemas/setupCheck.ts`, and remove the `setupCheck` and `placeholder`-unused keys from `src/i18n/en/common.json` and `src/i18n/ar/common.json` (research.md §9)
+- [ ] T001 Remove the temporary setup-check page: empty `src/routes/public/HomePage.tsx` to a bare body (no sections), delete `src/routes/public/HomePage.module.css` and `src/lib/schemas/setupCheck.ts`, and remove the `setupCheck` keys (and any other keys left unused) from `src/i18n/en/common.json` and `src/i18n/ar/common.json` (research.md §9)
 - [ ] T002 [P] Add inline SVG icon components (WhatsApp, menu, close, Instagram, Facebook, TikTok), each `aria-hidden`, in `src/components/icons/`
 
 ---
