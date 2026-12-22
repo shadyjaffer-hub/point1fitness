@@ -85,7 +85,7 @@ A visitor who wants to see proof first taps "Results" in the header (or footer) 
 **Content**
 
 - **FR-003**: The section MUST show, in this order: an eyebrow, a headline, then one card for every transformation in the data, in data order, with no cap on the number shown.
-- **FR-004**: Each card MUST show a before photo and an after photo side by side, each with a visible "Before" / "After" label in the page's language; the member's display name (first name and last initial); and a short result line.
+- **FR-004**: Each card MUST show a before frame and an after frame side by side, each holding its photo when the entry has one (a plain frame otherwise, FR-008), and each with a visible "Before" / "After" label in the page's language; the member's display name (first name and last initial); and a short result line.
 - **FR-005**: The transformations MUST come from a transformations record in the data layer (a list of entries, each with: display name and result line in Arabic and English, a before photo and an after photo, each optional, and when present holding image address(es) at one or more widths, pixel size and alt text in Arabic and English). It is validated by a shared schema, read through the same data layer as the hero content, and lives in mock data until the database exists, so the admin panel can edit it later (`docs/scope.md`, Admin/Coach Flow: website content → transformations) with no code change. Building that admin screen is not part of this feature.
 - **FR-006**: Interface text — the eyebrow, the headline, the "Before" / "After" labels and the menu label — MUST come from the Arabic and English translation files. Nothing is written into the components. Arabic copy MUST be Egyptian Arabic in the gym's voice, starting from the design screens.
 - **FR-007**: The headline MUST be a section heading one level below the page's main heading (the hero headline), so the page keeps one main heading.
@@ -113,7 +113,7 @@ A visitor who wants to see proof first taps "Results" in the header (or footer) 
 
 ### Key Entities
 
-- **Transformation** (new, data layer; later admin-editable): display name (first name + last initial) in Arabic and English; result line in Arabic and English; before photo and after photo, each optional (plain frame when absent); a present photo has image source(s) at one or more widths, pixel size, and alt text in Arabic and English. Shown in list order.
+- **Transformation** (new, data layer; later admin-editable): a stable id (so the admin panel can address an entry); display name (first name + last initial) in Arabic and English; result line in Arabic and English; before photo and after photo, each optional (plain frame when absent); a present photo has image source(s) at one or more widths, pixel size, and alt text in Arabic and English. Shown in list order.
 - **Transformations interface text** (translation files): eyebrow, headline, "Before" / "After" labels, menu label "Results".
 
 ## Success Criteria *(mandatory)*
