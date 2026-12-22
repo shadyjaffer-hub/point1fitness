@@ -21,16 +21,15 @@ Supersedes the Section, Bar-link and menu parts of `specs/005-offers/contracts/o
 | pending | — | heading row, `aria-busy`, placeholder |
 | absent | — | nothing; menu hides "Memberships" |
 | loaded | 0 | "Starting from", regular cards, perks |
-| loaded | 1 | strip (no tabs), cards with offer prices for included plans, terms, perks |
-| loaded | 2+ | strip with tabs (soonest first, selected), selected offer drives cards/terms |
+| loaded | 1+ | strip for the soonest-ending live offer (the bar's), cards with offer prices for included plans, terms, perks; no tabs |
 
 ## Offer bar
 
-- Unchanged from 005 except the link: "See the offer" → `#memberships`, and it dispatches `SHOW_SOONEST_OFFER_EVENT`, now exported from `src/routes/public/memberships/Memberships.tsx`.
+- Unchanged from 005 except the link: "See the offer" → `#memberships`, a plain link (005's `SHOW_SOONEST_OFFER_EVENT` is removed: the section always shows the bar's offer).
 
 ## WhatsApp
 
-- Card button: `useWhatsAppLink(undefined, { messageKey: 'whatsapp.message.plan', values: { plan } })`, or `whatsapp.message.planOffer` with `{ plan, offer }` when the card's plan is in the selected offer.
+- Card button: `useWhatsAppLink(undefined, { messageKey: 'whatsapp.message.plan', values: { plan } })`, or `whatsapp.message.planOffer` with `{ plan, offer }` when the card's plan is in the live offer shown.
 
 ## Menus
 

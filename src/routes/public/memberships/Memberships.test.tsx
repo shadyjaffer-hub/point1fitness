@@ -1,4 +1,4 @@
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import i18n from '../../../i18n';
 import { fetchMemberships } from '../../../lib/api/memberships';
 import { fetchOffers } from '../../../lib/api/offers';
@@ -272,76 +272,33 @@ describe('Memberships', () => {
   });
 
   describe('with several live offers', () => {
-    const soon = makeOffer({ id: 'winter', endDate: dateFromToday(5) });
-    const later = makeOffer({
-      id: 'couples',
-      name: { en: 'Couples offer', ar: 'عرض الاتنين' },
-      endDate: dateFromToday(30),
-      terms: { en: 'Couples terms.', ar: 'شروط الاتنين.' },
-      plans: [
-        {
-          planId: '1-year',
-          discount: { type: 'percent', percent: 30 },
-          bonusMonths: 0,
-          bonusNeedsGroup: false,
-        },
-      ],
-    });
-
-    beforeEach(() => {
+    it('shows only the one ending soonest, the same as the offer bar, with no tabs', async () => {
+      const soon = makeOffer({ id: 'winter', endDate: dateFromToday(5) });
+      const later = makeOffer({
+        id: 'couples',
+        name: { en: 'Couples offer', ar: 'عرض الاتنين' },
+        endDate: dateFromToday(30),
+        terms: { en: 'Couples terms.', ar: 'شروط الاتنين.' },
+      });
       vi.mocked(fetchOffers).mockResolvedValue([later, soon]);
-    });
-
-    it('shows a tab per offer in the strip, soonest end first and selected', async () => {
-      renderWithProviders(<Memberships />);
-      const tabs = await screen.findAllByRole('tab');
-      expect(tabs.map((tab) => tab.textContent)).toEqual(['Winter offer', 'Couples offer']);
-      expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
-      expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Winter offer');
-      expect(screen.getByRole('tabpanel')).toHaveAttribute('tabindex', '0');
-      const plansId = screen.getByRole('list', { name: '' }).id;
-      expect(tabs[0]?.getAttribute('aria-controls')).toContain(plansId);
-    });
-
-    it('switches strip, prices, terms and messages with the tab, by click and arrow keys', async () => {
-      renderWithProviders(<Memberships />);
-      const [first, second] = (await screen.findAllByRole('tab')) as [HTMLElement, HTMLElement];
-      fireEvent.click(second);
-      const [oneMonth, , oneYear] = (await cards()) as [HTMLElement, HTMLElement, HTMLElement];
-      expect(screen.getByRole('tabpanel')).toHaveTextContent('Couples offer');
-      expect(oneMonth).not.toHaveTextContent('Was');
-      expect(oneYear).toHaveTextContent('Was 10,000 EGP · Save 30%');
-      expect(oneYear).toHaveTextContent('7,000 EGP');
-      expect(screen.getByText('Couples terms.')).toBeInTheDocument();
-      expect(messageOf(within(oneYear).getByRole('link'))).toContain('Couples offer');
-
-      fireEvent.keyDown(second, { key: 'ArrowRight' }); // wraps to the first
-      expect(first).toHaveAttribute('aria-selected', 'true');
-      expect(first).toHaveFocus();
-      fireEvent.keyDown(first, { key: 'End' });
-      expect(second).toHaveAttribute('aria-selected', 'true');
-
-      await act(() => i18n.changeLanguage('ar'));
-      fireEvent.keyDown(second, { key: 'ArrowLeft' }); // next in RTL: wraps to the first
-      expect(screen.getAllByRole('tab')[0]).toHaveAttribute('aria-selected', 'true');
-    });
-
-    it('selects the soonest offer again when the bar\'s "See the offer" is clicked', async () => {
       renderWithProviders(
         <>
           <OfferBar />
           <Memberships />
         </>,
       );
-      const [, second] = (await screen.findAllByRole('tab')) as [HTMLElement, HTMLElement];
-      fireEvent.click(second);
-      expect(screen.getByRole('tabpanel')).toHaveTextContent('Couples offer');
-
-      const see = screen.getByRole('link', { name: 'See the offer' });
-      expect(see).toHaveAttribute('href', '#memberships');
-      fireEvent.click(see);
-      expect(screen.getAllByRole('tab')[0]).toHaveAttribute('aria-selected', 'true');
-      expect(screen.getByRole('tabpanel')).toHaveTextContent('Winter offer');
+      const [oneMonth] = (await cards()) as [HTMLElement];
+      const section = screen.getByRole('region', { name: 'Pick your commitment.' });
+      expect(await within(section).findByText('Winter offer')).toBeInTheDocument();
+      expect(within(section).queryByText('Couples offer')).toBeNull();
+      expect(screen.queryByText('Couples terms.')).toBeNull();
+      expect(screen.queryByRole('tablist')).toBeNull();
+      expect(screen.queryByRole('tab')).toBeNull();
+      expect(messageOf(await within(oneMonth).findByRole('link'))).toContain('Winter offer');
+      expect(screen.getByRole('link', { name: 'See the offer' })).toHaveAttribute(
+        'href',
+        '#memberships',
+      );
     });
   });
 
@@ -395,14 +352,15 @@ describe('Memberships', () => {
       expect(after.querySelector('s')).toBeNull();
     });
 
-    it('lets the next offer take over when the selected one ends', async () => {
+    it('lets the next live offer take over when the shown one ends', async () => {
       vi.mocked(fetchOffers).mockResolvedValue([winter, january]);
       renderWithProviders(<Memberships />);
-      expect(await screen.findAllByRole('tab')).toHaveLength(2);
+      expect(await screen.findByText('Winter offer')).toBeInTheDocument();
+      expect(screen.queryByText('January offer')).toBeNull();
       await act(async () => {
         await vi.advanceTimersByTimeAsync(6000);
       });
-      expect(screen.queryByRole('tablist')).toBeNull();
+      expect(screen.queryByText('Winter offer')).toBeNull();
       expect(screen.getByText('January offer')).toBeInTheDocument();
     });
 

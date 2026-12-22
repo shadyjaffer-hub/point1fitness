@@ -25,11 +25,11 @@ All spec clarifications were answered by the user (spec → Clarifications). No 
 - **Decision**: `offerPrice({ regularPrice, discount })` keeps 005's rule and rounding. `savePercent(regular, offer) = Math.round((regular − offer) / regular × 100)` from the shown (rounded) prices. `perMonth(plan) = Math.round(regularPrice / months)`, shown only when `months > 1`. `startingFrom(plans) = min(regularPrice)`.
 - **Rationale**: matches the design (2,500→2,000 = 20%, 10,000/12 = 833) and keeps shown numbers self-consistent.
 
-## §5 Selected offer and tabs
+## §5 Which offer the section shows
 
-- **Decision**: `Memberships` holds `selectedId` in `useState`; `selected = offers.find(id) ?? offers[0]` (soonest-ending), so an ended selection falls back automatically (as 005). The offer bar's "See the offer" keeps dispatching `SHOW_SOONEST_OFFER_EVENT` (now exported from `memberships/Memberships.tsx`), which resets the selection.
-- **Tabs**: 005's `OfferTabs` (WAI-ARIA tabs, automatic activation, arrow keys mirrored in Arabic, Home/End) moves into the strip. The tab panel is the strip body (eyebrow, name, countdown); each tab's `aria-controls` lists the strip body and the plans list, since the selected tab also changes the cards and terms.
-- **Rationale**: reuses tested behaviour; user chose tabs inside the strip (Clarifications).
+- **Decision**: `const [offer] = useLiveOffers().offers`: the soonest-ending live offer, the same one the bar shows. No selection state, no tabs; the bar's "See the offer" is a plain `#memberships` link.
+- **Rationale**: user's answer (Clarifications, changed during build): one offer at a time. When it ends, `useLiveOffers` re-renders and the next live offer (if any) takes over.
+- **Alternatives**: 005's tabs inside the strip (built first, then dropped at the user's request).
 
 ## §6 Section states
 
@@ -38,8 +38,7 @@ All spec clarifications were answered by the user (spec → Clarifications). No 
 | pending | any | heading row shown, `aria-busy`, a reserved placeholder for cards (as 004); no strip yet |
 | error / no plans | any | not rendered; menu hides "Memberships" (`isMembershipsAbsent`, same rule as 004) |
 | loaded | 0 | "Starting from", regular cards, perks |
-| loaded | 1 | strip (no tabs), offer cards, terms, perks |
-| loaded | 2+ | strip with tabs, selected offer drives cards and terms |
+| loaded | 1+ | strip for the soonest-ending offer, offer cards, terms, perks |
 
 The hero and strip still link to `#memberships` while it is absent on error; acceptable on mock data (cannot fail in practice) and noted in the contract for when Supabase arrives.
 
@@ -60,4 +59,4 @@ The hero and strip still link to `#memberships` while it is absent on error; acc
 
 ## §10 What is removed from 005
 
-`Offers.tsx`, `OfferDetails.tsx`, `offers/OfferTabs.tsx` (moved), `offers/PlanCard.tsx`, `Offers.module.css` (countdown box styles move to `Countdown.module.css`), `Offers.test.tsx`; `SECTION_IDS.offers` and its `PAGE_SECTIONS` entry; keys `sections.offers`, `offers.eyebrow`, `offers.claim`, `offers.price`, `whatsapp.message.offer`. Kept under `offers.*` (shared by the bar and the strip): `offers.bar.*`, `offers.countdown.*`, `offers.was`, `offers.currency`, `offers.bonus*`, `offers.bonusGroup`, `offers.tabs`. 005's spec folder stays as history; this spec supersedes its section parts.
+`Offers.tsx`, `OfferDetails.tsx`, `offers/OfferTabs.tsx`, `offers/PlanCard.tsx`, `Offers.module.css` (countdown box styles move to `Countdown.module.css`), `Offers.test.tsx`; `SECTION_IDS.offers` and its `PAGE_SECTIONS` entry; keys `sections.offers`, `offers.tabs`, `offers.eyebrow`, `offers.claim`, `offers.price`, `whatsapp.message.offer`. Kept under `offers.*` (shared by the bar and the strip): `offers.bar.*`, `offers.countdown.*`, `offers.was`, `offers.currency`, `offers.bonus*`, `offers.bonusGroup`. 005's spec folder stays as history; this spec supersedes its section parts.

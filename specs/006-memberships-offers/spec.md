@@ -14,11 +14,10 @@
 
 ### Session 2026-12-22
 
-- Q: When two or more offers are live at the same time, what should the Memberships section show? → A: Keep tabs, one per live offer (as in 005); switching tabs changes the offer shown on the cards.
+- Q: When two or more offers are live at the same time, what should the Memberships section show? → A: One offer at a time: only the offer ending soonest, the same one the offer bar shows; no tabs (changed by the user during build, 2026-12-22; first answer was "keep tabs").
 - Q: When an offer runs but doesn't include a plan, how should that plan's card look? → A: At its regular price, unchanged (per-month line, plain WhatsApp message, no struck-through price or chip).
 - Q: Where should regular plan prices live? → A: Once, in the shared plans list; offers hold only the discount and bonus per plan id (replaces 005's "each offer holds its own regular prices").
 - Q: Should 005's single "Claim the offer on WhatsApp" button stay? → A: No; drop it and use the per-card "Ask about this plan" buttons only, whose message names the offer while one runs.
-- Q: With tabs for several live offers, where should the tab row go? → A: Inside the peach offer strip, above its eyebrow, as small pill tabs; soonest-ending offer selected first; the selected tab drives the strip, card prices, chips, terms and WhatsApp messages.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -90,9 +89,8 @@ Offer timing works as in 005: an offer shows only between the start of its start
 1. **Given** the countdown reaches zero while the page is open, **Then** within a second the offer strip, struck-through prices, saving, bonus chips and terms disappear, "Starting from" returns, and the bar goes.
 2. **Given** an offer starts while the page is open, or the visitor returns to a background tab after it started, **Then** the section switches to the offer state without a reload.
 3. **Given** an offer that is scheduled or has ended, **Then** nothing about it shows anywhere on the site.
-4. **Given** two or more offers are live at once, **Then** the peach strip shows a row of pill tabs above its eyebrow, one per live offer named after it, soonest end first and selected; the bar shows that same offer.
-5. **Given** the visitor selects another tab, **Then** the strip (eyebrow, name, countdown), the card prices, savings, bonus chips, terms and WhatsApp messages all switch to that offer.
-6. **Given** the selected offer ends while the page is open, **Then** its tab disappears and the next soonest-ending offer is selected; when one offer remains, the tabs go.
+4. **Given** two or more offers are live at once, **Then** the section shows only the one ending soonest (the same one the bar shows), with no tabs or choice between offers.
+5. **Given** the offer shown ends while another is still live, **Then** the next soonest-ending offer takes its place without a reload.
 
 ---
 
@@ -120,7 +118,6 @@ Offer timing works as in 005: an offer shows only between the start of its start
 - **Live canvas**: https://claude.ai/artifact/77K6hC1JmYQwwCn2YtJ6iv (page "Memberships + offers")
 - **Design system**: landing-v2 (tokens in `/docs/architecture.md` → Styling): light warm ground, near-black ink, orange `#F2711F` as a fill only (best-value badge and button, offer bar) with ink text on it; orange text in `#A84A0E`; peach tint for the offer strip and bonus chips. Archivo + Inter (EN), Cairo + IBM Plex Sans Arabic (AR). Touch targets at least 44 px.
 - **Removed from 005's design**: the dark Offers panel, its single "Claim the offer on WhatsApp" button (Clarifications), and the "Offers" / "العروض" menu item.
-- **Not in the design**: the tabs for several live offers (FR-013). A row of small pill tabs at the top of the peach strip, above the eyebrow: the selected tab filled in near-black with light text, the others outlined in ink on peach; each at least 44 px tall; on phones the row scrolls sideways if it overflows. With one live offer there are no tabs and the strip matches the design.
 
 ## Requirements *(mandatory)*
 
@@ -143,12 +140,12 @@ Offer timing works as in 005: an offer shows only between the start of its start
 - **FR-010**: The offer's terms MUST show under the cards in small muted text.
 - **FR-011**: While an offer is live, each card's WhatsApp message MUST name the plan and the offer (e.g. "Hi Point 1! I'd like to ask about the 3 months membership with the Winter offer.").
 - **FR-012**: A plan not in the offer shown MUST keep its no-offer card unchanged: regular price, per-month line, and a WhatsApp message naming the plan only.
-- **FR-013**: When two or more offers are live, the peach strip MUST show a row of tabs above its eyebrow, one per live offer labelled with its name, ordered by soonest end (ties: data order), with the soonest-ending offer selected on load. The selected offer drives everything offer-related in the section (strip, card prices, savings, chips, terms, WhatsApp messages). The tabs follow the standard accessible tabs pattern (arrow keys move between tabs, mirrored in Arabic; the selected tab is announced). With one live offer no tabs show. If the selected offer ends while the page is open, the next soonest-ending offer is selected. "See the offer" in the bar leads to the section with the bar's offer (the soonest-ending) selected.
+- **FR-013**: The section MUST show one offer at a time: the live offer ending soonest (ties: data order), the same one the offer bar shows. It drives everything offer-related in the section (strip, card prices, savings, chips, terms, WhatsApp messages). There are no tabs or other choice between offers. If that offer ends while the page is open and another is still live, the next soonest-ending one takes its place.
 
 **Offer bar, timing and menus (kept from 005)**
 
 - **FR-014**: 005's offer bar, timing rules (live from 00:00 on the start date to the end of the end date, Africa/Cairo; re-checked at the next start/end moment and when the page becomes visible again) and countdown MUST keep working unchanged, except that the bar's "See the offer" link scrolls to the Memberships section with its heading visible below the header. The bar and the section's strip read the same live-offer state and countdown, so they never disagree.
-- **FR-015**: 005's dark Offers section, its single "Claim the offer" button and the "Offers" menu item MUST be removed, along with their now-unused translation keys and tests; the `offers` section id is no longer registered. 005's tabs behaviour moves into the peach strip (FR-013).
+- **FR-015**: 005's dark Offers section, its tabs, its single "Claim the offer" button and the "Offers" menu item MUST be removed, along with their now-unused translation keys and tests; the `offers` section id is no longer registered. 005's tabs are removed too (FR-013).
 
 **Data**
 

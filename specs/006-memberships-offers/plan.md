@@ -6,7 +6,7 @@
 
 ## Summary
 
-Replace 005's dark Offers section with one **Memberships** section (`id="memberships"`) right after Transformations. With no live offer it shows the eyebrow, the headline "Pick your commitment.", "Starting from 2,500 EGP", three plan cards (per-month line on longer plans, the best-value card dark with a badge) each with a WhatsApp "Ask about this plan" button naming the plan, and the "Every membership includes" perks panel. While an offer is live, the "Starting from" figure gives way to a **peach offer strip** (eyebrow with end date, offer name, countdown boxes when on, and pill tabs when two or more offers are live). Each plan in the selected offer shows "Was X" struck through · "Save N%", the offer price and any bonus chip; plans not in the offer keep their regular card. The offer's terms sit under the cards, and the WhatsApp messages name the offer.
+Replace 005's dark Offers section with one **Memberships** section (`id="memberships"`) right after Transformations. With no live offer it shows the eyebrow, the headline "Pick your commitment.", "Starting from 2,500 EGP", three plan cards (per-month line on longer plans, the best-value card dark with a badge) each with a WhatsApp "Ask about this plan" button naming the plan, and the "Every membership includes" perks panel. While an offer is live, the "Starting from" figure gives way to a **peach offer strip** (eyebrow with end date, offer name, countdown boxes when on). One offer at a time: the soonest-ending live one, as in the bar (Clarifications). Each plan in the offer shows "Was X" struck through · "Save N%", the offer price and any bonus chip; plans not in the offer keep their regular card. The offer's terms sit under the cards, and the WhatsApp messages name the offer.
 
 Plans and perks become a new content-as-data record (Zod schema, `memberships.json`, `fetchMemberships`, `useMemberships`), following 002–005. Offers change shape: each included plan refers to a membership plan by `planId` and holds only its discount and bonus; regular prices live once in the plans list (Clarifications). A pure `resolveOfferPlans(offer, plans)` joins the two and drops entries for unknown plans or "new prices" that are not below the regular price. 005's timing logic (`useLiveOffers`, `src/lib/offers.ts`), offer bar, countdown and first-paint prefetch are kept; the bar's link now targets `#memberships`. 005's section components, the `offers` section id and the "Offers" menu item go.
 
@@ -28,7 +28,7 @@ Plans and perks become a new content-as-data record (Zod schema, `memberships.js
 
 **Constraints**: CSS logical properties only; all interface copy in translation files; no `:dir()` (iOS 15); no letter-spacing or uppercase on Arabic; WCAG 2.1 AA; touch targets ≥ 44 px
 
-**Scale/Scope**: 1 section (strip, tabs, plan card, perks), 1 new schema + mock + hook, 1 changed schema + mock, pure join/price helpers, ~25 new translation keys per language, ~10 removed
+**Scale/Scope**: 1 section (strip, plan card, perks), 1 new schema + mock + hook, 1 changed schema + mock, pure join/price helpers, ~25 new translation keys per language, ~10 removed
 
 ## Constitution Check
 
@@ -46,9 +46,9 @@ Read fresh from `CLAUDE.md` on 2026-12-22, one row per bullet: "Non-negotiable t
 | I.4 | Schema changes only via migration files | N/A | No database changes; Zod schemas only |
 | I.5 | Soft deletes (`deleted_at`) | N/A now | No tables. Noted for the later tables: offers refer to plans by id, so plans are soft-deleted, never hard-deleted (data-model.md) |
 | I.6 | Shared Zod schemas in `lib/`, enforced server-side | Pass | `src/lib/schemas/memberships.ts`, changed `src/lib/schemas/offers.ts`. Server-side enforcement comes with Supabase |
-| I.7 | Server state via TanStack Query; local UI state `useState`; no global state library | Pass | `useMemberships` and `useOffers` (TanStack Query); selected tab in `useState` |
+| I.7 | Server state via TanStack Query; local UI state `useState`; no global state library | Pass | `useMemberships` and `useOffers` (TanStack Query); no other state |
 | I.8 | YouTube embeds lazy-loaded | N/A | No video |
-| I.9 | Tests for day-unlock, streaks, achievements, RLS | N/A | None touched. Tests are still added/updated for the join and price helpers, schemas, mock cross-check, section states, tabs, bar link and menu |
+| I.9 | Tests for day-unlock, streaks, achievements, RLS | N/A | None touched. Tests are still added/updated for the join and price helpers, schemas, mock cross-check, section states, bar link and menu |
 | I.10 | Never log secrets, tokens or personal data | Pass | Nothing logged |
 
 **Principle II — Branching & code review**
@@ -90,9 +90,8 @@ src/
 │   ├── sections.ts                           # PAGE_SECTIONS: memberships after transformations; offers id removed
 │   ├── useMenuSections.ts (+ test)           # offers rule removed; memberships hidden when its data is absent
 │   ├── memberships/                          # new folder
-│   │   ├── Memberships.tsx (+ .module.css, .test.tsx)  # section, states, selected offer, tabs wiring
-│   │   ├── OfferStrip.tsx                    # peach strip: tabs, eyebrow, name, countdown boxes
-│   │   ├── OfferTabs.tsx                     # moved from offers/, restyled for the strip
+│   │   ├── Memberships.tsx (+ .module.css, .test.tsx)  # section, states, the soonest-ending live offer
+│   │   ├── OfferStrip.tsx                    # peach strip: eyebrow, name, countdown boxes
 │   │   ├── PlanCard.tsx                      # regular or offer card + WhatsApp button
 │   │   └── Perks.tsx                         # "Every membership includes" panel
 │   └── offers/
@@ -123,9 +122,9 @@ src/
 
 - **Mock offer is live only in December 2026** (as in 005): from 1 January 2027 the preview shows the no-offer state. Quickstart explains how to switch the offer on and off. Tests pin the clock.
 - **Cross-list check** (new price below regular price) can no longer run inside the offers schema, because regular prices are in another record. It runs in `resolveOfferPlans` (bad entries ignored at render) and in a mock-data test; the admin panel must validate it on save later (data-model.md).
-- **Tabs are not in the design** (spec Design → Not in the design); styled from the strip's tokens. The studio may want a design pass.
+- **One offer at a time** (Clarifications): when two offers overlap, only the soonest-ending one shows; the other appears when it ends. 005's tabs are removed.
 - **Hero and services strip change behaviour** once `memberships` is registered (jump instead of WhatsApp). That is their contract; their tests use test-only registries, and any test that relied on the default registry having no `memberships` entry is updated.
-- **005 tests**: `Offers.test.tsx` is removed; its still-relevant cases (offer prices, bonus wording, tabs, keyboard, ending offer, terms) move into `Memberships.test.tsx`.
+- **005 tests**: `Offers.test.tsx` is removed; its still-relevant cases (offer prices, bonus wording, ending offer, terms) move into `Memberships.test.tsx`.
 
 ## Complexity Tracking
 

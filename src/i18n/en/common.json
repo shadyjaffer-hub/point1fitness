@@ -100,7 +100,6 @@
     "bonus_one": "+{{count}} month free",
     "bonus_other": "+{{count}} months free",
     "bonusGroup": "when 2 join",
-    "tabs": "Current offers",
     "countdown": {
       "days": "days",
       "hours": "hours",

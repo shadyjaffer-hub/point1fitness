@@ -68,16 +68,16 @@ description: "Task list for 006 Memberships & offers"
 
 ## Phase 4: User Story 2 - See a running offer inside the Memberships section (Priority: P1)
 
-**Goal**: The offer state of the same section, with tabs for several live offers
+**Goal**: The offer state of the same section (one offer at a time)
 
-**Independent Test**: With the Winter offer live, the strip, struck-through prices, saving %, offer prices, bonus chips and terms show in one section; WhatsApp names plan and offer; with two live offers, tabs switch everything offer-related
+**Independent Test**: With the Winter offer live, the strip, struck-through prices, saving %, offer prices, bonus chips and terms show in one section; WhatsApp names plan and offer; with two live offers, only the soonest-ending shows
 
-- [X] T018 [P] [US2] Add translation keys in both `src/i18n/*/common.json`: `memberships.offer.eyebrow` ("Limited-time offer · ends {{date}}"), `memberships.save` ("Save {{percent}}%"), `whatsapp.message.planOffer`; keep `offers.was`, `offers.currency`, `offers.bonus_*`, `offers.bonusGroup`, `offers.tabs`, `offers.countdown.*`
-- [X] T019 [P] [US2] Move `src/routes/public/offers/OfferTabs.tsx` to `src/routes/public/memberships/OfferTabs.tsx`, restyled as pill tabs on peach (FR-013; spec Design → Not in the design); `aria-controls` lists the strip body and plans list (research §5)
-- [X] T020 [US2] Build `src/routes/public/memberships/OfferStrip.tsx` (FR-007): peach strip with optional tabs, eyebrow with end date, offer name (paragraph, research §7), `Countdown` boxes when `showCountdown`
+- [X] T018 [P] [US2] Add translation keys in both `src/i18n/*/common.json`: `memberships.offer.eyebrow` ("Limited-time offer · ends {{date}}"), `memberships.save` ("Save {{percent}}%"), `whatsapp.message.planOffer`; keep `offers.was`, `offers.currency`, `offers.bonus_*`, `offers.bonusGroup`, `offers.countdown.*`
+- [X] T019 [P] [US2] Remove 005's `src/routes/public/offers/OfferTabs.tsx` and the `offers.tabs` key (FR-013, FR-015: one offer at a time; tabs were first moved into the strip, then dropped at the user's request)
+- [X] T020 [US2] Build `src/routes/public/memberships/OfferStrip.tsx` (FR-007): peach strip with eyebrow with end date, offer name (paragraph, research §7), `Countdown` boxes when `showCountdown`
 - [X] T021 [US2] Extend `PlanCard.tsx` with the offer state (FR-008, FR-009, FR-011, FR-012): "Was" + struck-through regular price and "Save N%" when discounted, offer price, bonus chip, no per-month line, `whatsapp.message.planOffer`; plans not in the offer keep the regular card
-- [X] T022 [US2] Wire `Memberships.tsx`: `useLiveOffers`, `selectedId` state with fallback to soonest, `SHOW_SOONEST_OFFER_EVENT` export and listener, strip replaces "Starting from", `resolveOfferPlans` per card, terms under the cards (FR-010, FR-013)
-- [X] T023 [US2] Offer-state tests in `src/routes/public/memberships/Memberships.test.tsx`: strip content, countdown on/off, prices and savings, bonus wording incl. "when 2 join", plan not in offer, terms, WhatsApp hrefs naming the offer, two offers → tabs, tab click and arrow keys (mirrored in Arabic), selected offer ending → next selected
+- [X] T022 [US2] Wire `Memberships.tsx`: `useLiveOffers` (first, soonest-ending offer only), strip replaces "Starting from", `resolveOfferPlans` per card, terms under the cards (FR-010, FR-013)
+- [X] T023 [US2] Offer-state tests in `src/routes/public/memberships/Memberships.test.tsx`: strip content, countdown on/off, prices and savings, bonus wording incl. "when 2 join", plan not in offer, terms, WhatsApp hrefs naming the offer, two offers → only the soonest-ending shows, no tabs; shown offer ending → next one takes over
 
 **Checkpoint**: both section states complete
 
@@ -89,7 +89,7 @@ description: "Task list for 006 Memberships & offers"
 
 **Independent Test**: "See the offer" points to `#memberships` and selects the soonest offer; menus never list "Offers"
 
-- [X] T024 [US3] Point the bar's link in `src/routes/public/offers/OfferBar.tsx` to `#memberships` and import `SHOW_SOONEST_OFFER_EVENT` from `../memberships/Memberships`; update `src/routes/public/offers/OfferBar.test.tsx`
+- [X] T024 [US3] Point the bar's link in `src/routes/public/offers/OfferBar.tsx` to `#memberships` as a plain link (drop 005's `SHOW_SOONEST_OFFER_EVENT`); update `src/routes/public/offers/OfferBar.test.tsx`
 - [X] T025 [US3] Remove 005's section (FR-015): delete `src/routes/public/offers/Offers.tsx`, `OfferDetails.tsx`, `PlanCard.tsx`, `Offers.module.css`, `Offers.test.tsx`; remove `SECTION_IDS.offers` and its entry from `src/routes/public/sections.ts`, the offers rule from `src/routes/public/useMenuSections.ts` (+ test), and unused keys (`sections.offers`, `offers.eyebrow`, `offers.claim`, `offers.price`, `whatsapp.message.offer`) from both translation files
 - [X] T026 [US3] Test in `src/routes/public/useMenuSections.test.tsx` that "Offers" never appears and "Memberships" does, with and without a live offer
 
@@ -110,7 +110,7 @@ description: "Task list for 006 Memberships & offers"
 - [X] T028 [P] Add the shared-plans / merged-section decision (2026-12-22) to the Key Architectural Decisions Log in `docs/architecture.md`
 - [X] T029 [P] Set 006 to `In review` with its spec folder in `docs/features.md`; update the comments in `src/routes/public/sections.ts`, `HomePage.tsx`, `useOffers.ts` and `useMenuSections.ts` that mention the old Offers section
 - [X] T030 Run `npm run lint`, `npm run build`, `npm test`, `npm run format:check`; fix everything; compare the home-page chunk sizes in the build output with `main` and keep the memberships data out of the entry bundle (SC-007)
-- [X] T031 Run quickstart.md checks 2–6 in a browser (desktop and phone, EN and AR; offer on and off) and compare with `specs/006-memberships-offers/design/`; include an AA pass (FR-023, SC-006): contrast of orange text and ink on peach, light text on the dark card, ink on orange; old price announced as "Was"; tab keyboard use; every button and tab ≥ 44 px
+- [X] T031 Run quickstart.md checks 2–6 in a browser (desktop and phone, EN and AR; offer on and off) and compare with `specs/006-memberships-offers/design/`; include an AA pass (FR-023, SC-006): contrast of orange text and ink on peach, light text on the dark card, ink on orange; old price announced as "Was"; every button ≥ 44 px
 
 ---
 

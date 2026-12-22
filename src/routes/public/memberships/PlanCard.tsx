@@ -8,9 +8,9 @@ import styles from './Memberships.module.css';
 
 interface PlanCardProps {
   plan: MembershipPlan;
-  /** The plan as the selected offer shows it; undefined when no offer covers it (FR-012). */
+  /** The plan as the live offer shows it; undefined when no offer covers it (FR-012). */
   offered?: OfferedPlan;
-  /** The selected offer's name, for the WhatsApp message (FR-011). */
+  /** The live offer's name, for the WhatsApp message (FR-011). */
   offerName?: string;
 }
 
