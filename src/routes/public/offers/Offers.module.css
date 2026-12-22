@@ -6,7 +6,8 @@
  */
 .section {
   padding-block: 1rem 3rem;
-  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  /* Same inset on both sides: the safe-area insets are physical, padding-inline is logical. */
+  padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
 .panel {

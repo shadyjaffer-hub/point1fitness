@@ -1,11 +1,20 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { fetchOffers } from '../lib/api/offers';
+import { queryOptions, useQuery } from '@tanstack/react-query';
 import { queryKeys } from '../lib/api/queryKeys';
 import { liveOffers, nextBoundary, type LiveOffer } from '../lib/offers';
 
+/**
+ * Shared by useOffers and the public layout's route, which fetches offers while the layout's code
+ * loads (src/routes/router.tsx). The API module is imported on demand so the offers data and its
+ * schema stay out of the app's entry bundle.
+ */
+export const offersQueryOptions = queryOptions({
+  queryKey: queryKeys.offers,
+  queryFn: async () => (await import('../lib/api/offers')).fetchOffers(),
+});
+
 export function useOffers() {
-  return useQuery({ queryKey: queryKeys.offers, queryFn: fetchOffers });
+  return useQuery(offersQueryOptions);
 }
 
 /** Longest single wait; the timer re-arms after it, so far-off boundaries and clock drift are fine. */

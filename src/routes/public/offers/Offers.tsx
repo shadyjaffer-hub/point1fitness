@@ -1,9 +1,15 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useLiveOffers } from '../../../hooks/useOffers';
 import { SECTION_IDS } from '../sections';
 import { OfferDetails } from './OfferDetails';
 import { OfferTabs } from './OfferTabs';
 import styles from './Offers.module.css';
+
+/**
+ * Dispatched on `window` by the offer bar's "See the offer" link. The section then selects the
+ * soonest-ending offer, the one the bar shows (FR-008a; research §12).
+ */
+export const SHOW_SOONEST_OFFER_EVENT = 'p1f:show-soonest-offer';
 
 /**
  * The Offers section, after Transformations and before Memberships (specs/005-offers). Renders
@@ -18,6 +24,12 @@ export function Offers() {
   const headingId = `${baseId}-heading`;
   const panelId = `${baseId}-panel`;
   const tabId = (offerId: string) => `${baseId}-tab-${offerId}`;
+
+  useEffect(() => {
+    const showSoonest = () => setSelectedId(undefined);
+    window.addEventListener(SHOW_SOONEST_OFFER_EVENT, showSoonest);
+    return () => window.removeEventListener(SHOW_SOONEST_OFFER_EVENT, showSoonest);
+  }, []);
 
   const selected = offers.find((offer) => offer.id === selectedId) ?? offers[0];
   if (!selected) return null;

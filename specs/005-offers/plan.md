@@ -60,7 +60,7 @@ Read fresh from `CLAUDE.md` on 2026-12-22, one row per bullet: "Non-negotiable t
 | II.3 | Prefer review from a fresh session | Pending | Recommended to the user at the review step |
 | II.4 | Schema changes via tracked migration files | N/A | No schema changes |
 
-**Scope**: No admin builder, no Memberships section. Small changes outside the feature, each needed by this spec: `useWhatsAppLink` gains message values (FR-011), `useMenuSections` gains the offers condition (FR-002), `PublicLayout` renders the bar (FR-005), `global.css` gains a visually-hidden class (FR-014).
+**Scope**: No admin builder, no Memberships section. Small changes outside the feature, each needed by this spec: `App.tsx`, `router.tsx` and a new `appQueryClient.ts` so the bar is in the first paint (FR-020, research §13), `useWhatsAppLink` gains message values (FR-011), `useMenuSections` gains the offers condition (FR-002), `PublicLayout` renders the bar (FR-005), `global.css` gains a visually-hidden class (FR-014).
 
 **Result**: No unjustified violations. I.2 was raised with the user and approved as an exception (Governance: "Constitution Check"). Re-checked after Phase 1 design: unchanged.
 
@@ -85,8 +85,10 @@ specs/005-offers/
 
 ```text
 src/
+├── App.tsx                                   # uses appQueryClient (research §13)
 ├── layouts/
 │   └── PublicLayout.tsx                      # renders <OfferBar /> above <SiteHeader /> on the home route
+├── routes/router.tsx                         # public layout route waits for offers with its code (FR-020, research §13)
 ├── routes/public/
 │   ├── HomePage.tsx                          # renders <Offers /> after <Transformations />
 │   ├── sections.ts                           # SECTION_IDS.offers; PAGE_SECTIONS entry after transformations
@@ -106,6 +108,7 @@ src/
 │   ├── offers.ts (+ .test.ts)                # new: Cairo day window, status, ordering, offer price, countdown parts
 │   ├── schemas/offers.ts (+ .test.ts)        # new
 │   ├── api/offers.ts, api/queryKeys.ts       # new fetch + query key
+│   ├── appQueryClient.ts                     # new: the app's query client, shared with the router
 │   └── mock/offers.json                      # new: winter (live in Dec 2026), Ramadan (scheduled), Orange Friday (ended)
 ├── theme/global.css                          # adds .visually-hidden (countdown sentence, FR-014)
 ├── test/offers.ts                            # new: makeOffer + dateFromToday test helpers
@@ -118,7 +121,7 @@ src/
 
 - **Mock offer is live only in December 2026**: from 1 January 2027 the dev site shows no offers until the mock or real data has a current offer. Correct behaviour; quickstart says how to see it. Tests pin the clock.
 - **Egypt observes daylight saving** (since 2023): the Cairo offset changes between +2 and +3, so day boundaries are computed through `Intl` with the zone, never a fixed offset (research §1).
-- **Layout jump from the bar** (FR-020): the mock resolves in the first microtask, so the bar is in by first paint. When the data moves to Supabase, prefetch offers at app start (or render them server-side) to keep this; noted in the contract.
+- **Layout jump from the bar** (FR-020): the original assumption (mock resolves before first paint) was wrong; found by quickstart check 10 and fixed by having the public layout's route wait for offers alongside its code (research §13).
 - **Tabs are not in the design** (spec Design → Not in the design): styled from the panel's tokens; the studio may want a design pass.
 - **Regular prices in each offer** (Clarifications): can drift from 006's Memberships figures; the admin builder is where that's managed.
 - **Touches shared code**: `useWhatsAppLink` (new optional `values`), `useMenuSections`, `PublicLayout`. Existing tests must still pass.

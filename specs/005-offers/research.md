@@ -62,3 +62,9 @@
 - **Decision**: `OfferBar`'s link dispatches a DOM event (`SHOW_SOONEST_OFFER_EVENT`, exported from `Offers.tsx`) on click; `Offers` listens and resets its tab selection, so the soonest-ending offer (the one the bar shows) is selected (FR-008a). The link stays a plain `#offers` anchor for scrolling.
 - **Rationale**: The selection is local UI state in `Offers` (`useState`); an event keeps the two components decoupled without a context or a state library (CLAUDE.md: no global state library), and works when the hash is already `#offers` (no `hashchange` on a repeat click).
 - **Alternatives**: `hashchange` (doesn't fire on a second click of the same hash); lifting the selection into a shared context (more moving parts for one interaction).
+
+## 13. Bar in the first paint (found during implementation)
+
+- **Finding**: The plan assumed the mock resolves before first paint. Measured in the browser (quickstart check 10), it didn't: the query starts when the layout mounts, so the header painted first and the bar then pushed the page down (CLS 0.10–0.69 with an offer live, against 0.01–0.06 without).
+- **Decision**: The public layout's lazy route waits for its code and the offers prefetch together (`Promise.all`); the query function imports `src/lib/api/offers` on demand. Result: no shift of the header or page in any language or width; entry bundle +3.7 kB gzip against `main`.
+- **Alternatives**: prefetching in `App.tsx` with a static import (worked, but moved Zod into the entry bundle: +29 kB gzip, first paint +0.2 s in Lighthouse); reserving the bar's height (leaves a gap when no offer runs, most of the time); `initialData` from the mock (mock-only, diverges from the fetch path).

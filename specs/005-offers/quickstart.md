@@ -26,6 +26,19 @@ The mock "Winter offer" runs 1–31 December 2026. Outside that month nothing sh
 12. **Three-digit days (FR-015)**: give an offer an end date more than 100 days away with the countdown on: the days box shows 3 digits at 360 px and 1280 px without breaking the layout.
 13. **Reduced motion (spec Edge Cases)**: with `prefers-reduced-motion: reduce`, nothing in the bar or section animates (nothing does by design); the digits still change each second.
 
+## Results (2026-12-22, T030)
+
+Checks 1–10, 12 and 13 run with Playwright against production builds (scratch copies of the mock for checks 4–8 and 12; the clock pinned): 72 of 72 pass in both languages at 360, 768 and 1280 px. Contrast: ink on orange 5.75:1, orange eyebrow on ink 5.75:1, "Was" and box labels 6.56:1, terms 7.61:1. Check 10 failed at first (the bar pushed the header down, CLS up to 0.69) and was fixed (research §13); after the fix no shift moves the header or page.
+
+- **Performance (SC-007, check 11)**: Lighthouse 12.8, mobile preset, 3 runs each, same machine:
+
+  | Build | Score | First paint | Largest paint | Interactive | Layout shift |
+  |---|---|---|---|---|---|
+  | `main` | 69–73 | 3.9 s | 4.6–5.5 s | 5.8–6.4 s | 0–0.01 |
+  | this branch | 67–70 | 3.8–3.9 s | 5.3–6.5 s | 5.9–6.5 s | 0 |
+
+  The feature does not slow the page (first paint and interactive are within run-to-run noise of `main`; entry bundle +3.7 kB gzip). Absolute times here are about twice those in `specs/002-hero/quickstart.md` for the same `main`, because this machine serves without compression and is slower; the ~3 s target could not be confirmed on it and should be re-measured where 002 was.
+
 ## Automated tests (Vitest)
 
 - `offers.test.ts` (lib): Cairo window in winter and summer (DST), status at the boundaries, ordering and ties, next boundary, prices (price/percent rounding/none), countdown parts.

@@ -3,6 +3,7 @@ import i18n from '../../../i18n';
 import { fetchOffers } from '../../../lib/api/offers';
 import { dateFromToday, makeOffer } from '../../../test/offers';
 import { renderWithProviders } from '../../../test/render';
+import { OfferBar } from './OfferBar';
 import { Offers } from './Offers';
 
 vi.mock('../../../lib/api/offers', { spy: true });
@@ -167,6 +168,22 @@ describe('Offers', () => {
       await act(() => i18n.changeLanguage('ar'));
       fireEvent.keyDown(second, { key: 'ArrowLeft' }); // next in RTL: wraps to the first
       expect(screen.getAllByRole('tab')[0]).toHaveAttribute('aria-selected', 'true');
+    });
+
+    it('selects the soonest offer again when the bar\'s "See the offer" is clicked', async () => {
+      renderWithProviders(
+        <>
+          <OfferBar />
+          <Offers />
+        </>,
+      );
+      const [, second] = (await screen.findAllByRole('tab')) as [HTMLElement, HTMLElement];
+      fireEvent.click(second);
+      expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Couples offer');
+
+      fireEvent.click(screen.getByRole('link', { name: 'See the offer' }));
+      expect(screen.getAllByRole('tab')[0]).toHaveAttribute('aria-selected', 'true');
+      expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Winter offer');
     });
   });
 
