@@ -1,0 +1,45 @@
+/*
+ * Offer bar (specs/005-offers, FR-005/FR-006). Orange fill with ink text (≈ 5.8:1, research §9).
+ * Logical properties only; uppercase and tracking come from the tokens, so not in Arabic.
+ */
+.bar {
+  padding-block: 0.5rem;
+  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  background: var(--color-orange);
+  color: var(--color-on-orange);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.text {
+  max-inline-size: 75rem;
+  margin-inline: auto;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: var(--display-transform);
+  letter-spacing: var(--eyebrow-tracking);
+  margin-inline-end: 0.5rem;
+}
+
+.link {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Ink focus ring: the orange one would vanish on the orange bar. */
+.link:focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* Digits keep their width so the bar doesn't jiggle each second. */
+.bar [role='timer'] {
+  font-variant-numeric: tabular-nums;
+}

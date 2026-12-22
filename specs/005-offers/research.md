@@ -31,7 +31,7 @@
 
 ## 6. Countdown text and accessibility
 
-- **Decision**: `countdownParts(endsAt, now)` → `{ days, hours, minutes, seconds }` (floor, never negative). Bar: translation `offers.bar.endsIn` = "ends in {{days}}d {{time}}" / "العرض بيخلص بعد {{days}} يوم {{time}}", `time` = `HH:MM:SS` (Western digits, wrapped in `dir="ltr"` so it reads left-to-right in Arabic, as in the design). Section: four boxes with two-digit figures (days grow to 3 digits) and labels from translations.
+- **Decision**: `countdownParts(endsAt, now)` → `{ days, hours, minutes, seconds }` (seconds rounded up, so 0:00:00 shows only at the end; never negative). Bar: translation `offers.bar.endsIn` = "ends in {{days}}d {{time}}" / "العرض بيخلص بعد {{days}} يوم {{time}}", `time` = `HH:MM:SS` (Western digits, wrapped in `dir="ltr"` so it reads left-to-right in Arabic, as in the design). Section: four boxes with two-digit figures (days grow to 3 digits) and labels from translations.
 - **Accessibility** (FR-014): the boxes are `aria-hidden`; a visually hidden sibling with `role="timer"` (implicit `aria-live="off"`) carries the full sentence, so a reader reading it hears the time left once, and nothing is announced on each tick. The end date is in the eyebrow and the bar for everyone. `prefers-reduced-motion`: there is no animation to turn off; digits just change.
 
 ## 7. Tabs

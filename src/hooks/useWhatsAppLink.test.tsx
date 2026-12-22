@@ -56,4 +56,17 @@ describe('useWhatsAppLink', () => {
       i18n.t('whatsapp.message.classesSchedule', { lng: 'ar' }),
     );
   });
+
+  it('fills a message key with values, e.g. the offer name (005)', async () => {
+    const { result } = renderHook(
+      () =>
+        useWhatsAppLink(undefined, {
+          messageKey: 'whatsapp.message.offer',
+          values: { offer: 'Winter offer' },
+        }),
+      { wrapper },
+    );
+    await waitFor(() => expect(result.current).toBeDefined());
+    expect(messageOf(result.current)).toBe("Hi Point 1! I'd like to claim the Winter offer.");
+  });
 });

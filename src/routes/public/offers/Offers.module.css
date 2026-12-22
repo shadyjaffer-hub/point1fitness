@@ -1,0 +1,243 @@
+/*
+ * Offers section (specs/005-offers). A dark panel on the light page. Logical properties only;
+ * uppercase and tracking come from the tokens, so neither reaches Arabic (FR-021).
+ * On the ink ground, orange text uses --color-orange (≈ 5.8:1); --color-orange-text is for light
+ * grounds (research §9).
+ */
+.section {
+  padding-block: 1rem 3rem;
+  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+}
+
+.panel {
+  max-inline-size: 75rem;
+  margin-inline: auto;
+  padding: 1.5rem 1.25rem;
+  border-radius: var(--radius-card-lg);
+  background: var(--color-ink);
+  color: var(--color-card);
+}
+
+/* Tabs (2+ live offers). Not in the design; styled from the panel (spec Design). */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-block-end: 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab {
+  flex: none;
+  min-block-size: var(--touch-target);
+  padding-inline: 1.125rem;
+  border: 1px solid var(--color-dark-hairline);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-muted-on-dark-soft);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  border-color: var(--color-card);
+  background: var(--color-card);
+  color: var(--color-ink);
+}
+
+/* Head: phone = eyebrow, title, countdown, button; wide = title and countdown side by side. */
+.head {
+  display: grid;
+  grid-template-areas:
+    'title'
+    'countdown'
+    'claim';
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.titleBlock {
+  grid-area: title;
+}
+
+.eyebrow {
+  color: var(--color-orange);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: var(--display-transform);
+  letter-spacing: var(--eyebrow-tracking);
+}
+
+.eyebrow:lang(en) {
+  font-size: 0.75rem;
+}
+
+.title {
+  margin-block-start: 0.5rem;
+  font-size: clamp(2.25rem, 5vw + 1rem, 3.25rem); /* family, weight, case, tracking: global h2 */
+  line-height: var(--display-leading);
+  overflow-wrap: break-word;
+}
+
+.countdown {
+  grid-area: countdown;
+}
+
+.boxes {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-inline-size: 3.5rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--color-dark-hairline);
+  border-radius: var(--radius-input);
+  background: var(--color-dark-surface);
+}
+
+.boxValue {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.boxLabel {
+  color: var(--color-muted-on-dark);
+  font-size: 0.6875rem;
+}
+
+.claim {
+  grid-area: claim;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: var(--touch-target);
+  padding-inline: 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-orange);
+  color: var(--color-on-orange);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.claim:focus-visible {
+  outline-color: var(--color-card);
+}
+
+/* Plan cards: 1 column on phones, 2 from 640 px, 3 from 1024 px (FR-022). */
+.plans {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1.75rem 1.25rem;
+  margin-inline: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan {
+  block-size: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--color-dark-hairline);
+  border-radius: var(--radius-card);
+  background: var(--color-dark-surface);
+}
+
+.planName {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  font-stretch: normal;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.was {
+  margin-block-start: 0.75rem;
+  color: var(--color-muted-on-dark);
+  font-size: 0.8125rem;
+}
+
+.price {
+  margin-block-start: 0.125rem;
+}
+
+.amount {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  font-stretch: var(--display-stretch);
+  line-height: 1.1;
+}
+
+.currency {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.bonus {
+  display: inline-block;
+  margin-block-start: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-input-sm);
+  background: var(--color-orange);
+  color: var(--color-on-orange);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.terms {
+  color: var(--color-muted-on-dark);
+  font-size: 0.8125rem;
+}
+
+@media (min-width: 640px) {
+  .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-block: 1.5rem 5rem;
+    padding-inline: 2rem;
+  }
+
+  .panel {
+    padding: 2.5rem;
+  }
+
+  .head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'title countdown'
+      'claim .';
+    align-items: center;
+  }
+
+  .countdown {
+    justify-self: end;
+  }
+
+  .box {
+    min-inline-size: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

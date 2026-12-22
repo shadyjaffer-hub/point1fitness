@@ -6,7 +6,7 @@
 
 **Created**: 2026-12-22
 
-**Status**: Clarified
+**Status**: Implemented
 
 **Input**: User description: "Feature 005: offers for the Point 1 Fitness Studio landing page, in Arabic (default, RTL) and English (LTR): a slim offer bar at the very top of the page and an Offers section placed right before Memberships, both shown only while an offer is running, with an optional live countdown to the offer's end. When several offers are live, the bar shows the one ending soonest and the section lists each. The section shows the offer name, end date, the offer price against the regular price for each plan in the offer (1 month 2,500 · 3 months 6,000 · 1 year 10,000 EGP), any bonus months (which can be limited to 2+ people joining together), the terms, and a WhatsApp button with a prefilled message. Hidden entirely when no offer is live, so an expired offer never stays on the site. Offers are data (schema + mock JSON + query hook, like the hero and transformations) that the admin panel's offers builder will edit later (start/end dates, per plan a new price, a % off or no discount, bonus months). Design: the offer bar and the dark 'Winter offer' section in design/landing-v2/ (desktop and phone, EN and AR); the admin offers screen shows the data each offer holds. Scope: docs/scope.md (Public site → Offers; Admin/Coach Flow → website content). No admin panel work."
 
