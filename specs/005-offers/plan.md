@@ -97,7 +97,7 @@ src/
 │       ├── OfferTabs.tsx                              # new: accessible tabs (2+ live offers)
 │       ├── OfferDetails.tsx                           # new: eyebrow, headline, countdown, button, cards, terms
 │       ├── PlanCard.tsx                               # new: one plan's prices and bonus
-│       ├── Countdown.tsx (+ .test.tsx)                # new: bar text and boxes variants, own 1 s tick
+│       ├── Countdown.tsx                              # new: bar text and boxes variants, own 1 s tick (tested through OfferBar.test.tsx and Offers.test.tsx)
 │       └── useOfferFormat.ts                          # new: localized date/price/countdown formatting
 ├── hooks/
 │   ├── useOffers.ts                          # new: query hook + useLiveOffers (clock-aware)

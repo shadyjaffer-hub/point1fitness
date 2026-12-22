@@ -30,5 +30,5 @@ The mock "Winter offer" runs 1–31 December 2026. Outside that month nothing sh
 
 - `offers.test.ts` (lib): Cairo window in winter and summer (DST), status at the boundaries, ordering and ties, next boundary, prices (price/percent rounding/none), countdown parts.
 - `offers.test.ts` (schema): mock parses; end before start, bad dates, price ≥ regular, percent out of range, duplicate ids, unknown keys rejected.
-- `OfferBar.test.tsx`, `Offers.test.tsx`, `Countdown.test.tsx`: states table, soonest-first, tabs and keyboard, countdown/end-date switch, disappearance at the end with fake timers, WhatsApp message, both languages.
+- `OfferBar.test.tsx`, `Offers.test.tsx` (the countdown is tested through both): states table, soonest-first, tabs and keyboard, "See the offer" selecting the soonest offer, countdown/end-date switch, ticking and disappearance at the end with fake timers, WhatsApp message, both languages.
 - `useMenuSections.test.tsx`: "Offers" shown only with a live offer.

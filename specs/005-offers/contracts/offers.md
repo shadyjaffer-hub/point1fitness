@@ -4,7 +4,7 @@
 
 - Schema: `src/lib/schemas/offers.ts` (`offersSchema`; see `data-model.md`).
 - Read only through `useOffers()` (TanStack Query, `queryKeys.offers`) → `fetchOffers()` in `src/lib/api/offers.ts`. Components never import `offers.json`.
-- Components use `useLiveOffers()`, never filter by date themselves. It returns `{ offers: LiveOffer[], isPending }`, `LiveOffer` = offer + `endsAt`, sorted soonest end first, and re-renders at the next start/end boundary.
+- Components use `useLiveOffers()`, never filter by date themselves. It returns `{ offers: LiveOffer[] }` (empty while loading, on error and when none is live, which the bar, section and menu all treat the same; see the table below), `LiveOffer` = offer + `endsAt`, sorted soonest end first, and re-renders at the next start/end boundary.
 - Moving to Supabase replaces only the body of `fetchOffers()` (the server may already drop non-live offers; the client filter stays as a second check). Prefetch offers at app start then, so the bar is in by first paint (FR-020).
 
 ## Section
