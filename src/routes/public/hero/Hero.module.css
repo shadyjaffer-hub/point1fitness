@@ -6,7 +6,7 @@
 
   min-block-size: 36rem; /* also holds the space while the content loads */
   padding-block: 1.5rem calc(2.5rem + var(--hero-strip-overlap));
-  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
   background: var(--color-ink);
   color: var(--color-card);
 }
