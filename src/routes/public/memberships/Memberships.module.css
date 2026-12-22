@@ -123,7 +123,16 @@
   min-block-size: 18rem;
 }
 
+/* The cards are one radio group (FR-005); the fieldset adds no box of its own. */
+.choice {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   block-size: 100%;
@@ -131,6 +140,57 @@
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-card-lg);
   background: var(--color-card);
+  cursor: pointer;
+}
+
+/* The label covers the whole card, so a tap anywhere on it picks the plan. */
+.cardLabel {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  cursor: pointer;
+}
+
+/* Picked: an ink outline around the card (≥ 3:1 on the ground) plus the check below. */
+.picked {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Keyboard focus shows on the card, since the radio itself is hidden. */
+.card:has(.radio:focus-visible) {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+/* The round marker at the reading start of the card: empty, or filled with a check when picked. */
+.pick {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 1.5px solid currentcolor;
+  border-radius: 50%;
+}
+
+.pick svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.picked .pick {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-card);
+}
+
+.best.picked .pick {
+  border-color: var(--color-orange);
+  background: var(--color-orange);
+  color: var(--color-on-orange);
 }
 
 .best {
@@ -143,11 +203,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.5rem 0.75rem;
 }
 
 .planName {
+  flex: 1 1 auto;
   font-size: 1.75rem; /* family, weight, case, tracking: global h3 */
 }
 
@@ -206,7 +266,7 @@
 }
 
 .bonus {
-  align-self: flex-start;
+  inline-size: fit-content;
   margin-block-start: 1rem;
   padding: 0.25rem 0.625rem;
   border-radius: var(--radius-input-sm);
@@ -216,34 +276,27 @@
   font-weight: 600;
 }
 
-/* The button sits at the bottom, so buttons line up across a row of cards. */
-.cardAction {
-  margin-block-start: auto;
-  padding-block-start: 1.25rem;
-}
-
+/* The one WhatsApp button under the cards, for the picked plan (FR-005). */
 .ask {
   display: flex;
+  gap: 0.625rem;
   align-items: center;
   justify-content: center;
   min-block-size: 3.25rem;
-  padding-inline: 1.25rem;
-  border: 1.5px solid var(--color-ink);
+  margin-block-start: 1.25rem;
+  padding-inline: 1.5rem;
   border-radius: var(--radius-pill);
-  color: var(--color-ink);
-  font-weight: 600;
+  background: var(--color-orange);
+  color: var(--color-on-orange);
+  font-weight: 700;
   text-align: center;
   text-decoration: none;
 }
 
-.best .ask {
-  border-color: var(--color-orange);
-  background: var(--color-orange);
-  color: var(--color-on-orange);
-}
-
-.best .ask:focus-visible {
-  outline-color: var(--color-card);
+.askIcon {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
 }
 
 .terms {
@@ -304,6 +357,11 @@
 }
 
 @media (min-width: 640px) {
+  .ask {
+    inline-size: fit-content;
+    min-inline-size: 20rem;
+  }
+
   .plans,
   .perkList {
     grid-template-columns: repeat(2, minmax(0, 1fr));

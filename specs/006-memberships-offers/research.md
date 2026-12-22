@@ -49,7 +49,7 @@ The hero and strip still link to `#memberships` while it is absent on error; acc
 
 ## §8 WhatsApp messages
 
-- **Decision**: `whatsapp.message.plan` ("Hi Point 1! I'd like to ask about the {{plan}} membership.") and `whatsapp.message.planOffer` ("Hi Point 1! I'd like to ask about the {{plan}} membership with the {{offer}}."), through `useWhatsAppLink(undefined, { messageKey, values })` from 005. Each button's accessible name: "Ask about this plan: {plan} (opens in a new tab)".
+- **Decision**: `whatsapp.message.plan` ("Hi Point 1! I'd like to ask about the {{plan}} membership.") and `whatsapp.message.planOffer` ("Hi Point 1! I'd like to ask about the {{plan}} membership with the {{offer}}."), through `useWhatsAppLink(undefined, { messageKey, values })` from 005. The one button under the cards (revised after merge, spec FR-005) reads "Ask about the {plan} plan" and its accessible name adds the new-tab note. The cards are native radio inputs in a fieldset with a visually hidden legend, so arrow keys, RTL mirroring and announcements come from the browser; each radio is named by the plan name and described by the card's price lines.
 - **Rationale**: FR-005, FR-011; existing hook option, no new code path.
 
 ## §9 Peach tint

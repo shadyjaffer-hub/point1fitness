@@ -1,4 +1,5 @@
-import { act, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import i18n from '../../../i18n';
 import { fetchMemberships } from '../../../lib/api/memberships';
 import { fetchOffers } from '../../../lib/api/offers';
@@ -13,7 +14,12 @@ vi.mock('../../../lib/api/offers', { spy: true });
 
 const messageOf = (link: Element) =>
   new URL(link.getAttribute('href') ?? '').searchParams.get('text');
-const cards = async () => (await screen.findAllByRole('article')) as HTMLElement[];
+/** The plan cards, in order: each radio's card. */
+const cards = async () =>
+  (await screen.findAllByRole('radio')).map((radio) => radio.parentElement as HTMLElement);
+/** The one WhatsApp button under the cards. */
+const askLink = () => screen.findByRole('link', { name: /^(Ask about the|اسأل عن باقة)/ });
+const pick = (card: HTMLElement) => fireEvent.click(within(card).getByRole('radio'));
 
 describe('Memberships', () => {
   beforeEach(async () => {
@@ -61,16 +67,52 @@ describe('Memberships', () => {
       expect(screen.getByText('Parking')).toBeInTheDocument();
     });
 
-    it('opens WhatsApp in a new tab with a message naming the plan', async () => {
+    it('works as one choice with the best-value plan picked first', async () => {
+      renderWithProviders(<Memberships />);
+      const [oneMonth, threeMonths, oneYear] = (await cards()) as [
+        HTMLElement,
+        HTMLElement,
+        HTMLElement,
+      ];
+      const group = screen.getByRole('group', { name: 'Choose a plan' });
+      expect(within(group).getAllByRole('radio')).toHaveLength(3);
+      expect(within(oneYear).getByRole('radio', { name: '1 year' })).toBeChecked();
+      expect(within(oneYear).getByRole('radio')).toHaveAccessibleDescription(
+        'Best value 10,000 EGP 833 EGP / month',
+      );
+      expect(within(oneMonth).getByRole('radio', { name: '1 month' })).not.toBeChecked();
+      expect(within(threeMonths).getByRole('radio')).not.toBeChecked();
+      // One button for the whole section, none on the cards.
+      expect(screen.getAllByRole('link')).toHaveLength(1);
+      expect(within(oneMonth).queryByRole('link')).toBeNull();
+    });
+
+    it('opens WhatsApp in a new tab with a message naming the picked plan', async () => {
       renderWithProviders(<Memberships />);
       const [, threeMonths] = (await cards()) as [HTMLElement, HTMLElement];
-      const link = await within(threeMonths).findByRole('link', {
-        name: 'Ask about this plan: 3 months (opens in a new tab)',
-      });
-      expect(link).toHaveTextContent('Ask about this plan');
+      let link = await askLink();
+      expect(link).toHaveTextContent('Ask about the 1 year plan');
+      expect(messageOf(link)).toBe("Hi Point 1! I'd like to ask about the 1 year membership.");
+
+      pick(threeMonths);
+      link = await askLink();
+      expect(within(threeMonths).getByRole('radio')).toBeChecked();
+      expect(link).toHaveAccessibleName('Ask about the 3 months plan (opens in a new tab)');
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
       expect(messageOf(link)).toBe("Hi Point 1! I'd like to ask about the 3 months membership.");
+    });
+
+    it('picks a plan from a tap anywhere on its card, or with the arrow keys', async () => {
+      const user = userEvent.setup();
+      renderWithProviders(<Memberships />);
+      const [oneMonth, threeMonths] = (await cards()) as [HTMLElement, HTMLElement];
+      // The label is stretched over the card, so a tap on the card is a tap on the label.
+      await user.click(oneMonth.querySelector('label')!);
+      expect(within(oneMonth).getByRole('radio')).toBeChecked();
+      await user.keyboard('{ArrowRight}');
+      expect(within(threeMonths).getByRole('radio')).toBeChecked();
+      expect(await askLink()).toHaveTextContent('Ask about the 3 months plan');
     });
 
     it('follows the page language', async () => {
@@ -85,8 +127,10 @@ describe('Memberships', () => {
       expect(screen.getByRole('region')).toHaveTextContent('ابتداءً من 2,500 ج.م');
       expect(threeMonths).toHaveTextContent('2,000 ج.م / شهر');
       expect(within(oneYear).getByText('أوفر باقة')).toBeInTheDocument();
-      const link = await within(oneMonth).findByRole('link');
-      expect(link).toHaveTextContent('اسأل عن الباقة دي');
+      expect(screen.getByRole('group', { name: 'اختار باقة' })).toBeInTheDocument();
+      pick(oneMonth);
+      const link = await askLink();
+      expect(link).toHaveTextContent('اسأل عن باقة شهر');
       expect(messageOf(link)).toBe('أهلاً Point 1! حابب أسأل عن اشتراك شهر.');
       expect(screen.getByText('كل اشتراك فيه')).toBeInTheDocument();
     });
@@ -108,6 +152,7 @@ describe('Memberships', () => {
       expect(first).toHaveTextContent('2,200 EGP / month');
       expect(within(first).getByText('Best value')).toBeInTheDocument();
       expect(second).toHaveTextContent('2,200 EGP');
+      expect(within(first).getByRole('radio')).toBeChecked();
       expect(screen.getByRole('region')).toHaveTextContent('Starting from 2,200 EGP');
       expect(screen.queryByText('Every membership includes')).toBeNull();
     });
@@ -117,7 +162,7 @@ describe('Memberships', () => {
       renderWithProviders(<Memberships />);
       const section = screen.getByRole('region', { name: 'Pick your commitment.' });
       expect(section).toHaveAttribute('aria-busy', 'true');
-      expect(screen.queryByRole('article')).toBeNull();
+      expect(screen.queryByRole('radio')).toBeNull();
     });
 
     it('renders nothing when the plans fail to load', async () => {
@@ -184,7 +229,7 @@ describe('Memberships', () => {
       expect(oneYear).toHaveTextContent('833 EGP / month');
       expect(oneYear).not.toHaveTextContent('Was');
       expect(oneYear.querySelector('s')).toBeNull();
-      expect(messageOf(await within(oneYear).findByRole('link'))).toBe(
+      expect(messageOf(await askLink())).toBe(
         "Hi Point 1! I'd like to ask about the 1 year membership.",
       );
     });
@@ -214,7 +259,8 @@ describe('Memberships', () => {
     it('names the plan and the offer in the WhatsApp message', async () => {
       renderWithProviders(<Memberships />);
       const [, threeMonths] = (await cards()) as [HTMLElement, HTMLElement];
-      expect(messageOf(await within(threeMonths).findByRole('link'))).toBe(
+      pick(threeMonths);
+      expect(messageOf(await askLink())).toBe(
         "Hi Point 1! I'd like to ask about the 3 months membership with the Winter offer.",
       );
       expect(screen.queryByText(/Claim the offer/)).toBeNull();
@@ -237,7 +283,8 @@ describe('Memberships', () => {
       expect(screen.getByText('عرض الشتا')).toBeInTheDocument();
       expect(oneMonth).toHaveTextContent('بدل 2,500 ج.م · وفّر 20%');
       expect(within(threeMonths).getByText('+ شهر مجاني لو اشتركتوا اتنين')).toBeInTheDocument();
-      expect(messageOf(await within(threeMonths).findByRole('link'))).toBe(
+      pick(threeMonths);
+      expect(messageOf(await askLink())).toBe(
         'أهلاً Point 1! حابب أسأل عن اشتراك 3 شهور في عرض الشتا.',
       );
     });
@@ -331,7 +378,8 @@ describe('Memberships', () => {
       expect(screen.queryByText('Couples terms.')).toBeNull();
       expect(screen.queryByRole('tablist')).toBeNull();
       expect(screen.queryByRole('tab')).toBeNull();
-      expect(messageOf(await within(oneMonth).findByRole('link'))).toContain('Winter offer');
+      pick(oneMonth);
+      expect(messageOf(await askLink())).toContain('Winter offer');
       expect(screen.getByRole('link', { name: 'See the offer' })).toHaveAttribute(
         'href',
         '#memberships',
@@ -384,7 +432,9 @@ describe('Memberships', () => {
       expect(screen.queryByText('Winter offer')).toBeNull();
       expect(screen.queryByText('Bonus months need two people.')).toBeNull();
       expect(screen.getByRole('region')).toHaveTextContent('Starting from 2,500 EGP');
-      const [after] = screen.getAllByRole('article') as [HTMLElement];
+      const [after] = screen.getAllByRole('radio').map((radio) => radio.parentElement) as [
+        HTMLElement,
+      ];
       expect(after).not.toHaveTextContent('Was');
       expect(after.querySelector('s')).toBeNull();
     });

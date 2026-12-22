@@ -129,3 +129,7 @@ description: "Task list for 006 Memberships & offers"
 ## Implementation Strategy
 
 MVP = Phases 1–3 (the no-offer section). Then US2 (offer state), US3 (bar link and removal of 005's section; the page must not show both sections at merge), US4 (timing tests), Polish. All stories ship in one PR, per the feature workflow.
+
+## Phase 7: Post-merge revision (user review, 2026-12-22)
+
+- [X] T032 Replace the per-card buttons with selectable cards and one button (spec FR-005, FR-011, FR-012; Clarifications): radio cards in a fieldset (legend "Choose a plan"), best value picked first, picked card shows a check and stronger outline, one "Ask about the {plan} plan" WhatsApp button under the cards in `src/routes/public/memberships/`; translation keys `memberships.choose`, `memberships.askPlan` replace `memberships.ask`, `memberships.askLabel`; update `Memberships.test.tsx`

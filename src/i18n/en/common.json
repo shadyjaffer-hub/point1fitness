@@ -86,8 +86,8 @@
     "price": "{{amount}} EGP",
     "perMonth": "{{amount}} EGP / month",
     "bestValue": "Best value",
-    "ask": "Ask about this plan",
-    "askLabel": "Ask about this plan: {{plan}}",
+    "choose": "Choose a plan",
+    "askPlan": "Ask about the {{plan}} plan",
     "includes": "Every membership includes",
     "save": "Save {{percent}}%",
     "offer": {
