@@ -65,6 +65,24 @@ describe('OfferBar', () => {
     expect(screen.getByRole('link', { name: 'شوف العرض' })).toBeInTheDocument();
   });
 
+  it('disappears on return to the page when its end passed while timers were paused', async () => {
+    // A phone asleep or a tab in the background: the clock moves on, timers don't fire.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-31T21:50:00Z')); // 23:50 Cairo, the offer's last day
+    vi.mocked(fetchOffers).mockResolvedValue([
+      makeOffer({ startDate: '2026-12-01', endDate: '2026-12-31' }),
+    ]);
+    renderWithProviders(<OfferBar />);
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(screen.getByText('Winter offer')).toBeInTheDocument();
+
+    vi.setSystemTime(new Date('2026-12-31T22:10:00Z')); // 00:10, no timer has run
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    expect(screen.queryByText('Winter offer')).not.toBeInTheDocument();
+  });
+
   it('renders nothing when no offer is live', async () => {
     vi.mocked(fetchOffers).mockResolvedValue([
       makeOffer({ startDate: dateFromToday(-20), endDate: dateFromToday(-3) }),

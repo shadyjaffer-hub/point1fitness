@@ -14,7 +14,7 @@
 
 ## 3. Clock and re-rendering
 
-- **Decision**: `useLiveOffers()` reads `useOffers()`, keeps `now` in `useState`, and sets one `setTimeout` to the next boundary (`nextBoundary`, capped at 24 h to avoid timer overflow and clock drift; re-armed after each fire). On fire it updates `now`, so offers that started or ended re-filter. Each `Countdown` runs its own `setInterval(1000)` aligned to the next whole second, and re-reads `Date.now()` every tick (no accumulated drift; tabs that were asleep jump to the right value).
+- **Decision**: `useLiveOffers()` reads `useOffers()`, keeps `now` in `useState`, and sets one `setTimeout` to the next boundary (`nextBoundary`, capped at 60 s because timers fire late after sleep, in frozen tabs or after a clock change; re-armed after each fire). On fire it updates `now`, so offers that started or ended re-filter. It also updates `now` when the page becomes visible again or gets focus (found in code review: an ended offer lingered after a phone slept). Each `Countdown` runs its own `setInterval(1000)` aligned to the next whole second, and re-reads `Date.now()` every tick (no accumulated drift; tabs that were asleep jump to the right value).
 - **Rationale**: FR-003 needs offers to vanish without a reload; this also makes offers *appear* when they start while the page is open (the spec allows either). Only the countdown text re-renders every second, not the page. Fake timers test both.
 - **When a countdown reaches zero**: it shows 0d 00:00:00 for at most the instant before `useLiveOffers`' boundary timer fires and removes the offer.
 - **Alternatives**: a global 1 s clock in context (re-renders every consumer every second); `refetchInterval` (re-fetches data to answer a time question).

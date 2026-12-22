@@ -17,8 +17,11 @@ export function useOffers() {
   return useQuery(offersQueryOptions);
 }
 
-/** Longest single wait; the timer re-arms after it, so far-off boundaries and clock drift are fine. */
-const MAX_WAIT_MS = 86_400_000;
+/**
+ * Longest single wait before re-reading the clock. Timers can fire late (a sleeping phone, a
+ * frozen tab, a changed clock), so the hook never trusts one for long.
+ */
+const MAX_WAIT_MS = 60_000;
 
 export interface LiveOffersResult {
   /** Live offers, soonest end first. Empty while loading, on error, or when none is live. */
@@ -27,7 +30,8 @@ export interface LiveOffersResult {
 
 /**
  * The offers live right now (specs/005-offers/contracts/offers.md). Re-renders at the next moment
- * an offer starts or ends, so an offer appears or disappears without a reload (FR-003). The bar,
+ * an offer starts or ends, and when the page becomes visible again, so an offer appears or
+ * disappears without a reload (FR-003). The bar,
  * the section and the menu all read this, so they never disagree. Components never filter offers
  * by date themselves.
  */
@@ -43,6 +47,19 @@ export function useLiveOffers(): LiveOffersResult {
     const timer = setTimeout(() => setNow(Date.now()), wait);
     return () => clearTimeout(timer);
   }, [data, now]);
+
+  // Back on the page after sleep or a background tab: the boundary timer may not have run yet.
+  useEffect(() => {
+    const refresh = () => {
+      if (document.visibilityState === 'visible') setNow(Date.now());
+    };
+    document.addEventListener('visibilitychange', refresh);
+    window.addEventListener('focus', refresh);
+    return () => {
+      document.removeEventListener('visibilitychange', refresh);
+      window.removeEventListener('focus', refresh);
+    };
+  }, []);
 
   const offers = useMemo(() => (data ? liveOffers(data, now) : []), [data, now]);
   return { offers };
