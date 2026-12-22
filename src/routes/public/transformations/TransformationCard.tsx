@@ -13,7 +13,7 @@ function Frame({ label, photo, language }: { label: string; photo?: Photo; langu
     <div className={styles.frame} data-has-photo={photo ? true : undefined}>
       {photo && (
         <img
-          src={photo.sources.at(-1)?.url}
+          src={photo.sources[photo.sources.length - 1]?.url}
           srcSet={photo.sources.map((source) => `${source.url} ${source.width}w`).join(', ')}
           sizes={PHOTO_SIZES}
           width={photo.width}
