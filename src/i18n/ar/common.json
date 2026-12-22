@@ -86,8 +86,8 @@
     "price": "{{amount}} ج.م",
     "perMonth": "{{amount}} ج.م / شهر",
     "bestValue": "أوفر باقة",
-    "ask": "اسأل عن الباقة دي",
-    "askLabel": "اسأل عن الباقة دي: {{plan}}",
+    "choose": "اختار باقة",
+    "askPlan": "اسأل عن باقة {{plan}}",
     "includes": "كل اشتراك فيه",
     "save": "وفّر {{percent}}%",
     "offer": {
