@@ -17,6 +17,8 @@ describe('normalizeEgyptianMobile', () => {
     '۰۱۰۱۲۳۴۵۶۷۸',
     '\u202A+20 10 1234 5678\u202C', // as copied from a phone's contacts
     '\u200E010 1234 5678\u200F',
+    '\u061C+20 10 1234 5678', // Arabic letter mark
+    '010\u00AD1234\u00AD5678', // soft hyphens
   ])('reads %j as 01012345678', (text) => {
     expect(normalizeEgyptianMobile(text)).toBe('01012345678');
   });

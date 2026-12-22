@@ -43,11 +43,13 @@ export function OnlineCoaching() {
               <p className={styles.intro}>{localize(data.intro, language)}</p>
               <p className={styles.price}>
                 <span className={styles.priceNote}>{t('onlineCoaching.startingFrom')}</span>{' '}
-                <span className={styles.amount}>
-                  {amount(data.monthlyPrice)}{' '}
-                  <span className={styles.currency}>{t('onlineCoaching.currency')}</span>
-                </span>{' '}
-                <span className={styles.priceNote}>{t('onlineCoaching.perMonth')}</span>
+                <span className={styles.monthly}>
+                  <span className={styles.amount}>
+                    {amount(data.monthlyPrice)}{' '}
+                    <span className={styles.currency}>{t('onlineCoaching.currency')}</span>
+                  </span>{' '}
+                  <span className={styles.priceNote}>{t('onlineCoaching.perMonth')}</span>
+                </span>
               </p>
             </div>
             <div className={styles.form}>

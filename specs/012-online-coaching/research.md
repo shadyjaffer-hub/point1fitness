@@ -8,7 +8,7 @@
 
 ## 2. Phone number rules
 
-- **Decision**: a pure `normalizeEgyptianMobile(text)` in `src/lib/phone.ts`, in this order: Arabic-Indic and Persian digits → 0–9; drop spaces, dashes, dots, brackets and invisible direction marks (U+200B–200F, U+202A–202E, U+2060–2069, U+FEFF); replace a leading `+20`, `0020` or `20` with `0` when 10 digits starting with 1, or 11 starting 01, follow. Then `/^01\d{9}$/`.
+- **Decision**: a pure `normalizeEgyptianMobile(text)` in `src/lib/phone.ts`, in this order: Arabic-Indic and Persian digits → 0–9; drop spaces, dashes, dots, brackets and invisible marks (U+00AD, U+061C, U+200B–200F, U+202A–202E, U+2060–2069, U+FEFF); replace a leading `+20`, `0020` or `20` with `0` when 10 digits starting with 1, or 11 starting 01, follow. Then `/^01\d{9}$/`.
 - **Rationale**: tried against 15 inputs, including a number copied from a phone's contacts with hidden marks, and `+20 010…`, a common mistake. Ten digits without the leading 0 and without a country code stay rejected, as the spec says 11 digits starting 01.
 - **Alternatives**: `libphonenumber-js` (tens of kB for one country's mobiles); checking only 010/011/012/015 (stricter than the brief; a new operator prefix would be rejected).
 

@@ -1,8 +1,9 @@
 /** Arabic-Indic (٠–٩) and Persian (۰–۹) digits. */
 const EASTERN_DIGITS = /[\u0660-\u0669\u06F0-\u06F9]/g;
 
-/** Spaces, dashes, dots, brackets, and the invisible direction marks numbers are copied with. */
-const SEPARATORS = /[\s().\-\u2010-\u2015\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
+/** Spaces, dashes, dots, brackets, and the invisible marks numbers are copied with. */
+const SEPARATORS =
+  /[\s().\-\u00AD\u061C\u2010-\u2015\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g;
 
 /** Egypt's country code, only when an Egyptian mobile follows (with or without its leading 0). */
 const COUNTRY_CODE = /^(?:\+|00)?20(?=0?1\d{9}$)0?/;
