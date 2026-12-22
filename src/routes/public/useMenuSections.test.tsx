@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import transformations from '../../lib/mock/transformations.json';
 import gym from '../../lib/mock/gym.json';
@@ -146,4 +146,37 @@ describe('useMenuSections', () => {
     await waitFor(() => expect(ids(result.current)).not.toContain('women-only'));
     expect(ids(result.current)).toEqual(ids(PAGE_SECTIONS).filter((id) => id !== 'women-only'));
   });
+
+  it.each([
+    [
+      'transformations',
+      queryKeys.transformations,
+      fetchTransformations,
+      transformations as unknown,
+    ],
+    ['memberships', queryKeys.memberships, fetchMemberships, makeMemberships() as unknown],
+    ['women-only', queryKeys.gymInfo, fetchGymInfo, gym as unknown],
+  ])(
+    'keeps a failed %s hidden while it retries, until it loads',
+    async (id, key, fetcher, data) => {
+      vi.mocked(fetchTransformations).mockResolvedValue(transformations as never);
+      const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+      vi.mocked(fetcher).mockRejectedValue(new Error('offline'));
+      const { result } = renderHook(() => useMenuSections(), {
+        wrapper: ({ children }) => (
+          <QueryClientProvider client={client}>{children}</QueryClientProvider>
+        ),
+      });
+      await waitFor(() => expect(ids(result.current)).not.toContain(id));
+
+      let load: (value: never) => void = () => {};
+      vi.mocked(fetcher).mockReturnValue(new Promise<never>((resolve) => (load = resolve)));
+      act(() => void client.refetchQueries({ queryKey: key }));
+      await waitFor(() => expect(client.getQueryState(key)?.status).toBe('pending'));
+      expect(ids(result.current)).not.toContain(id);
+
+      load(data as never);
+      await waitFor(() => expect(ids(result.current)).toContain(id));
+    },
+  );
 });

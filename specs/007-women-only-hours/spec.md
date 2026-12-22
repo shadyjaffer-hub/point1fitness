@@ -6,7 +6,7 @@
 
 **Created**: 2026-12-22
 
-**Status**: Draft
+**Status**: Implemented
 
 **Input**: User description: "Feature 007: women-only hours section on the landing page. Keep the original landing-v2 presentation (orange block, headline, intro, dark hours card), but make the call to action stand out. The button opens WhatsApp with a message asking to book a women-only session; a form may replace it later."
 

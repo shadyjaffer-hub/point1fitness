@@ -8,7 +8,14 @@
   padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
+/*
+ * --intro-lines and --card-space hold the loaded size while gym info loads (two sessions), so the
+ * page below doesn't jump. Measured per language and width.
+ */
 .block {
+  --intro-lines: 4;
+  --card-space: 20.5625rem;
+
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
@@ -18,6 +25,11 @@
   border-radius: var(--radius-card-lg);
   background: var(--color-orange);
   color: var(--color-on-orange);
+}
+
+.block:lang(ar) {
+  --intro-lines: 3;
+  --card-space: 19.875rem;
 }
 
 .eyebrow {
@@ -49,15 +61,14 @@
   line-height: 1.55;
 }
 
-/* While loading: holds four lines. */
 .intro:empty {
-  min-block-size: 6.2em;
+  min-block-size: calc(var(--intro-lines) * 1.55em);
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  min-block-size: 19.75rem; /* two sessions and the button, held while loading */
+  min-block-size: var(--card-space);
   padding: 1.375rem 1.125rem 1.125rem;
   border-radius: var(--radius-card);
   background: var(--color-ink);
@@ -127,8 +138,22 @@
   text-wrap: balance;
 }
 
-/* Arabic times stay on one line on the narrowest phones. */
+@media (max-width: 374px) {
+  .block {
+    --intro-lines: 5;
+  }
+}
+
 @media (max-width: 359px) {
+  .block {
+    --intro-lines: 6;
+  }
+
+  .block:lang(ar) {
+    --intro-lines: 4;
+  }
+
+  /* Arabic times stay on one line on the narrowest phones. */
   .time:lang(ar) {
     font-size: 1.3125rem;
   }
@@ -142,13 +167,29 @@
   }
 }
 
+@media (min-width: 640px) {
+  .block {
+    --intro-lines: 3;
+  }
+
+  .block:lang(ar) {
+    --intro-lines: 2;
+  }
+}
+
 @media (min-width: 900px) {
   .section {
     padding-inline: max(2rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 
   .block {
+    --card-space: 21.6875rem;
+
     padding: 3.5rem;
+  }
+
+  .block:lang(ar) {
+    --card-space: 21rem;
   }
 
   .intro {
@@ -187,13 +228,8 @@
     font-size: clamp(3rem, 14vw - 80px, 5.25rem);
   }
 
-  .intro:empty {
-    min-block-size: 4.65em; /* three lines */
-  }
-
   .card {
     flex: none;
     inline-size: 25rem;
-    min-block-size: 20.9rem;
   }
 }

@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchGymInfo } from '../lib/api/gym';
 import { queryKeys } from '../lib/api/queryKeys';
+import { hasSettled } from './hasSettled';
 
 export function useGymInfo() {
   return useQuery({ queryKey: queryKeys.gymInfo, queryFn: fetchGymInfo });
@@ -12,5 +13,5 @@ export function useGymInfo() {
  * disagree (specs/007-women-only-hours/contracts/women-only.md).
  */
 export function isWomenOnlyAbsent(query: ReturnType<typeof useGymInfo>): boolean {
-  return !query.isPending && !query.data?.womenOnlyHours.length;
+  return hasSettled(query) && !query.data?.womenOnlyHours.length;
 }

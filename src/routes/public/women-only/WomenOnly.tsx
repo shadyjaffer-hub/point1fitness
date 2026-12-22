@@ -8,6 +8,9 @@ import { SECTION_IDS } from '../sections';
 import { useWomenOnlyIntro } from './useWomenOnlyIntro';
 import styles from './WomenOnly.module.css';
 
+/** Adds an invisible word joiner so a narrow phone can't split "women-only" at its hyphen. */
+const keepHyphenated = (label: string) => label.replaceAll('-', '-\u2060');
+
 /**
  * Women-only hours, right after Memberships (specs/007-women-only-hours). The sessions are gym
  * info, the same data the hero reads; the intro's count and times of day are worked out from them.
@@ -69,7 +72,7 @@ export function WomenOnly() {
                   aria-label={`${t('womenOnly.ask')} ${t('newTab')}`}
                 >
                   <WhatsAppIcon className={styles.askIcon} />
-                  <span className={styles.askLabel}>{t('womenOnly.ask')}</span>
+                  <span className={styles.askLabel}>{keepHyphenated(t('womenOnly.ask'))}</span>
                 </a>
               )}
             </>

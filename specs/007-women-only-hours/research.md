@@ -28,7 +28,7 @@ No open unknowns in the Technical Context. Decisions made while planning, update
 
 ## 5. When the section is on the page
 
-- **Decision**: `isWomenOnlyAbsent(query)` = settled and no sessions (failed with no earlier data, or empty). Used by the section and by `useMenuSections`, as for memberships. `ServicesStrip` defaults to `useMenuSections()`.
+- **Decision**: `isWomenOnlyAbsent(query)` = settled and no sessions (failed with no earlier data, or empty). "Settled" lasts (`hasSettled`): retrying after a failure doesn't bring the section back until there is data; Memberships and Transformations follow the same rule. Used by the section and by `useMenuSections`, as for memberships. `ServicesStrip` defaults to `useMenuSections()`.
 - **Rationale**: section, menus and tile can never disagree (FR-008, FR-009).
 - **Found while building**: `ServiceTile` used to ask for the WhatsApp link only once a tile fell back to WhatsApp. With gym info failed, that new query observer refetched, which put the section back to loading and the tile back to a jump link, without end. The tile now always reads the link; a test checks that gym info is requested once.
 

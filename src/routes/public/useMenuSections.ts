@@ -4,8 +4,8 @@ import { isTransformationsAbsent, useTransformations } from '../../hooks/useTran
 import { PAGE_SECTIONS, SECTION_IDS, type PageSection } from './sections';
 
 /**
- * The sections the header and footer menus and the services strip link to: PAGE_SECTIONS minus any section whose
- * content isn't on the page, so a link never points at a missing section
+ * The sections the header and footer menus and the services strip link to: PAGE_SECTIONS minus
+ * any section whose content isn't on the page, so a link never points at a missing section
  * (specs/004-transformations/contracts/transformations.md,
  * specs/006-memberships-offers/contracts/memberships.md,
  * specs/007-women-only-hours/contracts/women-only.md).
