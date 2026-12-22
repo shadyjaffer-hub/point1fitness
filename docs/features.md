@@ -18,9 +18,9 @@ Statuses: `Next` → `In spec` → `In design` → `In build` → `In review` �
 | 009 | Visit us | Planned |  |  |
 | 010 | Call-back form | Planned |  | Validation only; saving is admin-panel work |
 | 011 | Challenges teaser | Planned |  |  |
-| 012 | Online coaching section with its own short form (name + phone) | Planned |  | Designed in `/design/landing-v2/online-coaching-*.png` (EN + AR desktop, AR phone, form states). Placed after Transformations. Form: validation only until the admin panel saves leads (same as 010). Starting price 1,500 EGP/month is a placeholder |
+| 012 | Online coaching section with its own short form (name + phone) | In review | `specs/012-online-coaching/` | Designed in `/design/landing-v2/online-coaching-*.png` (EN + AR desktop, AR phone, form states). Placed after Transformations. Form: validation only until the admin panel saves leads (same as 010). Starting price 1,500 EGP/month, confirmed 2026-12-22 |
 
 ## Later — not planned yet
 
-- Admin panel: save call-back form + leads screen, content editing, offers builder
+- Admin panel: save leads + leads screen (connect `submitLead` in `src/lib/api/leads.ts`, which saves nothing until then, for the online coaching form (012) and the call-back form (010); must be done before the site is promoted), content editing, offers builder
 - Member challenge flow — blocked: open scope questions

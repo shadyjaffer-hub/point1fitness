@@ -24,9 +24,15 @@
   --color-orange: #f2711f;
   --color-on-orange: var(--color-ink);
   --color-orange-text: #a84a0e;
+  /* Small orange text and icons on ink (012): 8.2:1. */
+  --color-orange-on-dark: #f4a26e;
   /* Peach tint (006): the offer strip and bonus chips; ink and --color-orange-text pass AA on it. */
   --color-peach: #fde6d6;
   --color-peach-hairline: #f6cfb5;
+
+  /* Form fields on white (012): the border is 3.7:1, the error text and border 6.5:1. */
+  --color-field-border: #8c8478;
+  --color-error: #b3261e;
 
   /* Status pills (text on background) */
   --color-status-new: #8a3a06;

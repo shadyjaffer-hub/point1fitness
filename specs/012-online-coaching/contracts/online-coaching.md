@@ -1,0 +1,25 @@
+# Contract: Online coaching section
+
+## Content
+
+- Read only through `useOnlineCoaching()` (`queryKeys.onlineCoaching`) → `fetchOnlineCoaching()` in `src/lib/api/onlineCoaching.ts`, parsed with `onlineCoachingSchema`. Components never import the JSON.
+- `isOnlineCoachingAbsent(query)`: true once settled with no data. The section and `useMenuSections` both use it.
+- Moving to Supabase replaces only the body of `fetchOnlineCoaching`.
+
+## Section
+
+- `SECTION_IDS.onlineCoaching` = `online-coaching`, in `PAGE_SECTIONS` right after `transformations`, label `sections.onlineCoaching` ("Online coaching" / "أونلاين كوتشينج").
+- `HomePage` renders `<OnlineCoaching />` right after `<Transformations />`.
+- `<section id="online-coaching" aria-labelledby=…>`; h2 = headline. h3s: form card title, "How it works". Benefit titles are bold text in a list, not headings.
+- Steps are an `<ol>`; the visible numbers are real text, not hidden from screen readers.
+
+## WhatsApp
+
+- `Service` gains `onlineCoaching`; `services.onlineCoaching` = "online coaching" / "الأونلاين كوتشينج". The message is the shared `whatsapp.message.service`:
+  - "Hi Point 1! I'm interested in online coaching. Can you tell me more?"
+  - "أهلاً Point 1! عندي اهتمام بـالأونلاين كوتشينج، ممكن تفاصيل أكتر؟"
+- The services strip is unchanged (its tiles are fixed for v1).
+
+## Header
+
+- The section menu folds behind its button below 960 px (was 900 px). Any feature that adds a menu item must check that the row still fits at 960 px in English.

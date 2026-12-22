@@ -12,3 +12,6 @@ None of this data is real. Don't put real customer or lead details here.
 
 `memberships.json` (006): the membership plans (the only place regular prices live) and the "Every membership
 includes" perks. `offers.json` refers to plans by `planId`; `mockData.test.ts` checks every reference resolves.
+
+`onlineCoaching.json` (012): the online coaching section. `monthlyPrice` is the only place that price lives
+(1,500, confirmed 2026-12-22).

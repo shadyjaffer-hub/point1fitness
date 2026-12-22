@@ -10,6 +10,7 @@ export const serviceSchema = z.enum([
   'classes',
   'nutritionPlans',
   'womenOnlyHours',
+  'onlineCoaching',
   'membership3Months',
   'membership1Year',
   'offers',

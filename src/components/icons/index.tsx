@@ -140,3 +140,41 @@ export function ChevronIcon(props: IconProps) {
     </Icon>
   );
 }
+
+/* Online coaching (specs/012-online-coaching). */
+
+export function CutleryIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path
+        {...stroke}
+        d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M17 21V3c-2 1-3 4-3 7s1 4 3 4"
+      />
+    </Icon>
+  );
+}
+
+export function ClipboardIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path {...stroke} d="M8 3h8v3H8zM6 5H5v16h14V5h-1M9 13l2 2 4-4" />
+    </Icon>
+  );
+}
+
+export function ChatIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path {...stroke} d="M4 5h16v11H9l-5 4z" />
+    </Icon>
+  );
+}
+
+export function AlertIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle {...stroke} cx="12" cy="12" r="9" />
+      <path {...stroke} d="M12 7v6M12 16.5v.5" />
+    </Icon>
+  );
+}

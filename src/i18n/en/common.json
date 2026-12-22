@@ -57,6 +57,7 @@
     "classes": "classes",
     "nutritionPlans": "a nutrition plan",
     "womenOnlyHours": "the women-only hours",
+    "onlineCoaching": "online coaching",
     "membership3Months": "the 3-month membership",
     "membership1Year": "the 1-year membership",
     "offers": "your current offer",
@@ -78,6 +79,34 @@
     "headline": "Members who showed up.",
     "before": "Before",
     "after": "After"
+  },
+  "onlineCoaching": {
+    "startingFrom": "Starting from",
+    "currency": "EGP",
+    "perMonth": "/ month",
+    "howItWorks": "How it works",
+    "form": {
+      "title": "Talk to a coach",
+      "intro": "Leave your number and one of our coaches will call you.",
+      "submit": "Request a call",
+      "privacy": "We only use your number to contact you about online coaching.",
+      "sent": "One of our coaches will call you soon on \u2066{{number}}\u2069."
+    }
+  },
+  "leadForm": {
+    "name": "Your name",
+    "phone": "Phone number",
+    "phonePlaceholder": "01X XXXX XXXX",
+    "sending": "Sending…",
+    "errors": {
+      "name": "Enter your name.",
+      "phone": "Enter an 11-digit Egyptian mobile number, e.g. \u2066010\u00a01234\u00a05678\u2069."
+    },
+    "failed": "That didn't send. Please try again.",
+    "thanks": "Thanks, \u2068{{name}}\u2069!",
+    "preferWhatsApp": "Prefer WhatsApp?",
+    "messageUs": "Message us",
+    "sendAnother": "Send another request"
   },
   "memberships": {
     "eyebrow": "Memberships",
@@ -159,6 +188,7 @@
   "sections": {
     "services": "Services",
     "transformations": "Results",
+    "onlineCoaching": "Online coaching",
     "memberships": "Memberships",
     "womenOnly": "Women-only"
   },
