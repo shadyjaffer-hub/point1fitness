@@ -6,7 +6,7 @@
   padding-block: 2rem;
   /* Room below the last line so the floating WhatsApp button never covers it (FR-012). */
   padding-block-end: calc(2rem + 3rem + 1rem + env(safe-area-inset-bottom));
-  padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
   background: var(--color-ink);
   color: var(--color-muted-on-dark-soft);
 }
@@ -41,7 +41,7 @@
 
 @media (min-width: 900px) {
   .footer {
-    padding-inline: 2rem;
+    padding-inline: max(2rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 }
 

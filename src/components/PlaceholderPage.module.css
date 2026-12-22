@@ -4,7 +4,7 @@
   max-inline-size: 60rem;
   margin-inline: auto;
   padding-block: 2.5rem;
-  padding-inline: 1.25rem;
+  padding-inline: max(1.25rem, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
 .body {
