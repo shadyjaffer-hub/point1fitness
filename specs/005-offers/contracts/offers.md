@@ -27,6 +27,7 @@
 
 - `PublicLayout` renders `<OfferBar />` before `<SiteHeader />`, on `/` only.
 - Content: name · bar text · countdown (`showCountdown`) or end date · link "See the offer" → `#offers`.
+- Clicking "See the offer" dispatches `SHOW_SOONEST_OFFER_EVENT` (exported by `Offers.tsx`); `Offers` then selects the soonest-ending offer (FR-008a, research §12).
 
 ## WhatsApp
 

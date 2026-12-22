@@ -56,3 +56,9 @@
 ## 11. Bonus wording (plurals)
 
 - **Decision**: `offers.bonus` with i18next plurals by `count`: EN `_one` "+{{count}} month free", `_other` "+{{count}} months free"; AR `_one` "+ شهر مجاني", `_two` "+ شهرين مجانًا", `_few` "+ {{count}} شهور مجانًا", `_many`/`_other` "+ {{count}} شهر مجانًا". Group suffix `offers.bonusGroup` = "when 2 join" / "لو اشتركتوا اتنين", appended with a space.
+
+## 12. "See the offer" selects the bar's offer
+
+- **Decision**: `OfferBar`'s link dispatches a DOM event (`SHOW_SOONEST_OFFER_EVENT`, exported from `Offers.tsx`) on click; `Offers` listens and resets its tab selection, so the soonest-ending offer (the one the bar shows) is selected (FR-008a). The link stays a plain `#offers` anchor for scrolling.
+- **Rationale**: The selection is local UI state in `Offers` (`useState`); an event keeps the two components decoupled without a context or a state library (CLAUDE.md: no global state library), and works when the hash is already `#offers` (no `hashchange` on a repeat click).
+- **Alternatives**: `hashchange` (doesn't fire on a second click of the same hash); lifting the selection into a shared context (more moving parts for one interaction).

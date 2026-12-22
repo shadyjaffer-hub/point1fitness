@@ -6,7 +6,7 @@
 
 **Created**: 2026-12-22
 
-**Status**: Implemented
+**Status**: Clarified
 
 **Input**: User description: "Feature 005: offers for the Point 1 Fitness Studio landing page, in Arabic (default, RTL) and English (LTR): a slim offer bar at the very top of the page and an Offers section placed right before Memberships, both shown only while an offer is running, with an optional live countdown to the offer's end. When several offers are live, the bar shows the one ending soonest and the section lists each. The section shows the offer name, end date, the offer price against the regular price for each plan in the offer (1 month 2,500 · 3 months 6,000 · 1 year 10,000 EGP), any bonus months (which can be limited to 2+ people joining together), the terms, and a WhatsApp button with a prefilled message. Hidden entirely when no offer is live, so an expired offer never stays on the site. Offers are data (schema + mock JSON + query hook, like the hero and transformations) that the admin panel's offers builder will edit later (start/end dates, per plan a new price, a % off or no discount, bonus months). Design: the offer bar and the dark 'Winter offer' section in design/landing-v2/ (desktop and phone, EN and AR); the admin offers screen shows the data each offer holds. Scope: docs/scope.md (Public site → Offers; Admin/Coach Flow → website content). No admin panel work."
 
@@ -93,8 +93,8 @@ When the studio runs more than one offer at the same time (e.g. a site-wide wint
 
 - **No live offer** (none in the data, all scheduled for later, or all ended): no offer bar, no Offers section, no "Offers" menu item; nothing on the page points to a missing section.
 - **Offer data loading**: the page must not jump under the visitor's finger. The bar does not appear until the data is in; if it then appears it pushes the page down only once, at load, before the visitor has started scrolling in practice (see FR-020). If the data fails to load, no bar and no section; the rest of the page, menus and WhatsApp buttons keep working.
-- **Start and end moments**: an offer runs from the start of its start date to the end of its end date, in the studio's local time (Cairo), whatever the visitor's own device time zone. A visitor abroad sees the same offer at the same moments.
-- **Page left open past the start or end of an offer**: an offer that ends while the page is open disappears (US3 scenario 3). An offer that starts while the page is open may appear only on the next load.
+- **Start and end moments**: see FR-001; a visitor abroad sees the same offer at the same moments.
+- **Page left open past the start or end of an offer**: an offer that ends while the page is open disappears (US3 scenario 3); an offer that starts while the page is open appears without a reload.
 - **% off produces a fraction**: the offer price is rounded to whole pounds.
 - **No discount and no bonus** on an included plan: the card shows the plan and its regular price only (the coach chose to list it).
 - **Long names or terms** in either language: text wraps; nothing is cut off or overlaps at any width from 320 px up.
@@ -105,8 +105,8 @@ When the studio runs more than one offer at the same time (e.g. a site-wide wint
 ## Design *(mandatory for any feature with screens)*
 
 - **Screens**: `specs/005-offers/design/` — `landing-en-desktop.png`, `landing-ar-desktop.png`, `landing-en-phone-1.png`, `landing-ar-phone-1.png`, `landing-en-phone-2.png`, `landing-ar-phone-2.png` (copied from `/design/landing-v2/`), plus `admin-offers.png` for the data an offer holds and the live preview (the admin screen itself is not built here).
-  - **Offer bar**: full-width orange strip above the header; bold offer name, the bar line, "· ends in 16d 01:45:04" when the countdown is on, and an underlined "See the offer" link. Phone: centred, wrapping onto three or four lines.
-  - **Offers section**: a dark rounded panel on the light page. Orange eyebrow "Limited-time offer · Ends 31 December" ("عرض لفترة محدودة · لحد 31 ديسمبر"), the offer name as a big display headline ("Winter offer" / "عرض الشتا"), the countdown boxes (days, hours, min, sec) on the reading-end side on desktop and under the headline on phone, the orange "Claim the offer on WhatsApp" button ("احجز العرض على واتساب"), then the plan cards: plan name, "Was 2,500 EGP" struck through, big offer price with a small "EGP", and an orange bonus chip ("+ 1 month free when 2 join" / "+ شهر مجاني لو اشتركتوا اتنين"). Below the cards, the terms in small light text. Desktop: three plan cards in a row; phone: stacked.
+  - **Offer bar**: full-width orange strip above the header; bold offer name, the bar text, "· ends in 16d 01:45:04" when the countdown is on, and an underlined "See the offer" link. Phone: centred, wrapping onto three or four lines.
+  - **Offers section**: a dark rounded panel on the light page. Orange eyebrow "Limited-time offer · Ends 31 December" ("عرض لفترة محدودة · لحد 31 ديسمبر"), the offer name as a big display headline ("Winter offer" / "عرض الشتا"), the countdown boxes (days, hours, min, sec) on the reading-end side on desktop and under the headline on phone, the orange "Claim the offer on WhatsApp" button ("احجز العرض على واتساب"), then the plan cards: plan name, "Was 2,500 EGP" struck through, big offer price with a small "EGP", and an orange bonus chip ("+1 month free when 2 join" / "+ شهر مجاني لو اشتركتوا اتنين"). Below the cards, the terms in small light text. Desktop: three plan cards in a row; phone: stacked.
 - **Live canvas**: https://claude.ai/artifact/77K6hC1JmYQwwCn2YtJ6iv
 - **Design system**: landing-v2 (tokens in `/docs/architecture.md` → Styling). Orange `#F2711F` is used as a fill only (bar, button, bonus chip) with ink text on it; the orange eyebrow on the dark panel must use a shade that passes AA on that dark ground.
 - **Not in the design**: the tabs for several live offers (FR-008a). They follow the panel's style: a row of pill tabs on the dark ground above the eyebrow, the selected one filled in light ink, the others outlined; on phones the row scrolls sideways if it overflows.
@@ -125,7 +125,7 @@ When the studio runs more than one offer at the same time (e.g. a site-wide wint
 
 **Offer bar**
 
-- **FR-005**: The offer bar MUST sit at the very top of the page, above the header, and show the soonest-ending live offer: its name, its bar line, the countdown when that offer has it on or else its end date ("· ends 31 December" / "· لحد 31 ديسمبر"), and a "See the offer" link that scrolls to the Offers section with its heading visible below the header.
+- **FR-005**: The offer bar MUST sit at the very top of the page, above the header, and show the soonest-ending live offer: its name, its bar text, the countdown when that offer has it on or else its end date ("· ends 31 December" / "· لحد 31 ديسمبر"), and a "See the offer" link that scrolls to the Offers section with its heading visible below the header.
 - **FR-006**: The bar's text MUST wrap on narrow screens; nothing is truncated.
 
 **Offers section**
@@ -146,14 +146,14 @@ When the studio runs more than one offer at the same time (e.g. a site-wide wint
 
 **Data**
 
-- **FR-016**: Offers MUST come from an offers record in the data layer: a list of offers, each with a stable id, name in Arabic and English, start date and end date, bar line in Arabic and English, show-countdown flag, terms in Arabic and English, and the included plans; for each included plan: its name in Arabic and English, its regular price in EGP, discount (new price, % off, or none), bonus months (0 or more) and whether the bonus needs two or more people joining together. It is validated by a shared schema (end not before start; a % off between 1 and 99; a new price above zero), read through the same data layer as the hero and transformations content, and lives in mock data until the database exists, so the admin offers builder can edit it later with no code change.
+- **FR-016**: Offers MUST come from an offers record in the data layer: a list of offers, each with a stable id, name in Arabic and English, start date and end date, bar text (`barText`) in Arabic and English, show-countdown flag, terms in Arabic and English, and the included plans; for each included plan: its name in Arabic and English, its regular price in EGP, discount (new price, % off, or none), bonus months (0 or more) and whether the bonus needs two or more people joining together. It is validated by a shared schema (end not before start; real calendar dates; at least one plan per offer; offer ids unique, and plan ids unique within an offer; whole-pound prices; a new price above zero and below the plan's regular price; a % off between 1 and 99; bonus months 0 or more; no unknown fields — data-model.md), read through the same data layer as the hero and transformations content, and lives in mock data until the database exists, so the admin offers builder can edit it later with no code change.
 - **FR-017**: Each offer MUST hold its own plans with their regular prices (Clarifications); offers do not refer to a shared plans list, and this feature adds none. The mock offer's plans start from 1 month (2,500), 3 months (6,000) and 1 year (10,000 EGP).
-- **FR-018**: Interface text — the eyebrow pattern, "Was", "EGP", the bonus wording, "when 2 join", the countdown labels, "See the offer", "Claim the offer on WhatsApp", the WhatsApp message and the menu label — MUST come from the Arabic and English translation files, in Egyptian Arabic in the gym's voice starting from the design screens. Offer content (names, bar lines, terms) comes from the data. Nothing is written into components.
+- **FR-018**: Interface text — the eyebrow pattern, "Was", "EGP", the bonus wording, "when 2 join", the countdown labels, "See the offer", "Claim the offer on WhatsApp", the WhatsApp message and the menu label — MUST come from the Arabic and English translation files, in Egyptian Arabic in the gym's voice starting from the design screens. Offer content (names, bar texts, terms) comes from the data. Nothing is written into components.
 - **FR-019**: Dates and prices MUST be formatted for the page's language (e.g. "31 December" / "31 ديسمبر", "2,500"), with the currency after the figure in both languages, as in the design.
 
 **Layout, language & performance**
 
-- **FR-020**: Showing the bar MUST NOT cause a layout jump after the visitor has started reading: the bar appears in the first render once the offers data is available, and the offers data is fetched early enough that it is normally in before first paint of the page content below the hero.
+- **FR-020**: Showing the bar MUST NOT shift the page after first paint: on mock data the bar is present in the first painted frame, and no layout shift is caused by the bar afterwards. When offers move to the database, they are fetched early enough to keep this (contracts/offers.md).
 - **FR-021**: Arabic MUST lay out right-to-left and English left-to-right, using logical (start/end) directions only; Arabic text MUST NOT use letter-spacing or uppercase.
 - **FR-022**: Desktop: plan cards in a row of up to three (more wrap onto further rows); tablet: two per row; phone: one column. The countdown sits on the reading-end side of the headline on wide screens and under it on phones.
 - **FR-023**: The feature MUST meet WCAG 2.1 AA in both languages: contrast of ink on the orange bar and chip, of the orange eyebrow and light text on the dark panel, heading structure, the struck-through price announced as the old price, link and button names.
@@ -164,7 +164,7 @@ When the studio runs more than one offer at the same time (e.g. a site-wide wint
 
 ### Key Entities
 
-- **Offer** (new, data layer; later edited by the admin offers builder): id; name (AR/EN); start date and end date (calendar dates in the studio's time zone); bar line (AR/EN); show countdown (yes/no); terms (AR/EN); included plans, in display order.
+- **Offer** (new, data layer; later edited by the admin offers builder): id; name (AR/EN); start date and end date (calendar dates in the studio's time zone); bar text (`barText`, AR/EN); show countdown (yes/no); terms (AR/EN); included plans, in display order.
 - **Offer plan** (part of an offer): name (AR/EN); regular price (EGP, whole pounds); discount — new price (EGP), percentage off, or none; bonus months (whole number, 0 = none); bonus only when 2+ people join (yes/no).
 - **Offers interface text** (translation files): see FR-018.
 
@@ -182,7 +182,7 @@ When the studio runs more than one offer at the same time (e.g. a site-wide wint
 
 ## Assumptions
 
-- **Mock data** starts from the design's offer: "Winter offer" / "عرض الشتا", 1–31 December 2026, bar line "Save up to 50% on memberships" / "وفّر لحد 50% على الاشتراكات", countdown on; 1 month at a new price of 2,000; 3 months at 3,000 with +1 month when 2+ join; 1 year at 5,000 with +2 months when 2+ join; terms "Bonus months apply when two or more people join together. Offer ends 31 December. Every offer includes everything in 'Every membership includes'." (Arabic in the gym's voice). The admin screen's "Ramadan offer" (scheduled) and "Orange Friday" (ended) are added too, so tests and previews cover scheduled and ended offers; they never show on the site at those dates.
+- **Mock data** starts from the design's offer: "Winter offer" / "عرض الشتا", 1–31 December 2026, bar text "Save up to 50% on memberships" / "وفّر لحد 50% على الاشتراكات", countdown on; 1 month at a new price of 2,000; 3 months at 3,000 with +1 month when 2+ join; 1 year at 5,000 with +2 months when 2+ join; terms "Bonus months apply when two or more people join together. Offer ends 31 December. Every offer includes everything in 'Every membership includes'." (Arabic in the gym's voice). The admin screen's "Ramadan offer" (scheduled) and "Orange Friday" (ended) are added too, so tests and previews cover scheduled and ended offers; they never show on the site at those dates.
 - **Time zone**: the studio is in Cairo; offer dates are studio-local calendar dates (Africa/Cairo), stored as dates, not timestamps.
 - **Prices**: whole Egyptian pounds; no VAT or fees shown.
 - **Bonus "2+ join"** is shown as "when 2 join", matching the design; the exact group rule is explained on WhatsApp.

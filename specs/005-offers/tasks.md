@@ -53,6 +53,7 @@ description: "Task list for 005 Offers"
 - [ ] T008 Add `offers: ['offers'] as const` to `src/lib/api/queryKeys.ts`; create `fetchOffers()` in `src/lib/api/offers.ts` parsing the mock with `offersSchema` (mirror `src/lib/api/transformations.ts`); create `useOffers()` and `useLiveOffers()` in `src/hooks/useOffers.ts`. `useLiveOffers` keeps `now` in `useState` and re-arms one `setTimeout` to `nextBoundary` (capped at 24 h) so offers start and end without a reload (research.md §3; contracts/offers.md). Depends on T006, T007
 - [ ] T009 [P] Add `offers: 'offers'` to `SECTION_IDS` in `src/routes/public/sections.ts` (registration in `PAGE_SECTIONS` is US1, T018)
 - [ ] T010 [P] Create `src/test/offers.ts` test helpers: `dateFromToday(days)` and `makeOffer(overrides)` (a valid live offer by default)
+- [ ] T011 [P] Create `src/routes/public/offers/useOfferFormat.ts`: amounts with `Intl.NumberFormat` (`en-GB`, `ar-EG-u-nu-latn`, no fractions) and end dates formatted as calendar dates in UTC ("31 December" / "31 ديسمبر"), plus `twoDigits` (research.md §4–§5; FR-019). Shared by the section (US1) and the bar (US2)
 
 **Checkpoint**: `npm test` passes, including the new schema and date-maths tests.
 
@@ -66,17 +67,16 @@ description: "Task list for 005 Offers"
 
 ### Tests for User Story 1 ⚠️
 
-- [ ] T011 [P] [US1] Add a test to `src/hooks/useWhatsAppLink.test.tsx`: `messageKey: 'whatsapp.message.offer'` with `values: { offer: 'Winter offer' }` gives "Hi Point 1! I'd like to claim the Winter offer."
-- [ ] T012 [P] [US1] Write `src/routes/public/offers/Offers.test.tsx` (US1 part, mocking `src/lib/api/offers`): section `id="offers"` labelled by the `h2` offer name; eyebrow "Limited-time offer · Ends 31 December"; one `article` per plan with an `h3` name, "Was 2,500 EGP" with the old price in `<s>`, the offer price, "+1 month free when 2 join"; percent → 2,125 and no-discount → no "Was"/`<s>`, "+2 months free"; terms; WhatsApp link in a new tab naming the offer; Arabic version ("عرض لفترة محدودة · لحد 31 ديسمبر", "بدل 2,500 ج.م", "+ شهر مجاني لو اشتركتوا اتنين"); renders nothing when none exist, the only offer ended or is scheduled, or loading fails
-- [ ] T013 [P] [US1] Extend `src/routes/public/useMenuSections.test.tsx` (mock `src/lib/api/offers`): "Offers" right after "Results" in `PAGE_SECTIONS`; hidden while loading; shown with a live offer; hidden when none exist, ended or scheduled; existing transformations cases still pass
+- [ ] T012 [P] [US1] Add a test to `src/hooks/useWhatsAppLink.test.tsx`: `messageKey: 'whatsapp.message.offer'` with `values: { offer: 'Winter offer' }` gives "Hi Point 1! I'd like to claim the Winter offer."
+- [ ] T013 [P] [US1] Write `src/routes/public/offers/Offers.test.tsx` (US1 part, mocking `src/lib/api/offers`): section `id="offers"` labelled by the `h2` offer name; eyebrow "Limited-time offer · Ends 31 December"; one `article` per plan with an `h3` name, "Was 2,500 EGP" with the old price in `<s>`, the offer price, "+1 month free when 2 join"; percent → 2,125 and no-discount → no "Was"/`<s>`, "+2 months free"; terms; WhatsApp link in a new tab naming the offer; Arabic version ("عرض لفترة محدودة · لحد 31 ديسمبر", "بدل 2,500 ج.م", "+ شهر مجاني لو اشتركتوا اتنين"); renders nothing when none exist, the only offer ended or is scheduled, or loading fails
+- [ ] T014 [P] [US1] Extend `src/routes/public/useMenuSections.test.tsx` (mock `src/lib/api/offers`): "Offers" right after "Results" in `PAGE_SECTIONS`; hidden while loading; shown with a live offer; hidden when none exist, ended or scheduled; existing transformations cases still pass
 
 ### Implementation for User Story 1
 
-- [ ] T014 [US1] Add optional `values` to `WhatsAppLinkOptions` in `src/hooks/useWhatsAppLink.ts`, passed to `t(messageKey, values)`; existing calls unchanged (contracts/offers.md → WhatsApp). Makes T011 pass
-- [ ] T015 [P] [US1] Create `src/routes/public/offers/useOfferFormat.ts`: amounts with `Intl.NumberFormat` (`en-GB`, `ar-EG-u-nu-latn`, no fractions) and end dates formatted as calendar dates in UTC ("31 December" / "31 ديسمبر"), plus `twoDigits` (research.md §4–§5; FR-019)
-- [ ] T016 [US1] Create `src/routes/public/offers/PlanCard.tsx`: `h3` plan name from data-model.md `OfferPlan.name`; "Was" + `<s>` price from `OfferPlan.regularPrice` only when discounted; offer price from `offerPrice` per `OfferPlan.discount` with the currency after the figure; bonus line from `OfferPlan.bonusMonths` (plural) with "when 2 join" when `OfferPlan.bonusNeedsGroup` (FR-009, FR-010). Depends on T015
-- [ ] T017 [US1] Create `src/routes/public/offers/OfferDetails.tsx` (eyebrow with `Offer.endDate`, `h2` from `Offer.name`, WhatsApp button via `useWhatsAppLink` with the offer message, new tab and accessible name, plan cards from `Offer.plans`, terms from `Offer.terms`; data-model.md) and `src/routes/public/offers/Offers.tsx` (section `id="offers"`, one dark panel showing the first live offer from `useLiveOffers`, nothing when none is live) with `src/routes/public/offers/Offers.module.css` (dark panel, plan grid 1/2/3 columns at <640/640/1024 px, logical properties only, orange text on ink per research.md §9; FR-008, FR-011, FR-012, FR-021, FR-022). Render `<Offers />` after `<Transformations />` in `src/routes/public/HomePage.tsx`. Depends on T014, T016. Makes T012 pass
-- [ ] T018 [US1] Register `{ id: SECTION_IDS.offers, labelKey: 'sections.offers' }` after transformations in `PAGE_SECTIONS` in `src/routes/public/sections.ts`, and hide it in `src/routes/public/useMenuSections.ts` unless `useLiveOffers().offers.length > 0` (FR-002, FR-007). Makes T013 pass
+- [ ] T015 [US1] Add optional `values` to `WhatsAppLinkOptions` in `src/hooks/useWhatsAppLink.ts`, passed to `t(messageKey, values)`; existing calls unchanged (contracts/offers.md → WhatsApp). Makes T012 pass
+- [ ] T016 [US1] Create `src/routes/public/offers/PlanCard.tsx`: `h3` plan name from data-model.md `OfferPlan.name`; "Was" + `<s>` price from `OfferPlan.regularPrice` only when discounted; offer price from `offerPrice` per `OfferPlan.discount` with the currency after the figure; bonus line from `OfferPlan.bonusMonths` (plural) with "when 2 join" when `OfferPlan.bonusNeedsGroup` (FR-009, FR-010). Depends on T011
+- [ ] T017 [US1] Create `src/routes/public/offers/OfferDetails.tsx` (eyebrow with `Offer.endDate`, `h2` from `Offer.name`, WhatsApp button via `useWhatsAppLink` with the offer message, new tab and accessible name, plan cards from `Offer.plans`, terms from `Offer.terms`; data-model.md) and `src/routes/public/offers/Offers.tsx` (section `id="offers"`, one dark panel showing the first live offer from `useLiveOffers`, nothing when none is live) with `src/routes/public/offers/Offers.module.css` (dark panel, plan grid 1/2/3 columns at <640/640/1024 px, logical properties only, orange text on ink per research.md §9; FR-008, FR-011, FR-012, FR-021, FR-022). Render `<Offers />` after `<Transformations />` in `src/routes/public/HomePage.tsx`. Depends on T015, T016. Makes T013 pass
+- [ ] T018 [US1] Register `{ id: SECTION_IDS.offers, labelKey: 'sections.offers' }` after transformations in `PAGE_SECTIONS` in `src/routes/public/sections.ts`, and hide it in `src/routes/public/useMenuSections.ts` unless `useLiveOffers().offers.length > 0` (FR-002, FR-007). Makes T014 pass
 
 **Checkpoint**: The section works on its own; the menu shows "Offers" only while an offer is live.
 
@@ -86,11 +86,11 @@ description: "Task list for 005 Offers"
 
 **Goal**: A slim orange bar above the header on the home page announces the soonest-ending live offer and links to the section.
 
-**Independent Test**: With a live offer, the bar shows above the header with name and bar line in both languages; "See the offer" scrolls to the section; with several live offers it shows the soonest-ending; it wraps at 360 px.
+**Independent Test**: With a live offer, the bar shows above the header with name and bar text in both languages; "See the offer" scrolls to the section; with several live offers it shows the soonest-ending; it wraps at 360 px.
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T019 [P] [US2] Write `src/routes/public/offers/OfferBar.test.tsx` (mock `src/lib/api/offers`): name, bar line and a "See the offer" link to `#offers`; the end date ("ends 31 December") when the countdown is off; the soonest-ending of several live offers; Arabic version ("عرض الشتا", "شوف العرض"); nothing when no offer is live
+- [ ] T019 [P] [US2] Write `src/routes/public/offers/OfferBar.test.tsx` (mock `src/lib/api/offers`): name, bar text and a "See the offer" link to `#offers`; the end date ("ends 31 December") when the countdown is off; the soonest-ending of several live offers; Arabic version ("عرض الشتا", "شوف العرض"); nothing when no offer is live
 
 ### Implementation for User Story 2
 
@@ -123,15 +123,17 @@ description: "Task list for 005 Offers"
 
 **Goal**: With two or more live offers, the panel shows a tab per offer, soonest end first and selected.
 
-**Independent Test**: Two overlapping live offers → two tabs, soonest first and selected; click and arrow keys (mirrored in Arabic) switch; the bar still shows the soonest; one offer → no tabs.
+**Independent Test**: Two overlapping live offers → two tabs, soonest first and selected; click and arrow keys (mirrored in Arabic) switch; the bar still shows the soonest and its link selects it again; one offer → no tabs.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T024 [P] [US4] Add to `src/routes/public/offers/Offers.test.tsx`: two live offers → tabs in soonest-end order with the first selected and the tabpanel named after it; click switches heading and WhatsApp message; ArrowRight wraps and moves focus, End selects the last; in Arabic ArrowLeft goes to the next tab; one offer → no tablist
+- [ ] T024 [US4] Add to `src/routes/public/offers/Offers.test.tsx`: two live offers → tabs in soonest-end order with the first selected and the tabpanel named after it; click switches heading and WhatsApp message; ArrowRight wraps and moves focus, End selects the last; in Arabic ArrowLeft goes to the next tab; one offer → no tablist
 
 ### Implementation for User Story 4
 
 - [ ] T025 [US4] Create `src/routes/public/offers/OfferTabs.tsx` (WAI-ARIA tabs: `tablist` labelled `offers.tabs`, roving `tabIndex`, `aria-selected`, `aria-controls`, automatic activation, arrows mirrored in RTL, Home/End; research.md §7) and use it in `Offers.tsx` only when 2+ offers are live, keeping the selected offer's id in `useState` and falling back to the first live offer when it is gone (FR-008a). Tab styles in `Offers.module.css` (pills, 44 px tall, sideways scroll on overflow). Makes T024 pass
+- [ ] T026 [US4] Add to `src/routes/public/offers/Offers.test.tsx`: with two live offers and the second tab selected, a click on the offer bar's "See the offer" link (render `OfferBar` and `Offers` together) selects the soonest-ending offer again (FR-008a, last sentence)
+- [ ] T027 [US4] In `src/routes/public/offers/OfferBar.tsx`, on a click of "See the offer" dispatch the `SHOW_SOONEST_OFFER_EVENT` DOM event (exported from `src/routes/public/offers/Offers.tsx`) before the browser follows `#offers`; in `Offers.tsx`, listen for it and reset the selection to the soonest-ending offer (research.md §12; contracts/offers.md → Bar). Makes T026 pass
 
 **Checkpoint**: All four stories work together.
 
@@ -141,10 +143,10 @@ description: "Task list for 005 Offers"
 
 **Purpose**: Documentation, checks and the visual comparison
 
-- [ ] T026 [P] Update JSDoc in `src/routes/public/HomePage.tsx`, `src/routes/public/sections.ts`, `src/routes/public/useMenuSections.ts` and `src/layouts/PublicLayout.tsx` to mention 005; grep the new files for physical CSS properties (`left|right` margins/paddings) and hardcoded copy
-- [ ] T027 Run the `package.json` scripts `npm run lint`, `npm run format:check`, `npm test` (three runs of the timer tests to rule out flakiness) and `npm run build`; fix anything they report
-- [ ] T028 Run the quickstart.md checks with Playwright screenshots at 360, 768 and 1280 px in both languages, the clock pinned to December 2026; compare with `specs/005-offers/design/`; confirm contrast for ink on orange, orange and muted text on ink (FR-023, SC-006)
-- [ ] T029 Set 005 to `In review` in `docs/features.md` and the spec's status to `Implemented`
+- [ ] T028 [P] Update JSDoc in `src/routes/public/HomePage.tsx`, `src/routes/public/sections.ts`, `src/routes/public/useMenuSections.ts` and `src/layouts/PublicLayout.tsx` to mention 005; grep the new files for physical CSS properties (`left|right` margins/paddings) and hardcoded copy
+- [ ] T029 Run the `package.json` scripts `npm run lint`, `npm run format:check`, `npm test` (three runs of the timer tests to rule out flakiness) and `npm run build`; fix anything they report
+- [ ] T030 Run the quickstart.md checks with Playwright screenshots at 360, 768 and 1280 px in both languages, the clock pinned to December 2026; compare with `specs/005-offers/design/`; confirm contrast for ink on orange, orange and muted text on ink (FR-023, SC-006). Also: (a) record layout shifts with a `PerformanceObserver` for `layout-shift` from page load and confirm the bar is in the first painted frame and causes no shift afterwards (FR-020); (b) measure time to interactive with a Lighthouse mobile run (Moto G-class throttling, 4G) against the production build and confirm ≤ ~3 s (SC-007), as earlier features did; (c) a screenshot with an offer over 100 days away, so the days box shows 3 digits without breaking the layout (FR-015); (d) note that nothing in the feature animates, so reduced motion needs no change (spec Edge Cases)
+- [ ] T031 Set 005 to `In review` in `docs/features.md` and the spec's status to `Implemented`
 
 ---
 
@@ -155,14 +157,14 @@ description: "Task list for 005 Offers"
 - **Setup (Phase 1)**: No dependencies
 - **Foundational (Phase 2)**: After Setup; blocks all user stories
 - **US1 (Phase 3)**: After Foundational
-- **US2 (Phase 4)**: After Foundational; uses `useOfferFormat` from US1 (T015)
+- **US2 (Phase 4)**: After Foundational; independent of US1 (the shared formatting is T011)
 - **US3 (Phase 5)**: After US1 and US2 (fills the countdown slot in both)
 - **US4 (Phase 6)**: After US1 (tabs live in the section's panel)
 - **Polish (Phase 7)**: After all stories
 
 ### Within Phase 2
 
-T003 ∥ T004 ∥ T005 ∥ T006 ∥ T009 ∥ T010 → T007 (needs T005) → T008 (needs T006, T007)
+T003 ∥ T004 ∥ T005 ∥ T006 ∥ T009 ∥ T010 ∥ T011 → T007 (needs T005) → T008 (needs T006, T007)
 
 ### Within Each User Story
 
@@ -172,10 +174,10 @@ T003 ∥ T004 ∥ T005 ∥ T006 ∥ T009 ∥ T010 → T007 (needs T005) → T008
 ### Parallel Opportunities
 
 - T001 ∥ T002
-- T003, T004, T005, T006, T009, T010
-- US1: T011 ∥ T012 ∥ T013 ∥ T015
-- US3 tests T021 ∥ T022; US4 test T024 alongside US3 work
-- T026 alongside T027
+- T003, T004, T005, T006, T009, T010, T011
+- US1: T012 ∥ T013 ∥ T014 ∥ T015
+- US3 tests T021 ∥ T022 (different files). T013, T022, T024 and T026 all edit `Offers.test.tsx`, so they run in sequence
+- T028 alongside T029
 
 ---
 
@@ -187,9 +189,9 @@ Task: "useWhatsAppLink offer-message test in src/hooks/useWhatsAppLink.test.tsx"
 Task: "Offers section tests in src/routes/public/offers/Offers.test.tsx"
 Task: "Offers menu tests in src/routes/public/useMenuSections.test.tsx"
 
-# Then, in parallel:
-Task: "useOfferFormat in src/routes/public/offers/useOfferFormat.ts"
+# Then, in parallel (different files):
 Task: "WhatsApp values option in src/hooks/useWhatsAppLink.ts"
+Task: "PlanCard in src/routes/public/offers/PlanCard.tsx"
 ```
 
 ---
