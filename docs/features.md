@@ -12,7 +12,7 @@ Statuses: `Next` → `In spec` → `In design` → `In build` → `In review` �
 | 003 | Services strip | Done | `specs/003-services-strip/` | Built in parallel with 002 (approved exception) |
 | 004 | Transformations | Done | `specs/004-transformations/` | Designed in `/design/landing-v2/` |
 | 005 | Offers (offer bar, section, countdown) | Done | `specs/005-offers/` | Designed in `/design/landing-v2/`; tabs for several live offers not in the design |
-| 006 | Memberships | Planned |  |  |
+| 006 | Memberships & offers (merges the 005 Offers section into Memberships) | Next |  | Designed in `/design/landing-v2/memberships-*.png` (no offer / offer running; EN desktop, AR phone). Keeps 005's offer bar, data and countdown; replaces 005's dark Offers section |
 | 007 | Women-only hours | Planned |  |  |
 | 008 | Coaches | Planned |  |  |
 | 009 | Visit us | Planned |  |  |
