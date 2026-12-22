@@ -18,6 +18,7 @@ Statuses: `Next` → `In spec` → `In design` → `In build` → `In review` �
 | 009 | Visit us | Planned |  |  |
 | 010 | Call-back form | Planned |  | Validation only; saving is admin-panel work |
 | 011 | Challenges teaser | Planned |  |  |
+| 012 | Online coaching section with its own short form (name + phone) | Planned |  | Designed in `/design/landing-v2/online-coaching-*.png` (EN + AR desktop, AR phone, form states). Placed after Transformations. Form: validation only until the admin panel saves leads (same as 010). Starting price 1,500 EGP/month is a placeholder |
 
 ## Later — not planned yet
 
