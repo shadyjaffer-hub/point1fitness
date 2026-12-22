@@ -16,4 +16,5 @@ Open http://localhost:5173/ (Arabic by default; switch language in the header).
 5. **Hero**: its women-only line reads exactly as before in both languages.
 6. **Changed hours**: in `src/lib/mock/gym.json` remove `tue` from the first session: the intro says five, and the card and hero drop Tuesday. Set `womenOnlyHours` to `[]`: the section and menu items go, and the tile opens WhatsApp. Restore the file.
 7. **Widths**: 320, 390, 768, 1024 and 1280 px in both languages: no sideways scroll, nothing cut off, headline on two lines.
-8. **Keyboard**: Tab reaches the button with a clear focus ring.
+8. **More sessions**: temporarily add a third entry to `womenOnlyHours` covering all seven weekdays, e.g. 14:30–15:30: the card grows, the days wrap, nothing is cut off or overlaps at 320 and 1280 px, minutes show, and the intro names afternoons too. Restore the file.
+9. **Keyboard**: Tab reaches the button with a clear focus ring.

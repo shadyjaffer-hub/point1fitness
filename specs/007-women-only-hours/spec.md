@@ -64,7 +64,7 @@ A visitor taps "Women-only" / "للسيدات" in the header or footer menu, or 
 **Acceptance Scenarios**:
 
 1. **Given** the section is on the page, **When** the visitor uses the header menu, the footer menu or the services tile, **Then** the page scrolls to the section with its heading visible.
-2. **Given** the section is not on the page (Edge Cases), **Then** the menus don't list it, and the services tile opens WhatsApp with the existing women-only message instead of leading nowhere.
+2. **Given** the section is not on the page (Edge Cases), **Then** the menus don't list it, and the services tile opens WhatsApp with the existing women-only message instead of leading nowhere (or is plain text while the studio's number is unavailable).
 
 ---
 
@@ -109,11 +109,11 @@ A visitor taps "Women-only" / "للسيدات" in the header or footer menu, or 
 **Navigation**
 
 - **FR-008**: The header and footer menus MUST list "Women-only" / "للسيدات" after Memberships while the section is on the page or loading, and leave it out otherwise.
-- **FR-009**: The services strip's "Women-only hours" tile MUST jump to the section, and MUST open WhatsApp as it does today when the section is not on the page.
+- **FR-009**: The services strip's "Women-only hours" tile MUST jump to the section, and MUST open WhatsApp as it does today when the section is not on the page. If the gym info failed to load there is no number to open, so the tile is plain text, not a link (003's existing rule). The "Gym membership" tile MUST follow the same rule for the Memberships section, so neither tile can lead to a missing section.
 
 **Data**
 
-- **FR-010**: The sessions MUST come from the women-only hours in the existing gym-info data; no second copy is made. Each entry MUST record which weekdays it covers, so that sessions can be counted, instead of holding the days only as free text. An entry has at least one weekday, no weekday twice, and an end time after its start time.
+- **FR-010**: The sessions MUST come from the women-only hours in the existing gym-info data; no second copy is made. Each entry MUST record which weekdays it covers, so that sessions can be counted, instead of holding the days only as free text. An entry has at least one weekday, no weekday twice, and an end time after its start time: a session starts and ends on the same day, so one running past midnight is not accepted.
 - **FR-011**: The hero's women-only line MUST read exactly as it does today in both languages after the change in FR-010.
 - **FR-012**: All interface text MUST come from the Arabic and English translation files; days and times come from the data. Nothing is written into components.
 

@@ -101,7 +101,7 @@ specs/002-hero/contracts/hours.md          # session shape and functions
 ## Dependencies and risks
 
 - **Hero regression**: the hero reads the changed data. Its existing tests assert the exact line in English; an Arabic assertion for the women-only line is added before the change (FR-011).
-- **Services tile**: `ServicesStrip` reads the static registry today, so its tile would point at a missing section when the hours are empty. It switches to `useMenuSections()`. The "Gym membership" tile gains the same protection.
+- **Services tile**: `ServicesStrip` reads the static registry today, so its tile would point at a missing section when the hours are empty. It switches to `useMenuSections()`. The "Gym membership" tile gains the same protection (FR-009).
 - **Long intro in Arabic plurals**: Arabic has six plural forms; each is written out and tested at 1, 2, 3 and 11.
 - **"Book" wording** rests on an unconfirmed assumption (spec → Assumptions). Changing it touches translation strings only.
 

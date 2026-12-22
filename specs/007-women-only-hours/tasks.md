@@ -32,7 +32,7 @@ description: "Task list for 007 Women-only hours"
 
 - [ ] T002 Before changing anything, add the missing Arabic assertion for the hero's women-only line to `src/routes/public/hero/HeroHours.test.tsx`: "مواعيد السيدات: السبت والحد والتلات · من 5 العصر لـ 8 بالليل · الاتنين والأربع والخميس · من 9 الصبح لـ 1 الضهر"; it must pass on the current code (FR-011)
 - [ ] T003 [P] Add `hours.weekday.{sat…fri}` and `hours.dayJoin` to `src/i18n/en/common.json` and `src/i18n/ar/common.json` (research §1–§2)
-- [ ] T004 In one step, so types and tests never disagree: change `womenOnlySessionSchema` in `src/lib/schemas/gym.ts` per data-model.md `WomenOnlySession.weekdays`, `WomenOnlySession.starts` and `WomenOnlySession.ends`, exporting a `Weekday` type; move `womenOnlyHours` in `src/lib/mock/gym.json` to the new shape (data-model.md → Mock values); make `session()` in `src/hooks/useHoursText.ts` build its days from weekdays and add `dayList()` (contracts/women-only.md → Hours text)
+- [ ] T004 In one step, so types and tests never disagree: change `womenOnlySessionSchema` in `src/lib/schemas/gym.ts` per data-model.md `WomenOnlySession.weekdays`, `WomenOnlySession.starts` and `WomenOnlySession.ends`, exporting a `Weekday` type; move `womenOnlyHours` in `src/lib/mock/gym.json` to the new shape (data-model.md → Mock values); make `session()` in `src/hooks/useHoursText.ts` build its days from weekdays and add `dayList()` (contracts/women-only.md → Hours text) (FR-010, FR-011)
 - [ ] T005 Tests: `src/lib/schemas/gym.test.ts` (accepts the mock; rejects no weekdays, a repeated weekday, an unknown weekday, the old `days` key, end equal to or before start) and `src/hooks/useHoursText.test.tsx` (session fixture in the new shape with unchanged expected text; `dayList` in both languages)
 - [ ] T006 [P] Update the session shape and functions in `specs/002-hero/contracts/hours.md`
 
@@ -77,7 +77,7 @@ description: "Task list for 007 Women-only hours"
 
 - [ ] T016 [US3] Add `sections.womenOnly` ("Women-only" / "للسيدات") to both `src/i18n/*/common.json` and register `women-only` after `memberships` in `src/routes/public/sections.ts` (FR-008)
 - [ ] T017 [US3] Hide it in `src/routes/public/useMenuSections.ts` when `isWomenOnlyAbsent`; tests in `src/routes/public/useMenuSections.test.tsx` for order, loading, sessions, empty and failed (FR-008)
-- [ ] T018 [US3] Make `src/routes/public/home/ServicesStrip.tsx` default to `useMenuSections()` instead of `PAGE_SECTIONS`; tests in `src/routes/public/home/ServicesStrip.test.tsx` without the `sections` prop: tile jumps with sessions, opens WhatsApp with the existing message when there are none (FR-007, FR-009); refresh the outdated comment in `src/routes/public/home/serviceTiles.test.ts` and the props note in `specs/003-services-strip/contracts/services-strip.md`
+- [ ] T018 [US3] Make `src/routes/public/home/ServicesStrip.tsx` default to `useMenuSections()` instead of `PAGE_SECTIONS`; tests in `src/routes/public/home/ServicesStrip.test.tsx` without the `sections` prop: tile jumps with sessions, opens WhatsApp with the existing message when there are none, is plain text when gym info fails; the "Gym membership" tile opens WhatsApp when the plans fail to load (FR-007, FR-009); refresh the outdated comment in `src/routes/public/home/serviceTiles.test.ts` and the props note in `specs/003-services-strip/contracts/services-strip.md`
 
 ---
 
@@ -85,7 +85,7 @@ description: "Task list for 007 Women-only hours"
 
 - [ ] T019 [P] Add the weekdays decision (2026-12-22) to the Key Architectural Decisions Log in `docs/architecture.md`
 - [ ] T020 Run `npm test`, `npm run lint`, `npm run format:check` and `npm run build`; fix everything; compare the home-page chunk sizes with T001 (SC-005)
-- [ ] T021 Run quickstart.md checks 2–8 in a browser at 320, 390, 768, 1024 and 1280 px in both languages and compare with `specs/007-women-only-hours/design/`, including contrast, heading order, focus and target sizes (FR-013, FR-014, SC-001–SC-004)
+- [ ] T021 Run quickstart.md checks 2–9 in a browser at 320, 390, 768, 1024 and 1280 px in both languages and compare with `specs/007-women-only-hours/design/`, including contrast, heading order, focus and target sizes (FR-013, FR-014, SC-001–SC-004)
 - [ ] T022 Set 007 to `In review` in `docs/features.md` and go through `docs/code-review-checklist.md` against the spec (FR-015: nothing outside scope)
 
 ---
