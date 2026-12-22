@@ -1,6 +1,8 @@
 import type { ComponentType } from 'react';
 import { data, type RouteObject } from 'react-router';
 import { RouteErrorBoundary } from '../components/RouteErrorBoundary';
+import { offersQueryOptions } from '../hooks/useOffers';
+import { appQueryClient } from '../lib/appQueryClient';
 
 /**
  * Lazy-loads a route module's default export. Every layout and page is its own chunk,
@@ -9,6 +11,19 @@ import { RouteErrorBoundary } from '../components/RouteErrorBoundary';
 const load = (importer: () => Promise<{ default: ComponentType }>) => async () => ({
   Component: (await importer()).default,
 });
+
+/**
+ * The public layout renders once its code and the offers are both in, fetched in parallel, so the
+ * offer bar is in the layout's first render and never pushes the header down after it has painted
+ * (FR-020, specs/005-offers/contracts/offers.md). Offers that fail to load just mean no bar.
+ */
+const loadPublicLayout = async () => {
+  const [layout] = await Promise.all([
+    load(() => import('../layouts/PublicLayout'))(),
+    appQueryClient.prefetchQuery(offersQueryOptions),
+  ]);
+  return layout;
+};
 
 /** Unknown paths become a 404 that the group's error boundary renders. */
 const notFound: RouteObject = {
@@ -30,7 +45,7 @@ export const routes: RouteObject[] = [
     children: [
       {
         path: '/',
-        lazy: load(() => import('../layouts/PublicLayout')),
+        lazy: loadPublicLayout,
         children: [
           {
             errorElement: <RouteErrorBoundary homePath="/" />,

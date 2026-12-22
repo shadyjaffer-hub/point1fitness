@@ -46,7 +46,8 @@
     "message": {
       "general": "أهلاً Point 1! ممكن أعرف تفاصيل أكتر عن الجيم؟",
       "service": "أهلاً Point 1! عندي اهتمام بـ{{service}}، ممكن تفاصيل أكتر؟",
-      "classesSchedule": "أهلاً Point 1! ممكن تبعتولي جدول الكلاسات بتاع الأسبوع ده؟"
+      "classesSchedule": "أهلاً Point 1! ممكن تبعتولي جدول الكلاسات بتاع الأسبوع ده؟",
+      "offer": "أهلاً Point 1! ممكن أحجز {{offer}}؟"
     }
   },
   "services": {
@@ -77,6 +78,33 @@
     "before": "قبل",
     "after": "بعد"
   },
+  "offers": {
+    "eyebrow": "عرض لفترة محدودة · لحد {{date}}",
+    "was": "بدل",
+    "price": "{{amount}} ج.م",
+    "currency": "ج.م",
+    "bonus_zero": "+ {{count}} شهر مجانًا",
+    "bonus_one": "+ شهر مجاني",
+    "bonus_two": "+ شهرين مجانًا",
+    "bonus_few": "+ {{count}} شهور مجانًا",
+    "bonus_many": "+ {{count}} شهر مجانًا",
+    "bonus_other": "+ {{count}} شهر مجانًا",
+    "bonusGroup": "لو اشتركتوا اتنين",
+    "claim": "احجز العرض على واتساب",
+    "tabs": "العروض الحالية",
+    "countdown": {
+      "days": "يوم",
+      "hours": "ساعة",
+      "minutes": "دقيقة",
+      "seconds": "ثانية",
+      "label": "فاضل: {{days}} يوم و{{hours}} ساعة و{{minutes}} دقيقة"
+    },
+    "bar": {
+      "endsIn": "العرض بيخلص بعد {{days}} يوم {{time}}",
+      "endsOn": "لحد {{date}}",
+      "see": "شوف العرض"
+    }
+  },
   "header": {
     "sections": "أقسام الصفحة",
     "openMenu": "افتح القائمة",
@@ -96,7 +124,8 @@
   "newTab": "(بيفتح في تاب جديدة)",
   "sections": {
     "services": "الخدمات",
-    "transformations": "النتائج"
+    "transformations": "النتائج",
+    "offers": "العروض"
   },
   "hero": {
     "whatsapp": "كلمنا على واتساب",

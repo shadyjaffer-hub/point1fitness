@@ -1,0 +1,58 @@
+/*
+ * Offer bar (specs/005-offers, FR-005/FR-006). Orange fill with ink text (≈ 5.8:1, research §9).
+ * Logical properties only; uppercase and tracking come from the tokens, so not in Arabic.
+ */
+.bar {
+  /* A one-line bar is 46px tall, so the link's 44px tap area (below) stays inside it with a pixel to spare. */
+  padding-block: calc((2.875rem - 1.45em) / 2);
+  /* Same inset on both sides: the safe-area insets are physical, padding-inline is logical. */
+  padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  background: var(--color-orange);
+  color: var(--color-on-orange);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.text {
+  max-inline-size: 75rem;
+  margin-inline: auto;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: var(--display-transform);
+  letter-spacing: var(--eyebrow-tracking);
+  margin-inline-end: 0.5rem;
+}
+
+.link {
+  position: relative;
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* 44px-tall tap area (touch target rule, docs/code-review-checklist.md) without a taller link. */
+.link::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0; /* the link is already wider than 44px */
+  inset-block-start: 50%;
+  block-size: 2.75rem;
+  translate: 0 -50%;
+}
+
+/* Ink focus ring: the orange one would vanish on the orange bar. */
+.link:focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* Digits keep their width so the bar doesn't jiggle each second. */
+.bar [role='timer'] {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,46 @@
+import offers from '../mock/offers.json';
+import { offersSchema } from './offers';
+
+const [winter] = offers as [(typeof offers)[number], ...typeof offers];
+const [plan] = winter.plans;
+const withPlan = (changes: object) => [{ ...winter, plans: [{ ...plan, ...changes }] }];
+
+describe('offersSchema', () => {
+  it('parses the mock data', () => {
+    expect(offersSchema.safeParse(offers).success).toBe(true);
+  });
+
+  it('accepts a one-day offer and each discount type', () => {
+    expect(
+      offersSchema.safeParse([{ ...winter, startDate: '2026-12-25', endDate: '2026-12-25' }])
+        .success,
+    ).toBe(true);
+    expect(
+      offersSchema.safeParse(withPlan({ discount: { type: 'percent', percent: 20 } })).success,
+    ).toBe(true);
+    expect(offersSchema.safeParse(withPlan({ discount: { type: 'none' } })).success).toBe(true);
+  });
+
+  it.each([
+    ['an end before the start', [{ ...winter, startDate: '2026-12-10', endDate: '2026-12-09' }]],
+    ['an impossible date', [{ ...winter, endDate: '2026-02-30' }]],
+    ['a badly written date', [{ ...winter, startDate: '1/12/2026' }]],
+    [
+      'a new price equal to the regular price',
+      withPlan({ discount: { type: 'price', price: 2500 } }),
+    ],
+    ['a new price of zero', withPlan({ discount: { type: 'price', price: 0 } })],
+    ['a fractional price', withPlan({ regularPrice: 2500.5 })],
+    ['0% off', withPlan({ discount: { type: 'percent', percent: 0 } })],
+    ['100% off', withPlan({ discount: { type: 'percent', percent: 100 } })],
+    ['negative bonus months', withPlan({ bonusMonths: -1 })],
+    ['no plans', [{ ...winter, plans: [] }]],
+    ['duplicate plan ids', [{ ...winter, plans: [plan, plan] }]],
+    ['duplicate offer ids', [winter, winter]],
+    ['an unknown key', [{ ...winter, endsOn: '2026-12-31' }]],
+    ['an unknown discount type', withPlan({ discount: { type: 'free' } })],
+    ['an empty name', [{ ...winter, name: { en: '', ar: 'x' } }]],
+  ])('rejects %s', (_label, data) => {
+    expect(offersSchema.safeParse(data).success).toBe(false);
+  });
+});

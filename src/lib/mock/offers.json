@@ -1,0 +1,108 @@
+[
+  {
+    "id": "winter-2026",
+    "name": { "en": "Winter offer", "ar": "عرض الشتا" },
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-31",
+    "barText": { "en": "Save up to 50% on memberships", "ar": "وفّر لحد 50% على الاشتراكات" },
+    "showCountdown": true,
+    "terms": {
+      "en": "Bonus months apply when two or more people join together. Offer ends 31 December. Every offer includes everything in “Every membership includes”.",
+      "ar": "الشهور الهدية بس لما تشتركوا اتنين أو أكتر مع بعض. العرض لحد 31 ديسمبر، وكل عرض فيه كل مميزات الاشتراك."
+    },
+    "plans": [
+      {
+        "id": "1-month",
+        "name": { "en": "1 month", "ar": "شهر" },
+        "regularPrice": 2500,
+        "discount": { "type": "price", "price": 2000 },
+        "bonusMonths": 0,
+        "bonusNeedsGroup": false
+      },
+      {
+        "id": "3-months",
+        "name": { "en": "3 months", "ar": "3 شهور" },
+        "regularPrice": 6000,
+        "discount": { "type": "price", "price": 3000 },
+        "bonusMonths": 1,
+        "bonusNeedsGroup": true
+      },
+      {
+        "id": "1-year",
+        "name": { "en": "1 year", "ar": "سنة" },
+        "regularPrice": 10000,
+        "discount": { "type": "price", "price": 5000 },
+        "bonusMonths": 2,
+        "bonusNeedsGroup": true
+      }
+    ]
+  },
+  {
+    "id": "ramadan-2027",
+    "name": { "en": "Ramadan offer", "ar": "عرض رمضان" },
+    "startDate": "2027-02-18",
+    "endDate": "2027-03-19",
+    "barText": { "en": "20% off 3 months and 1 year", "ar": "خصم 20% على الـ 3 شهور والسنة" },
+    "showCountdown": false,
+    "terms": {
+      "en": "Offer ends 19 March. Every offer includes everything in “Every membership includes”.",
+      "ar": "العرض لحد 19 مارس، وكل عرض فيه كل مميزات الاشتراك."
+    },
+    "plans": [
+      {
+        "id": "3-months",
+        "name": { "en": "3 months", "ar": "3 شهور" },
+        "regularPrice": 6000,
+        "discount": { "type": "percent", "percent": 20 },
+        "bonusMonths": 0,
+        "bonusNeedsGroup": false
+      },
+      {
+        "id": "1-year",
+        "name": { "en": "1 year", "ar": "سنة" },
+        "regularPrice": 10000,
+        "discount": { "type": "percent", "percent": 20 },
+        "bonusMonths": 0,
+        "bonusNeedsGroup": false
+      }
+    ]
+  },
+  {
+    "id": "orange-friday-2026",
+    "name": { "en": "Orange Friday", "ar": "الجمعة البرتقالي" },
+    "startDate": "2026-11-01",
+    "endDate": "2026-11-30",
+    "barText": { "en": "Up to 40% off every plan", "ar": "خصم لحد 40% على كل الباقات" },
+    "showCountdown": true,
+    "terms": {
+      "en": "Offer ends 30 November. Every offer includes everything in “Every membership includes”.",
+      "ar": "العرض لحد 30 نوفمبر، وكل عرض فيه كل مميزات الاشتراك."
+    },
+    "plans": [
+      {
+        "id": "1-month",
+        "name": { "en": "1 month", "ar": "شهر" },
+        "regularPrice": 2500,
+        "discount": { "type": "none" },
+        "bonusMonths": 1,
+        "bonusNeedsGroup": false
+      },
+      {
+        "id": "3-months",
+        "name": { "en": "3 months", "ar": "3 شهور" },
+        "regularPrice": 6000,
+        "discount": { "type": "percent", "percent": 30 },
+        "bonusMonths": 0,
+        "bonusNeedsGroup": false
+      },
+      {
+        "id": "1-year",
+        "name": { "en": "1 year", "ar": "سنة" },
+        "regularPrice": 10000,
+        "discount": { "type": "percent", "percent": 40 },
+        "bonusMonths": 0,
+        "bonusNeedsGroup": false
+      }
+    ]
+  }
+]
