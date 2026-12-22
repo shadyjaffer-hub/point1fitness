@@ -51,7 +51,7 @@ export function Hero({ sections }: HeroProps) {
         </div>
         <div className={styles.photo}>
           <img
-            src={photo.sources.at(-1)?.url}
+            src={photo.sources[photo.sources.length - 1]?.url}
             srcSet={photo.sources.map((source) => `${source.url} ${source.width}w`).join(', ')}
             sizes="(min-width: 900px) 45vw, 100vw"
             width={photo.width}
