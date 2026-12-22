@@ -3,6 +3,9 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
-  }
+    "not_found_handling": "single-page-application",
+  },
+  // Branch/PR previews (`wrangler preview`) need this block. Empty for now: assets and
+  // compatibility settings stay above. Preview-only settings (e.g. the dev Supabase URL) go here.
+  "previews": {},
 }
