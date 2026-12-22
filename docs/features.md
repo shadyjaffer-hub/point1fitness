@@ -13,7 +13,7 @@ Statuses: `Next` → `In spec` → `In design` → `In build` → `In review` �
 | 004 | Transformations | Done | `specs/004-transformations/` | Designed in `/design/landing-v2/` |
 | 005 | Offers (offer bar, section, countdown) | Done | `specs/005-offers/` | Designed in `/design/landing-v2/`; tabs for several live offers not in the design |
 | 006 | Memberships & offers (merges the 005 Offers section into Memberships) | Done | `specs/006-memberships-offers/` | Designed in `/design/landing-v2/memberships-*.png` (no offer / offer running; EN desktop, AR phone). Keeps 005's offer bar, data and countdown; replaces 005's dark Offers section and its tabs (one offer at a time) |
-| 007 | Women-only hours | In spec | `specs/007-women-only-hours/` | Original landing-v2 layout with a stronger white WhatsApp button; screens in the spec folder. A form may replace WhatsApp later (after 010 and the leads screen) |
+| 007 | Women-only hours | In review | `specs/007-women-only-hours/` | Original landing-v2 layout with a stronger white WhatsApp button; screens in the spec folder. A form may replace WhatsApp later (after 010 and the leads screen) |
 | 008 | Coaches | Planned |  |  |
 | 009 | Visit us | Planned |  |  |
 | 010 | Call-back form | Planned |  | Validation only; saving is admin-panel work |

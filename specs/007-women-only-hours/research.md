@@ -16,7 +16,7 @@ No open unknowns in the Technical Context. Decisions made while planning, update
 
 ## 3. The intro
 
-- **Decision**: one plural-aware key, `womenOnly.intro`, with `{{number}}` and `{{times}}`. English number words one to ten come from `womenOnly.numbers.*`, digits above ten. Arabic forms: "مرة واحدة", "مرتين", "{{count}} مرات", "{{count}} مرة". Times of day are joined with `Intl.ListFormat` (`en-GB` for no comma before "and"; `ar` gives "الصبح وبالليل").
+- **Decision**: one sentence, `womenOnly.intro`, with `{{sessions}}` and `{{times}}`; the count is a plural-aware key of its own, `womenOnly.sessions`, so the sentence isn't repeated for every Arabic plural form. English number words one to ten come from `womenOnly.numbers.*`, digits above ten. Arabic forms: "مرة واحدة", "مرتين", "{{count}} مرات", "{{count}} مرة". Times of day are joined with `Intl.ListFormat` (`en-GB` for no comma before "and"; `ar` gives "الصبح وبالليل").
 - **Rationale**: i18next already handles plurals; `Intl.ListFormat` is supported from iOS 14.5.
 - **Alternatives**: a fixed sentence (goes stale when hours change).
 - The staff line is part of the same sentence, as fixed text (§8).
@@ -30,6 +30,7 @@ No open unknowns in the Technical Context. Decisions made while planning, update
 
 - **Decision**: `isWomenOnlyAbsent(query)` = settled and no sessions (failed with no earlier data, or empty). Used by the section and by `useMenuSections`, as for memberships. `ServicesStrip` defaults to `useMenuSections()`.
 - **Rationale**: section, menus and tile can never disagree (FR-008, FR-009).
+- **Found while building**: `ServiceTile` used to ask for the WhatsApp link only once a tile fell back to WhatsApp. With gym info failed, that new query observer refetched, which put the section back to loading and the tile back to a jump link, without end. The tile now always reads the link; a test checks that gym info is requested once.
 
 ## 6. The button
 

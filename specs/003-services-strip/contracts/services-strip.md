@@ -31,4 +31,4 @@ WhatsApp tiles follow the 001 WhatsApp link contract (new tab, `noopener norefer
 
 ## `ServicesStrip` props
 
-- `sections?: readonly PageSection[]`: defaults to `PAGE_SECTIONS`; tests pass test-only registries to exercise jump vs WhatsApp.
+- `sections?: readonly PageSection[]`: defaults to `useMenuSections()`, the sections really on the page (since 007), so a tile never jumps to a missing section; tests pass test-only registries to exercise jump vs WhatsApp.

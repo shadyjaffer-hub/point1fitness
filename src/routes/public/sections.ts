@@ -12,7 +12,7 @@ export interface PageSection {
 /**
  * Ids of landing-page sections that other features link to. One spelling per id, so a link to a
  * section that is renamed fails the build instead of silently falling back.
- * 003's strip jumps to `memberships` (006) and `women-only` (007) once they are registered
+ * 003's strip jumps to `memberships` (006) and `women-only` (007) while they are on the page
  * (specs/003-services-strip/contracts/services-strip.md). 004 adds `transformations`
  * (menu label "Results"; specs/004-transformations/contracts/transformations.md). 006 registers
  * `memberships` (specs/006-memberships-offers/contracts/memberships.md); 005's separate `offers`
@@ -35,6 +35,7 @@ export const PAGE_SECTIONS: readonly PageSection[] = [
   { id: SECTION_IDS.services, labelKey: 'sections.services' }, // 003 services strip
   { id: SECTION_IDS.transformations, labelKey: 'sections.transformations' }, // 004 "Results"
   { id: SECTION_IDS.memberships, labelKey: 'sections.memberships' }, // 006 memberships & offers
+  { id: SECTION_IDS.womenOnly, labelKey: 'sections.womenOnly' }, // 007 women-only hours
 ];
 
 /**

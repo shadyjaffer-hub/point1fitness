@@ -2,15 +2,19 @@ import type { ReactNode } from 'react';
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import transformations from '../../lib/mock/transformations.json';
+import gym from '../../lib/mock/gym.json';
+import { fetchGymInfo } from '../../lib/api/gym';
 import { fetchTransformations } from '../../lib/api/transformations';
 import { fetchMemberships } from '../../lib/api/memberships';
 import { fetchOffers } from '../../lib/api/offers';
+import { queryKeys } from '../../lib/api/queryKeys';
 import { makeMemberships } from '../../test/memberships';
 import { makeOffer } from '../../test/offers';
 import { PAGE_SECTIONS } from './sections';
 import { useMenuSections } from './useMenuSections';
 
 vi.mock('../../lib/api/transformations', { spy: true });
+vi.mock('../../lib/api/gym', { spy: true });
 vi.mock('../../lib/api/offers', { spy: true });
 vi.mock('../../lib/api/memberships', { spy: true });
 
@@ -23,6 +27,9 @@ const ids = (sections: readonly { id: string }[]) => sections.map((section) => s
 
 describe('useMenuSections', () => {
   beforeEach(() => {
+    vi.mocked(fetchGymInfo)
+      .mockReset()
+      .mockResolvedValue(gym as never);
     vi.mocked(fetchTransformations).mockReset();
     vi.mocked(fetchOffers).mockReset();
     vi.mocked(fetchOffers).mockResolvedValue([]);
@@ -103,5 +110,40 @@ describe('useMenuSections', () => {
     const { result } = renderHook(() => useMenuSections(), { wrapper });
     await waitFor(() => expect(ids(result.current)).not.toContain('memberships'));
     await waitFor(() => expect(ids(result.current)).toContain('transformations'));
+  });
+
+  it('lists Women-only right after Memberships in the registry', () => {
+    expect(ids(PAGE_SECTIONS).slice(2, 4)).toEqual(['memberships', 'women-only']);
+  });
+
+  it('keeps Women-only while gym info loads', () => {
+    vi.mocked(fetchGymInfo).mockReturnValue(new Promise(() => {}));
+    const { result } = renderHook(() => useMenuSections(), { wrapper });
+    expect(ids(result.current)).toContain('women-only');
+  });
+
+  it('keeps Women-only once the sessions have loaded', async () => {
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const { result } = renderHook(() => useMenuSections(), {
+      wrapper: ({ children }) => (
+        <QueryClientProvider client={client}>{children}</QueryClientProvider>
+      ),
+    });
+    await waitFor(() => expect(client.getQueryState(queryKeys.gymInfo)?.status).toBe('success'));
+    expect(ids(result.current)).toContain('women-only');
+  });
+
+  it.each([
+    [
+      'there are no sessions',
+      () => vi.mocked(fetchGymInfo).mockResolvedValue({ ...gym, womenOnlyHours: [] } as never),
+    ],
+    ['gym info fails to load', () => vi.mocked(fetchGymInfo).mockRejectedValue(new Error('x'))],
+  ])('hides Women-only when %s, leaving the other sections', async (_label, arrange) => {
+    vi.mocked(fetchTransformations).mockResolvedValue(transformations as never);
+    arrange();
+    const { result } = renderHook(() => useMenuSections(), { wrapper });
+    await waitFor(() => expect(ids(result.current)).not.toContain('women-only'));
+    expect(ids(result.current)).toEqual(ids(PAGE_SECTIONS).filter((id) => id !== 'women-only'));
   });
 });

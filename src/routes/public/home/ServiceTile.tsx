@@ -1,9 +1,8 @@
-import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronIcon } from '../../../components/icons';
 import { useWhatsAppLink } from '../../../hooks/useWhatsAppLink';
 import type { PageSection } from '../sections';
-import { resolveTileTarget, type ServiceTile as Tile, type TileTarget } from './serviceTiles';
+import { resolveTileTarget, type ServiceTile as Tile } from './serviceTiles';
 import styles from './ServicesStrip.module.css';
 
 interface ServiceTileProps {
@@ -29,6 +28,10 @@ export function ServiceTile({ tile, sections }: ServiceTileProps) {
     </>
   );
 
+  // Read for every tile, even one that jumps to a section: if the hook only ran once a tile fell
+  // back to WhatsApp, it would refetch gym info that had failed, put the section back to loading,
+  // and switch the tile back and forth without end (007).
+  const whatsAppHref = useWhatsAppLink(tile.service, { messageKey: tile.messageKey });
   const target = resolveTileTarget(tile, sections);
   if (target.kind === 'section') {
     return (
@@ -37,28 +40,14 @@ export function ServiceTile({ tile, sections }: ServiceTileProps) {
       </a>
     );
   }
-  return <WhatsAppTile target={target} name={name} body={body} />;
-}
-
-function WhatsAppTile({
-  target,
-  name,
-  body,
-}: {
-  target: Extract<TileTarget, { kind: 'whatsapp' }>;
-  name: string;
-  body: ReactNode;
-}) {
-  const { t } = useTranslation();
-  const href = useWhatsAppLink(target.service, { messageKey: target.messageKey });
 
   // No number yet: same look, but not a link, so there is never a broken one (FR-012).
-  if (!href) return <span className={styles.tile}>{body}</span>;
+  if (!whatsAppHref) return <span className={styles.tile}>{body}</span>;
 
   return (
     <a
       className={styles.tile}
-      href={href}
+      href={whatsAppHref}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${name} ${t('servicesStrip.opensWhatsApp')}`}

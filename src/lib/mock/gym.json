@@ -25,18 +25,12 @@
   ],
   "womenOnlyHours": [
     {
-      "days": {
-        "en": "Sat, Sun, Tue",
-        "ar": "السبت والحد والتلات"
-      },
+      "weekdays": ["sat", "sun", "tue"],
       "starts": "17:00",
       "ends": "20:00"
     },
     {
-      "days": {
-        "en": "Mon, Wed, Thu",
-        "ar": "الاتنين والأربع والخميس"
-      },
+      "weekdays": ["mon", "wed", "thu"],
       "starts": "09:00",
       "ends": "13:00"
     }

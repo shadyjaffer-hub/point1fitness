@@ -113,6 +113,32 @@
       "see": "See the offer"
     }
   },
+  "womenOnly": {
+    "eyebrow": "Women-only hours",
+    "headline": "The whole gym.\nJust for you.",
+    "intro": "{{sessions}} when the whole studio is reserved for women: {{times}}. Same equipment, women coaches and staff, your own time.",
+    "sessions_one": "{{number}} session a week",
+    "sessions_other": "{{number}} sessions a week",
+    "numbers": {
+      "one": "One",
+      "two": "Two",
+      "three": "Three",
+      "four": "Four",
+      "five": "Five",
+      "six": "Six",
+      "seven": "Seven",
+      "eight": "Eight",
+      "nine": "Nine",
+      "ten": "Ten"
+    },
+    "times": {
+      "morning": "mornings",
+      "afternoon": "afternoons",
+      "evening": "evenings"
+    },
+    "everyWeek": "Every week",
+    "ask": "Ask about women-only hours"
+  },
   "header": {
     "sections": "Page sections",
     "openMenu": "Open menu",
@@ -133,7 +159,8 @@
   "sections": {
     "services": "Services",
     "transformations": "Results",
-    "memberships": "Memberships"
+    "memberships": "Memberships",
+    "womenOnly": "Women-only"
   },
   "hero": {
     "whatsapp": "Chat with us on WhatsApp",
@@ -154,6 +181,16 @@
       "noon": "PM",
       "afternoon": "PM",
       "evening": "PM"
+    },
+    "dayJoin": ", ",
+    "weekday": {
+      "sat": "Sat",
+      "sun": "Sun",
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri"
     }
   }
 }

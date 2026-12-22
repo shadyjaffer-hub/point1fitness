@@ -19,12 +19,28 @@ export const openingHoursSchema = z.union([
   }),
 ]);
 
-/** A weekly time slot when the whole studio is reserved for women. */
-export const womenOnlySessionSchema = z.strictObject({
-  days: localizedTextSchema,
-  starts: timeOfDay,
-  ends: timeOfDay,
-});
+/** Studio week order. Day names in both languages live in the translation files (hours.weekday.*). */
+export const weekdaySchema = z.enum(['sat', 'sun', 'mon', 'tue', 'wed', 'thu', 'fri']);
+
+/**
+ * A weekly time slot when the whole studio is reserved for women, on one or more weekdays. The
+ * days are data rather than text so sessions can be counted (specs/007-women-only-hours). A
+ * session starts and ends on the same day.
+ */
+export const womenOnlySessionSchema = z
+  .strictObject({
+    weekdays: z
+      .array(weekdaySchema)
+      .min(1)
+      .refine((days) => new Set(days).size === days.length, 'A weekday is listed twice'),
+    starts: timeOfDay,
+    ends: timeOfDay,
+  })
+  // HH:MM strings sort in time order.
+  .refine((session) => session.ends > session.starts, {
+    path: ['ends'],
+    message: 'Must end after it starts, on the same day',
+  });
 
 /**
  * The studio's WhatsApp number, as wa.me expects it: digits only, country code first, no "+".
@@ -59,6 +75,7 @@ export const gymInfoSchema = z.object({
 
 export type GymInfo = z.infer<typeof gymInfoSchema>;
 export type OpeningHoursEntry = z.infer<typeof openingHoursSchema>;
+export type Weekday = z.infer<typeof weekdaySchema>;
 export type WomenOnlySession = z.infer<typeof womenOnlySessionSchema>;
 export type Socials = z.infer<typeof socialsSchema>;
 export type SocialNetwork = keyof Socials;
