@@ -14,7 +14,7 @@ Supersedes the Section, Bar-link and menu parts of `specs/005-offers/contracts/o
 - `SECTION_IDS.memberships` = `memberships`, in `PAGE_SECTIONS` right after `transformations`, label `sections.memberships` ("Memberships" / "الاشتراكات"). `SECTION_IDS.offers` and its entry are removed.
 - `HomePage` renders `<Memberships />` right after `<Transformations />`.
 - `<section id="memberships" aria-labelledby=…>`; h2 = `memberships.headline`; plan names h3.
-- Registering the id switches the hero's "See memberships" button and the services strip's "Gym membership" tile to `#memberships` (002 and 003 contracts). While the plans data is absent the section is not rendered; those links then point to nothing — acceptable on mock data; revisit with Supabase.
+- Registering the id switches the hero's "See memberships" button and the services strip's "Gym membership" tile to `#memberships` (002 and 003 contracts). While the plans data is absent the section is not rendered; those links then point to nothing — acceptable on mock data; revisit with Supabase. The offer bar is hidden in that case (it would advertise an offer whose prices can't be shown).
 
 | Plans | Live offers | Renders |
 |---|---|---|

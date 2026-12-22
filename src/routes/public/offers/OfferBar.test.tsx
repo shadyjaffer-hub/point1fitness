@@ -1,15 +1,18 @@
-import { act, screen } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import i18n from '../../../i18n';
+import { fetchMemberships } from '../../../lib/api/memberships';
 import { fetchOffers } from '../../../lib/api/offers';
 import { dateFromToday, makeOffer } from '../../../test/offers';
 import { renderWithProviders } from '../../../test/render';
 import { OfferBar } from './OfferBar';
 
 vi.mock('../../../lib/api/offers', { spy: true });
+vi.mock('../../../lib/api/memberships', { spy: true });
 
 describe('OfferBar', () => {
   beforeEach(async () => {
     vi.mocked(fetchOffers).mockReset().mockResolvedValue([makeOffer()]);
+    vi.mocked(fetchMemberships).mockRestore();
     await i18n.changeLanguage('en');
   });
 
@@ -93,6 +96,16 @@ describe('OfferBar', () => {
     const { container } = renderWithProviders(<OfferBar />);
     await act(async () => {
       await Promise.resolve();
+    });
+    expect(container).toBeEmptyDOMElement();
+  });
+
+  it('hides once the plans data fails, since the Memberships section is then not on the page', async () => {
+    vi.mocked(fetchMemberships).mockRejectedValue(new Error('offline'));
+    const { container } = renderWithProviders(<OfferBar />);
+    await waitFor(() => expect(fetchMemberships).toHaveBeenCalled());
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 50));
     });
     expect(container).toBeEmptyDOMElement();
   });
