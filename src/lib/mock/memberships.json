@@ -1,0 +1,61 @@
+{
+  "plans": [
+    {
+      "id": "1-month",
+      "name": { "en": "1 month", "ar": "شهر" },
+      "months": 1,
+      "regularPrice": 2500,
+      "bestValue": false
+    },
+    {
+      "id": "3-months",
+      "name": { "en": "3 months", "ar": "3 شهور" },
+      "months": 3,
+      "regularPrice": 6000,
+      "bestValue": false
+    },
+    {
+      "id": "1-year",
+      "name": { "en": "1 year", "ar": "سنة" },
+      "months": 12,
+      "regularPrice": 10000,
+      "bestValue": true
+    }
+  ],
+  "perks": [
+    {
+      "id": "training-program",
+      "title": { "en": "A training program made for you", "ar": "برنامج تدريب معمول مخصوص ليك" },
+      "description": {
+        "en": "Built around your goals and level, with every exercise on video in our app. First month free, then 250 EGP to renew.",
+        "ar": "على حسب هدفك ومستواك، وكل تمرينة مشروحة بالفيديو على الأبلكيشن. أول شهر مجاني، والتجديد بـ 250 ج.م."
+      }
+    },
+    {
+      "id": "classes",
+      "title": { "en": "All classes included", "ar": "كل الكلاسات متضمنة" }
+    },
+    {
+      "id": "inbody",
+      "title": { "en": "Unlimited InBody scans", "ar": "تحليل InBody غير محدود" },
+      "description": {
+        "en": "Track your body composition as often as you like.",
+        "ar": "تابع تكوين جسمك وقت ما تحب."
+      }
+    },
+    {
+      "id": "freeze",
+      "title": { "en": "Free membership freeze", "ar": "وقف مجاني للاشتراك" },
+      "description": { "en": "Pause when you need to.", "ar": "وقّف اشتراكك وقت ما تحتاج." }
+    },
+    {
+      "id": "guest-invites",
+      "title": { "en": "Free guest invites", "ar": "دعوات مجانية" },
+      "description": { "en": "Bring a friend to train with you.", "ar": "هات صاحبك يتمرن معاك." }
+    },
+    {
+      "id": "parking",
+      "title": { "en": "Parking", "ar": "باركنج" }
+    }
+  ]
+}

@@ -14,13 +14,13 @@ export interface PageSection {
  * section that is renamed fails the build instead of silently falling back.
  * 003's strip jumps to `memberships` (006) and `women-only` (007) once they are registered
  * (specs/003-services-strip/contracts/services-strip.md). 004 adds `transformations`
- * (menu label "Results"; specs/004-transformations/contracts/transformations.md). 005 adds
- * `offers` (specs/005-offers/contracts/offers.md).
+ * (menu label "Results"; specs/004-transformations/contracts/transformations.md). 006 registers
+ * `memberships` (specs/006-memberships-offers/contracts/memberships.md); 005's separate `offers`
+ * section was merged into it.
  */
 export const SECTION_IDS = {
   services: 'services',
   transformations: 'transformations',
-  offers: 'offers',
   memberships: 'memberships',
   womenOnly: 'women-only',
 } as const;
@@ -34,12 +34,12 @@ export const SECTION_IDS = {
 export const PAGE_SECTIONS: readonly PageSection[] = [
   { id: SECTION_IDS.services, labelKey: 'sections.services' }, // 003 services strip
   { id: SECTION_IDS.transformations, labelKey: 'sections.transformations' }, // 004 "Results"
-  { id: SECTION_IDS.offers, labelKey: 'sections.offers' }, // 005, only while an offer is live
+  { id: SECTION_IDS.memberships, labelKey: 'sections.memberships' }, // 006 memberships & offers
 ];
 
 /**
- * The Memberships section's id (006). The hero's "See memberships" button links here once a
- * section with this id is registered, and opens WhatsApp until then
- * (specs/002-hero/contracts/see-memberships.md). Same id the services strip uses.
+ * The Memberships section's id (006, registered above). The hero's "See memberships" button links
+ * here, and would open WhatsApp if it weren't registered (specs/002-hero/contracts/see-memberships.md).
+ * Same id the services strip uses.
  */
 export const MEMBERSHIPS_SECTION_ID = SECTION_IDS.memberships;

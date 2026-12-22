@@ -1,16 +1,16 @@
-import { useLiveOffers } from '../../hooks/useOffers';
+import { isMembershipsAbsent, useMemberships } from '../../hooks/useMemberships';
 import { isTransformationsAbsent, useTransformations } from '../../hooks/useTransformations';
 import { PAGE_SECTIONS, SECTION_IDS, type PageSection } from './sections';
 
 /**
  * The sections the header and footer menus link to: PAGE_SECTIONS minus any section whose
  * content isn't on the page, so a menu link never points at a missing section
- * (specs/004-transformations/contracts/transformations.md, specs/005-offers/contracts/offers.md).
+ * (specs/004-transformations/contracts/transformations.md,
+ * specs/006-memberships-offers/contracts/memberships.md).
  *
- * - transformations (004): hidden once its data loads empty, or fails with no earlier data; kept
- *   while loading. Same rule as the section (isTransformationsAbsent).
- * - offers (005): shown only while an offer is live (useLiveOffers, same as the section and the
- *   offer bar); hidden while loading, because most of the time no offer runs.
+ * - transformations (004) and memberships (006): hidden once their data settles with nothing to
+ *   show (failed with no earlier data, or empty); kept while loading. Same rule as each section.
+ * - There is no "Offers" item: 005's Offers section was merged into Memberships (006).
  *
  * It runs in the public layout, so every public route loads these queries. Free on mock data;
  * revisit when they become Supabase requests.
@@ -20,10 +20,10 @@ import { PAGE_SECTIONS, SECTION_IDS, type PageSection } from './sections';
  */
 export function useMenuSections(): readonly PageSection[] {
   const transformations = useTransformations();
-  const { offers } = useLiveOffers();
+  const memberships = useMemberships();
   const hidden = new Set<string>();
   if (isTransformationsAbsent(transformations)) hidden.add(SECTION_IDS.transformations);
-  if (offers.length === 0) hidden.add(SECTION_IDS.offers);
+  if (isMembershipsAbsent(memberships)) hidden.add(SECTION_IDS.memberships);
   if (hidden.size === 0) return PAGE_SECTIONS;
   return PAGE_SECTIONS.filter((section) => !hidden.has(section.id));
 }

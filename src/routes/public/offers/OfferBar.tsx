@@ -1,22 +1,21 @@
 import { useTranslation } from 'react-i18next';
-import { useLiveOffers } from '../../../hooks/useOffers';
+import { useShownOffer } from '../../../hooks/useShownOffer';
 import { localize } from '../../../lib/schemas/localized';
 import { SECTION_IDS } from '../sections';
-import { SHOW_SOONEST_OFFER_EVENT } from './Offers';
 import { Countdown } from './Countdown';
 import { useOfferFormat } from './useOfferFormat';
 import styles from './OfferBar.module.css';
 
 /**
- * The slim orange bar above the header while an offer is live (FR-005, FR-006): the soonest-ending
- * offer's name and bar line, its countdown (or its end date when the countdown is off), and a
- * link to the Offers section, which also selects this offer there if another tab was chosen
- * (FR-008a). Nothing while loading, on error or when no offer is live.
+ * The slim orange bar above the header while an offer is shown (FR-005, FR-006): the offer's name
+ * and bar line, its countdown (or its end date when the countdown is off), and a link to the
+ * Memberships section (006 FR-014), which shows the same offer (useShownOffer). Nothing while
+ * loading, on error (offers or plans) or when no offer is shown.
  */
 export function OfferBar() {
   const { t } = useTranslation();
   const format = useOfferFormat();
-  const [offer] = useLiveOffers().offers;
+  const offer = useShownOffer()?.offer;
   if (!offer) return null;
 
   return (
@@ -30,11 +29,7 @@ export function OfferBar() {
         ) : (
           <span>{t('offers.bar.endsOn', { date: format.date(offer.endDate) })}</span>
         )}{' '}
-        <a
-          className={styles.link}
-          href={`#${SECTION_IDS.offers}`}
-          onClick={() => window.dispatchEvent(new Event(SHOW_SOONEST_OFFER_EVENT))}
-        >
+        <a className={styles.link} href={`#${SECTION_IDS.memberships}`}>
           {t('offers.bar.see')}
         </a>
       </p>

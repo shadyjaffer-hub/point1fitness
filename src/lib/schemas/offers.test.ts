@@ -18,24 +18,28 @@ describe('offersSchema', () => {
     expect(
       offersSchema.safeParse(withPlan({ discount: { type: 'percent', percent: 20 } })).success,
     ).toBe(true);
-    expect(offersSchema.safeParse(withPlan({ discount: { type: 'none' } })).success).toBe(true);
+    expect(
+      offersSchema.safeParse(withPlan({ discount: { type: 'none' }, bonusMonths: 1 })).success,
+    ).toBe(true);
   });
 
   it.each([
     ['an end before the start', [{ ...winter, startDate: '2026-12-10', endDate: '2026-12-09' }]],
     ['an impossible date', [{ ...winter, endDate: '2026-02-30' }]],
     ['a badly written date', [{ ...winter, startDate: '1/12/2026' }]],
-    [
-      'a new price equal to the regular price',
-      withPlan({ discount: { type: 'price', price: 2500 } }),
-    ],
     ['a new price of zero', withPlan({ discount: { type: 'price', price: 0 } })],
-    ['a fractional price', withPlan({ regularPrice: 2500.5 })],
+    ['a fractional new price', withPlan({ discount: { type: 'price', price: 2000.5 } })],
+    ['an empty plan id', withPlan({ planId: '' })],
+    ['a regular price on the entry (it lives in the plans list)', withPlan({ regularPrice: 2500 })],
     ['0% off', withPlan({ discount: { type: 'percent', percent: 0 } })],
     ['100% off', withPlan({ discount: { type: 'percent', percent: 100 } })],
     ['negative bonus months', withPlan({ bonusMonths: -1 })],
+    [
+      'an entry with no discount and no bonus (it changes nothing)',
+      withPlan({ discount: { type: 'none' }, bonusMonths: 0 }),
+    ],
     ['no plans', [{ ...winter, plans: [] }]],
-    ['duplicate plan ids', [{ ...winter, plans: [plan, plan] }]],
+    ['the same plan twice', [{ ...winter, plans: [plan, plan] }]],
     ['duplicate offer ids', [winter, winter]],
     ['an unknown key', [{ ...winter, endsOn: '2026-12-31' }]],
     ['an unknown discount type', withPlan({ discount: { type: 'free' } })],

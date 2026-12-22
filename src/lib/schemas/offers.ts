@@ -3,7 +3,7 @@ import { localizedTextSchema } from './localized';
 
 /**
  * A calendar date, "YYYY-MM-DD", that exists (no 2026-02-30). Offer dates are studio-local
- * (Africa/Cairo) days, not instants (specs/005-offers/data-model.md).
+ * (Africa/Cairo) days, not instants (specs/005-offers/data-model.md, specs/006-memberships-offers/data-model.md).
  */
 export const calendarDateSchema = z
   .string()
@@ -28,26 +28,28 @@ export const offerDiscountSchema = z.discriminatedUnion('type', [
 ]);
 
 /**
- * One plan in an offer. Each offer holds its own plans and regular prices (spec Clarifications).
- * A new price must be below the regular price, so a "discount" never shows a higher price.
+ * One plan in an offer: which membership plan (by id) and what the offer does to it. Regular
+ * prices and plan names live once, in the memberships record (006 Clarifications). The check that
+ * a new price is below the plan's regular price needs both records, so it runs where they meet
+ * (`resolveOfferPlans` in src/lib/memberships.ts) and in src/lib/mock/mockData.test.ts.
  */
 export const offerPlanSchema = z
   .strictObject({
-    id: z.string().min(1),
-    name: localizedTextSchema,
-    regularPrice: egp,
+    /** A MembershipPlan id (src/lib/schemas/memberships.ts). */
+    planId: z.string().min(1),
     discount: offerDiscountSchema,
     /** 0 = no bonus. */
     bonusMonths: z.number().int().min(0),
     /** The bonus applies only when two or more people join together. */
     bonusNeedsGroup: z.boolean(),
   })
-  .refine((plan) => plan.discount.type !== 'price' || plan.discount.price < plan.regularPrice, {
-    message: 'A new price must be below the regular price',
-    path: ['discount', 'price'],
+  // An entry that changes nothing would still mark the card as "in the offer" (006 FR-012).
+  .refine((plan) => plan.discount.type !== 'none' || plan.bonusMonths > 0, {
+    message: 'A plan in an offer needs a discount or bonus months',
+    path: ['bonusMonths'],
   });
 
-/** An offer (005). Admin-editable later (the offers builder); mock data for now. */
+/** An offer (005; plans by id since 006). Admin-editable later (the offers builder); mock data for now. */
 export const offerSchema = z
   .strictObject({
     /** Stable id: a slug in the mock data, a database id later. */
@@ -68,8 +70,8 @@ export const offerSchema = z
     message: 'The end date must not be before the start date',
     path: ['endDate'],
   })
-  .refine((offer) => new Set(offer.plans.map((plan) => plan.id)).size === offer.plans.length, {
-    message: 'Plan ids must be unique within an offer',
+  .refine((offer) => new Set(offer.plans.map((plan) => plan.planId)).size === offer.plans.length, {
+    message: 'A plan can appear only once in an offer',
     path: ['plans'],
   });
 

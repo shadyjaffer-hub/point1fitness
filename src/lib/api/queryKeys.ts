@@ -4,4 +4,5 @@ export const queryKeys = {
   heroContent: ['hero-content'] as const,
   transformations: ['transformations'] as const,
   offers: ['offers'] as const,
+  memberships: ['memberships'] as const,
 };

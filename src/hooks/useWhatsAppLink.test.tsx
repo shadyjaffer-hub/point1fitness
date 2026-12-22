@@ -57,16 +57,18 @@ describe('useWhatsAppLink', () => {
     );
   });
 
-  it('fills a message key with values, e.g. the offer name (005)', async () => {
+  it('fills a message key with values, e.g. the plan and offer names (005, 006)', async () => {
     const { result } = renderHook(
       () =>
         useWhatsAppLink(undefined, {
-          messageKey: 'whatsapp.message.offer',
-          values: { offer: 'Winter offer' },
+          messageKey: 'whatsapp.message.planOffer',
+          values: { plan: '3 months', offer: 'Winter offer' },
         }),
       { wrapper },
     );
     await waitFor(() => expect(result.current).toBeDefined());
-    expect(messageOf(result.current)).toBe("Hi Point 1! I'd like to claim the Winter offer.");
+    expect(messageOf(result.current)).toBe(
+      "Hi Point 1! I'd like to ask about the 3 months membership with the Winter offer.",
+    );
   });
 });

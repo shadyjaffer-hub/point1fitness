@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { countdownParts } from '../../../lib/offers';
 import { twoDigits } from './useOfferFormat';
-import styles from './Offers.module.css';
+import styles from './Countdown.module.css';
 
 /** Re-reads the clock once a second, aligned to the whole second, so the display never drifts. */
 function useNowEverySecond(): number {

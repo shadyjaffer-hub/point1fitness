@@ -31,9 +31,8 @@ export interface LiveOffersResult {
 /**
  * The offers live right now (specs/005-offers/contracts/offers.md). Re-renders at the next moment
  * an offer starts or ends, and when the page becomes visible again, so an offer appears or
- * disappears without a reload (FR-003). The bar,
- * the section and the menu all read this, so they never disagree. Components never filter offers
- * by date themselves.
+ * disappears without a reload (FR-003). The bar and the Memberships section's offer strip (006)
+ * both read this, so they never disagree. Components never filter offers by date themselves.
  */
 export function useLiveOffers(): LiveOffersResult {
   const { data } = useOffers();

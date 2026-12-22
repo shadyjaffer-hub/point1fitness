@@ -1,6 +1,5 @@
 import {
   countdownParts,
-  isDiscounted,
   liveOffers,
   nextBoundary,
   offerPrice,
@@ -21,16 +20,7 @@ function offer(id: string, startDate: string, endDate: string): Offer {
     barText: { en: 'x', ar: 'x' },
     showCountdown: false,
     terms: { en: 'x', ar: 'x' },
-    plans: [
-      {
-        id: 'p',
-        name: { en: 'p', ar: 'p' },
-        regularPrice: 100,
-        discount: { type: 'none' },
-        bonusMonths: 0,
-        bonusNeedsGroup: false,
-      },
-    ],
+    plans: [{ planId: 'p', discount: { type: 'none' }, bonusMonths: 0, bonusNeedsGroup: false }],
   };
 }
 
@@ -116,7 +106,6 @@ describe('offerPrice', () => {
   it('uses a new price', () => {
     const plan = { regularPrice: 2500, discount: { type: 'price', price: 2000 } } as const;
     expect(offerPrice(plan)).toBe(2000);
-    expect(isDiscounted(plan)).toBe(true);
   });
 
   it('takes a percentage off, rounded to whole pounds', () => {
@@ -129,7 +118,6 @@ describe('offerPrice', () => {
   it('keeps the regular price with no discount', () => {
     const plan = { regularPrice: 2500, discount: { type: 'none' } } as const;
     expect(offerPrice(plan)).toBe(2500);
-    expect(isDiscounted(plan)).toBe(false);
   });
 });
 

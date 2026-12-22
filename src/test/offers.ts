@@ -5,7 +5,10 @@ export function dateFromToday(days: number): string {
   return new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
 }
 
-/** A valid offer for tests: live by default (started yesterday, ends in ten days). */
+/**
+ * A valid offer for tests: live by default (started two days ago, ends in ten days). Its plan ids
+ * match makeMemberships() (src/test/memberships.ts).
+ */
 export function makeOffer(overrides: Partial<Offer> = {}): Offer {
   return {
     id: 'winter',
@@ -17,17 +20,13 @@ export function makeOffer(overrides: Partial<Offer> = {}): Offer {
     terms: { en: 'Bonus months need two people.', ar: 'الشهور الهدية لاتنين.' },
     plans: [
       {
-        id: '1-month',
-        name: { en: '1 month', ar: 'شهر' },
-        regularPrice: 2500,
+        planId: '1-month',
         discount: { type: 'price', price: 2000 },
         bonusMonths: 0,
         bonusNeedsGroup: false,
       },
       {
-        id: '3-months',
-        name: { en: '3 months', ar: '3 شهور' },
-        regularPrice: 6000,
+        planId: '3-months',
         discount: { type: 'price', price: 3000 },
         bonusMonths: 1,
         bonusNeedsGroup: true,

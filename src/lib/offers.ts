@@ -1,4 +1,4 @@
-import type { Offer, OfferPlan } from './schemas/offers';
+import type { Offer, OfferDiscount } from './schemas/offers';
 
 /**
  * Offer timing and prices (specs/005-offers/data-model.md → Derived, research §1–§4, §6).
@@ -92,8 +92,14 @@ export function nextBoundary(offers: readonly Offer[], now: number): number | un
   return next;
 }
 
+/** A plan's regular price (from the memberships record, 006) and what an offer does to it. */
+export interface PricedPlan {
+  regularPrice: number;
+  discount: OfferDiscount;
+}
+
 /** What a member pays for a plan in an offer, in whole pounds. */
-export function offerPrice(plan: Pick<OfferPlan, 'regularPrice' | 'discount'>): number {
+export function offerPrice(plan: PricedPlan): number {
   switch (plan.discount.type) {
     case 'price':
       return plan.discount.price;
@@ -102,10 +108,6 @@ export function offerPrice(plan: Pick<OfferPlan, 'regularPrice' | 'discount'>): 
     case 'none':
       return plan.regularPrice;
   }
-}
-
-export function isDiscounted(plan: Pick<OfferPlan, 'regularPrice' | 'discount'>): boolean {
-  return offerPrice(plan) < plan.regularPrice;
 }
 
 export interface CountdownParts {
