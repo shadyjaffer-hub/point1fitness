@@ -110,10 +110,6 @@ export function offerPrice(plan: PricedPlan): number {
   }
 }
 
-export function isDiscounted(plan: PricedPlan): boolean {
-  return offerPrice(plan) < plan.regularPrice;
-}
-
 export interface CountdownParts {
   days: number;
   hours: number;

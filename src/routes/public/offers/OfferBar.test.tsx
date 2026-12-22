@@ -103,9 +103,12 @@ describe('OfferBar', () => {
   it('hides once the plans data fails, since the Memberships section is then not on the page', async () => {
     vi.mocked(fetchMemberships).mockRejectedValue(new Error('offline'));
     const { container } = renderWithProviders(<OfferBar />);
+    // Settle both queries before asserting, so "empty" can't just mean "not loaded yet".
     await waitFor(() => expect(fetchMemberships).toHaveBeenCalled());
+    await waitFor(() => expect(fetchOffers).toHaveBeenCalled());
     await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 50));
+      await vi.mocked(fetchMemberships).mock.results[0]?.value.catch(() => {});
+      await vi.mocked(fetchOffers).mock.results[0]?.value;
     });
     expect(container).toBeEmptyDOMElement();
   });

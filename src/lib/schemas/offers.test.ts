@@ -18,7 +18,9 @@ describe('offersSchema', () => {
     expect(
       offersSchema.safeParse(withPlan({ discount: { type: 'percent', percent: 20 } })).success,
     ).toBe(true);
-    expect(offersSchema.safeParse(withPlan({ discount: { type: 'none' } })).success).toBe(true);
+    expect(
+      offersSchema.safeParse(withPlan({ discount: { type: 'none' }, bonusMonths: 1 })).success,
+    ).toBe(true);
   });
 
   it.each([
@@ -32,6 +34,10 @@ describe('offersSchema', () => {
     ['0% off', withPlan({ discount: { type: 'percent', percent: 0 } })],
     ['100% off', withPlan({ discount: { type: 'percent', percent: 100 } })],
     ['negative bonus months', withPlan({ bonusMonths: -1 })],
+    [
+      'an entry with no discount and no bonus (it changes nothing)',
+      withPlan({ discount: { type: 'none' }, bonusMonths: 0 }),
+    ],
     ['no plans', [{ ...winter, plans: [] }]],
     ['the same plan twice', [{ ...winter, plans: [plan, plan] }]],
     ['duplicate offer ids', [winter, winter]],

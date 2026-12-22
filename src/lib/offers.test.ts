@@ -1,6 +1,5 @@
 import {
   countdownParts,
-  isDiscounted,
   liveOffers,
   nextBoundary,
   offerPrice,
@@ -107,7 +106,6 @@ describe('offerPrice', () => {
   it('uses a new price', () => {
     const plan = { regularPrice: 2500, discount: { type: 'price', price: 2000 } } as const;
     expect(offerPrice(plan)).toBe(2000);
-    expect(isDiscounted(plan)).toBe(true);
   });
 
   it('takes a percentage off, rounded to whole pounds', () => {
@@ -120,7 +118,6 @@ describe('offerPrice', () => {
   it('keeps the regular price with no discount', () => {
     const plan = { regularPrice: 2500, discount: { type: 'none' } } as const;
     expect(offerPrice(plan)).toBe(2500);
-    expect(isDiscounted(plan)).toBe(false);
   });
 });
 

@@ -33,15 +33,21 @@ export const offerDiscountSchema = z.discriminatedUnion('type', [
  * a new price is below the plan's regular price needs both records, so it runs where they meet
  * (`resolveOfferPlans` in src/lib/memberships.ts) and in src/lib/mock/mockData.test.ts.
  */
-export const offerPlanSchema = z.strictObject({
-  /** A MembershipPlan id (src/lib/schemas/memberships.ts). */
-  planId: z.string().min(1),
-  discount: offerDiscountSchema,
-  /** 0 = no bonus. */
-  bonusMonths: z.number().int().min(0),
-  /** The bonus applies only when two or more people join together. */
-  bonusNeedsGroup: z.boolean(),
-});
+export const offerPlanSchema = z
+  .strictObject({
+    /** A MembershipPlan id (src/lib/schemas/memberships.ts). */
+    planId: z.string().min(1),
+    discount: offerDiscountSchema,
+    /** 0 = no bonus. */
+    bonusMonths: z.number().int().min(0),
+    /** The bonus applies only when two or more people join together. */
+    bonusNeedsGroup: z.boolean(),
+  })
+  // An entry that changes nothing would still mark the card as "in the offer" (006 FR-012).
+  .refine((plan) => plan.discount.type !== 'none' || plan.bonusMonths > 0, {
+    message: 'A plan in an offer needs a discount or bonus months',
+    path: ['bonusMonths'],
+  });
 
 /** An offer (005; plans by id since 006). Admin-editable later (the offers builder); mock data for now. */
 export const offerSchema = z

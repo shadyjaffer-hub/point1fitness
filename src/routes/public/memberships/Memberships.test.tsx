@@ -242,7 +242,7 @@ describe('Memberships', () => {
       );
     });
 
-    it('ignores an entry for an unknown plan or a "new price" above the regular price', async () => {
+    it('does not show an offer none of whose entries can be shown, in the bar or the section', async () => {
       vi.mocked(fetchOffers).mockResolvedValue([
         makeOffer({
           endDate: '2099-12-31',
@@ -262,12 +262,49 @@ describe('Memberships', () => {
           ],
         }),
       ]);
-      renderWithProviders(<Memberships />);
+      renderWithProviders(
+        <>
+          <OfferBar />
+          <Memberships />
+        </>,
+      );
       const list = await cards();
       expect(list).toHaveLength(3);
       expect(list[0]).toHaveTextContent('2,500 EGP');
       expect(list[0]).not.toHaveTextContent('2,600');
       expect(screen.getByRole('region')).not.toHaveTextContent('6-months');
+      expect(screen.getByText('Starting from')).toBeInTheDocument();
+      expect(screen.queryByText('Winter offer')).toBeNull();
+      expect(screen.queryByRole('link', { name: 'See the offer' })).toBeNull();
+    });
+
+    it('passes over such an offer for the next live one that changes a plan', async () => {
+      vi.mocked(fetchOffers).mockResolvedValue([
+        makeOffer({
+          id: 'empty',
+          name: { en: 'Empty offer', ar: 'عرض فاضي' },
+          endDate: dateFromToday(5),
+          plans: [
+            {
+              planId: '6-months',
+              discount: { type: 'price', price: 100 },
+              bonusMonths: 0,
+              bonusNeedsGroup: false,
+            },
+          ],
+        }),
+        makeOffer({ id: 'winter', endDate: dateFromToday(30) }),
+      ]);
+      renderWithProviders(
+        <>
+          <OfferBar />
+          <Memberships />
+        </>,
+      );
+      const section = await screen.findByRole('region', { name: 'Pick your commitment.' });
+      expect(await within(section).findByText('Winter offer')).toBeInTheDocument();
+      expect(screen.queryByText('Empty offer')).toBeNull();
+      expect(screen.getByRole('link', { name: 'See the offer' })).toBeInTheDocument();
     });
   });
 

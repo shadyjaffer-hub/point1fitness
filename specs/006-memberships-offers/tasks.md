@@ -40,7 +40,7 @@ description: "Task list for 006 Memberships & offers"
 - [X] T005 Add `fetchMemberships()` in `src/lib/api/memberships.ts`, `queryKeys.memberships` in `src/lib/api/queryKeys.ts`, and `useMemberships()` + `isMembershipsAbsent()` in `src/hooks/useMemberships.ts` (contracts/memberships.md → Content)
 - [X] T006 Change the offer plan entry in `src/lib/schemas/offers.ts` to data-model.md `OfferPlan.planId`, `OfferPlan.discount`, `OfferPlan.bonusMonths`, `OfferPlan.bonusNeedsGroup` (remove `id`, `name`, `regularPrice` and the per-plan price refine; plan ids unique within an offer now by `planId`); update `src/lib/schemas/offers.test.ts`
 - [X] T007 Rewrite `src/lib/mock/offers.json` to the new shape with the same three offers (FR-018), and update the `makeOffer` helper in `src/test/offers.ts`; add `makeMemberships()` in `src/test/memberships.ts`
-- [X] T008 Change `offerPrice` and `isDiscounted` in `src/lib/offers.ts` to take `{ regularPrice, discount }`; update `src/lib/offers.test.ts`
+- [X] T008 Change `offerPrice` in `src/lib/offers.ts` to take `{ regularPrice, discount }` and remove the now-unused `isDiscounted`; update `src/lib/offers.test.ts`
 - [X] T009 Add `startingFrom`, `perMonth`, `savePercent`, `resolveOfferPlans` in `src/lib/memberships.ts` (data-model.md → Derived; research §3–§4), with tests in `src/lib/memberships.test.ts` covering new price, % off, none, rounding, unknown plan id and a new price not below regular
 - [X] T010 Add `src/lib/mock/mockData.test.ts`: both mocks parse, every offer entry's `planId` exists in the plans, and no entry is skipped by `resolveOfferPlans`
 
@@ -76,7 +76,7 @@ description: "Task list for 006 Memberships & offers"
 - [X] T019 [P] [US2] Remove 005's `src/routes/public/offers/OfferTabs.tsx` and the `offers.tabs` key (FR-013, FR-015: one offer at a time; tabs were first moved into the strip, then dropped at the user's request)
 - [X] T020 [US2] Build `src/routes/public/memberships/OfferStrip.tsx` (FR-007): peach strip with eyebrow with end date, offer name (paragraph, research §7), `Countdown` boxes when `showCountdown`
 - [X] T021 [US2] Extend `PlanCard.tsx` with the offer state (FR-008, FR-009, FR-011, FR-012): "Was" + struck-through regular price and "Save N%" when discounted, offer price, bonus chip, no per-month line, `whatsapp.message.planOffer`; plans not in the offer keep the regular card
-- [X] T022 [US2] Wire `Memberships.tsx`: `useLiveOffers` (first, soonest-ending offer only), strip replaces "Starting from", `resolveOfferPlans` per card, terms under the cards (FR-010, FR-013)
+- [X] T022 [US2] Wire `Memberships.tsx`: `useShownOffer` (the soonest-ending live offer that changes a plan; shared with the bar), strip replaces "Starting from", its resolved plans per card, terms under the cards (FR-010, FR-013)
 - [X] T023 [US2] Offer-state tests in `src/routes/public/memberships/Memberships.test.tsx`: strip content, countdown on/off, prices and savings, bonus wording incl. "when 2 join", plan not in offer, terms, WhatsApp hrefs naming the offer, two offers → only the soonest-ending shows, no tabs; shown offer ending → next one takes over
 
 **Checkpoint**: both section states complete
@@ -87,7 +87,7 @@ description: "Task list for 006 Memberships & offers"
 
 **Goal**: The bar links to the merged section; the old Offers section and menu item are gone
 
-**Independent Test**: "See the offer" points to `#memberships` and selects the soonest offer; menus never list "Offers"
+**Independent Test**: "See the offer" points to `#memberships`, where the same offer shows; menus never list "Offers"
 
 - [X] T024 [US3] Point the bar's link in `src/routes/public/offers/OfferBar.tsx` to `#memberships` as a plain link (drop 005's `SHOW_SOONEST_OFFER_EVENT`); update `src/routes/public/offers/OfferBar.test.tsx`
 - [X] T025 [US3] Remove 005's section (FR-015): delete `src/routes/public/offers/Offers.tsx`, `OfferDetails.tsx`, `PlanCard.tsx`, `Offers.module.css`, `Offers.test.tsx`; remove `SECTION_IDS.offers` and its entry from `src/routes/public/sections.ts`, the offers rule from `src/routes/public/useMenuSections.ts` (+ test), and unused keys (`sections.offers`, `offers.eyebrow`, `offers.claim`, `offers.price`, `whatsapp.message.offer`) from both translation files
@@ -117,7 +117,7 @@ description: "Task list for 006 Memberships & offers"
 ## Dependencies & Execution Order
 
 - Phase 1 → Phase 2 → US1 → US2 → US3 → US4 → Polish.
-- US2 builds on US1's section and card. US3's removal (T025) can happen any time after US1 is registered, but the bar link (T024) needs US2's event export. US4 is tests only, on top of US2.
+- US2 builds on US1's section and card. US3's removal (T025) can happen any time after US1 is registered, and the bar link (T024) can follow US2. US4 is tests only, on top of US2.
 - Within Phase 2: T003, T004 in parallel; T005 after T003; T006 → T007, T008; T009 after T003 and T008; T010 last.
 
 ## Parallel Examples

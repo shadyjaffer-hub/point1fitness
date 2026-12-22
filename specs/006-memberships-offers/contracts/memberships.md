@@ -6,7 +6,7 @@ Supersedes the Section, Bar-link and menu parts of `specs/005-offers/contracts/o
 
 - Plans and perks: `src/lib/schemas/memberships.ts` (`membershipsSchema`), read only through `useMemberships()` (`queryKeys.memberships`) → `fetchMemberships()` in `src/lib/api/memberships.ts`. Components never import the JSON.
 - `isMembershipsAbsent(query)`: true once settled with no plans (error with no earlier data, or empty). The section and `useMenuSections` both use it.
-- Offers: `useLiveOffers()` as in 005. Offer plan entries refer to plans by `planId`; components join them only through `resolveOfferPlans(offer, plans)`.
+- Offers: `useLiveOffers()` as in 005, narrowed by `useShownOffer()`: the soonest-ending live offer that changes at least one plan, plus its resolved plans. The bar and the section both read `useShownOffer()`. Offer plan entries refer to plans by `planId`; they are joined only through `resolveOfferPlans(offer, plans)`. Each entry needs a discount or bonus months (schema).
 - Moving to Supabase replaces only the bodies of the fetch functions.
 
 ## Section

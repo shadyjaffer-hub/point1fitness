@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import { data, type RouteObject } from 'react-router';
 import { RouteErrorBoundary } from '../components/RouteErrorBoundary';
+import { membershipsQueryOptions } from '../hooks/useMemberships';
 import { offersQueryOptions } from '../hooks/useOffers';
 import { appQueryClient } from '../lib/appQueryClient';
 
@@ -13,14 +14,16 @@ const load = (importer: () => Promise<{ default: ComponentType }>) => async () =
 });
 
 /**
- * The public layout renders once its code and the offers are both in, fetched in parallel, so the
- * offer bar is in the layout's first render and never pushes the header down after it has painted
- * (FR-020, specs/005-offers/contracts/offers.md). Offers that fail to load just mean no bar.
+ * The public layout renders once its code, the offers and the membership plans are all in, fetched
+ * in parallel, so the offer bar is in the layout's first render and never pushes the header down
+ * after it has painted (FR-020, specs/005-offers/contracts/offers.md). The bar needs the plans to
+ * know whether an offer changes any (006, useShownOffer). Data that fails to load just means no bar.
  */
 const loadPublicLayout = async () => {
   const [layout] = await Promise.all([
     load(() => import('../layouts/PublicLayout'))(),
     appQueryClient.prefetchQuery(offersQueryOptions),
+    appQueryClient.prefetchQuery(membershipsQueryOptions),
   ]);
   return layout;
 };

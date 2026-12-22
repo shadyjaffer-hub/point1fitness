@@ -27,8 +27,8 @@ All spec clarifications were answered by the user (spec → Clarifications). No 
 
 ## §5 Which offer the section shows
 
-- **Decision**: `const [offer] = useLiveOffers().offers`: the soonest-ending live offer, the same one the bar shows. No selection state, no tabs; the bar's "See the offer" is a plain `#memberships` link.
-- **Rationale**: user's answer (Clarifications, changed during build): one offer at a time. When it ends, `useLiveOffers` re-renders and the next live offer (if any) takes over.
+- **Decision**: `useShownOffer()` (src/hooks/useShownOffer.ts), read by both the bar and the section: the soonest-ending live offer whose `resolveOfferPlans` result isn't empty, with that result. No selection state, no tabs; the bar's "See the offer" is a plain `#memberships` link. Undefined while plans load or after they fail, so the router prefetches plans with the offers (the bar stays in the first paint).
+- **Rationale**: user's answer (Clarifications, changed during build): one offer at a time. When it ends, `useLiveOffers` re-renders and the next live offer (if any) takes over. Code review: an offer with no showable entry would advertise nothing, so it is passed over.
 - **Alternatives**: 005's tabs inside the strip (built first, then dropped at the user's request).
 
 ## §6 Section states

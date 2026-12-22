@@ -8,7 +8,7 @@
 
 Replace 005's dark Offers section with one **Memberships** section (`id="memberships"`) right after Transformations. With no live offer it shows the eyebrow, the headline "Pick your commitment.", "Starting from 2,500 EGP", three plan cards (per-month line on longer plans, the best-value card dark with a badge) each with a WhatsApp "Ask about this plan" button naming the plan, and the "Every membership includes" perks panel. While an offer is live, the "Starting from" figure gives way to a **peach offer strip** (eyebrow with end date, offer name, countdown boxes when on). One offer at a time: the soonest-ending live one, as in the bar (Clarifications). Each plan in the offer shows "Was X" struck through · "Save N%", the offer price and any bonus chip; plans not in the offer keep their regular card. The offer's terms sit under the cards, and the WhatsApp messages name the offer.
 
-Plans and perks become a new content-as-data record (Zod schema, `memberships.json`, `fetchMemberships`, `useMemberships`), following 002–005. Offers change shape: each included plan refers to a membership plan by `planId` and holds only its discount and bonus; regular prices live once in the plans list (Clarifications). A pure `resolveOfferPlans(offer, plans)` joins the two and drops entries for unknown plans or "new prices" that are not below the regular price. 005's timing logic (`useLiveOffers`, `src/lib/offers.ts`), offer bar, countdown and first-paint prefetch are kept; the bar's link now targets `#memberships`. 005's section components, the `offers` section id and the "Offers" menu item go.
+Plans and perks become a new content-as-data record (Zod schema, `memberships.json`, `fetchMemberships`, `useMemberships`), following 002–005. Offers change shape: each included plan refers to a membership plan by `planId` and holds only its discount and bonus; regular prices live once in the plans list (Clarifications). A pure `resolveOfferPlans(offer, plans)` joins the two and drops entries for unknown plans or "new prices" that are not below the regular price. 005's timing logic (`useLiveOffers`, `src/lib/offers.ts`), offer bar, countdown and first-paint prefetch are kept; the bar's link now targets `#memberships`. A small `useShownOffer` hook picks the one offer both the bar and the section show (the soonest-ending live offer that changes a plan); the plans are prefetched with the offers so the bar is still in the first paint. 005's section components, the `offers` section id and the "Offers" menu item go.
 
 ## Technical Context
 
@@ -95,7 +95,7 @@ src/
 │   │   ├── PlanCard.tsx                      # regular or offer card + WhatsApp button
 │   │   └── Perks.tsx                         # "Every membership includes" panel
 │   └── offers/
-│       ├── OfferBar.tsx (+ test)             # link → #memberships; event import from memberships/
+│       ├── OfferBar.tsx (+ test)             # link → #memberships; shows useShownOffer's offer
 │       ├── Countdown.tsx (+ Countdown.module.css)  # boxes styles move here from Offers.module.css
 │       ├── useOfferFormat.ts                 # unchanged
 │       └── Offers.tsx, OfferDetails.tsx, OfferTabs.tsx, PlanCard.tsx,
@@ -104,7 +104,7 @@ src/
 │   └── useMemberships.ts                     # new: query hook + isMembershipsAbsent
 ├── lib/
 │   ├── memberships.ts (+ .test.ts)           # new: startingFrom, perMonth, resolveOfferPlans, savePercent
-│   ├── offers.ts (+ .test.ts)                # offerPrice/isDiscounted take (regularPrice, discount)
+│   ├── offers.ts (+ .test.ts)                # offerPrice takes (regularPrice, discount); isDiscounted removed
 │   ├── schemas/memberships.ts (+ .test.ts)   # new
 │   ├── schemas/offers.ts (+ .test.ts)        # offer plan → { planId, discount, bonusMonths, bonusNeedsGroup }
 │   ├── api/memberships.ts, api/queryKeys.ts  # new fetch + query key

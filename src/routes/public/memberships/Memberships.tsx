@@ -1,8 +1,8 @@
-import { useId, useMemo } from 'react';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { isMembershipsAbsent, useMemberships } from '../../../hooks/useMemberships';
-import { useLiveOffers } from '../../../hooks/useOffers';
-import { resolveOfferPlans, startingFrom } from '../../../lib/memberships';
+import { useShownOffer } from '../../../hooks/useShownOffer';
+import { startingFrom } from '../../../lib/memberships';
 import { localize } from '../../../lib/schemas/localized';
 import { useOfferFormat } from '../offers/useOfferFormat';
 import { SECTION_IDS } from '../sections';
@@ -24,13 +24,11 @@ export function Memberships() {
   const headingId = `${baseId}-heading`;
   const query = useMemberships();
   const { data } = query;
-  // One offer at a time: the soonest-ending live one, the same as the offer bar (FR-013). When it
-  // ends, the next live one (if any) takes over.
-  const [offer] = useLiveOffers().offers;
-  const offered = useMemo(
-    () => (offer && data ? resolveOfferPlans(offer, data.plans) : undefined),
-    [offer, data],
-  );
+  // One offer at a time, the same as the offer bar (FR-013): the soonest-ending live offer that
+  // changes a plan. When it ends, the next one (if any) takes over.
+  const shown = useShownOffer();
+  const offer = shown?.offer;
+  const offered = shown?.plans;
 
   if (isMembershipsAbsent(query)) return null;
   const offerName = offer ? localize(offer.name, format.language) : undefined;
@@ -56,7 +54,7 @@ export function Memberships() {
             ) : (
               <p className={styles.from}>
                 <span className={styles.fromLabel}>{t('memberships.startingFrom')}</span>{' '}
-                <span className={styles.fromPrice}>
+                <span>
                   <span className={styles.fromAmount}>
                     {format.amount(startingFrom(data.plans))}
                   </span>{' '}

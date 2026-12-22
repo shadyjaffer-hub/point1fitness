@@ -1,9 +1,18 @@
-import { useQuery } from '@tanstack/react-query';
-import { fetchMemberships } from '../lib/api/memberships';
+import { queryOptions, useQuery } from '@tanstack/react-query';
 import { queryKeys } from '../lib/api/queryKeys';
 
+/**
+ * Shared by useMemberships and the public layout's route, which fetches plans with the offers
+ * (src/routes/router.tsx) so the offer bar knows in its first render whether an offer changes any
+ * plan (useShownOffer). The API module is imported on demand, as for offers.
+ */
+export const membershipsQueryOptions = queryOptions({
+  queryKey: queryKeys.memberships,
+  queryFn: async () => (await import('../lib/api/memberships')).fetchMemberships(),
+});
+
 export function useMemberships() {
-  return useQuery({ queryKey: queryKeys.memberships, queryFn: fetchMemberships });
+  return useQuery(membershipsQueryOptions);
 }
 
 /**
