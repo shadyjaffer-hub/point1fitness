@@ -32,7 +32,7 @@ No open unknowns in the Technical Context. Decisions made while planning:
 
 ## 6. The button
 
-- **Decision**: white fill (`--color-card`), ink text, 60 px tall, WhatsApp icon, full card width; built through `useWhatsAppLink` with a new `messageKey`.
+- **Decision**: white fill (`--color-card`), ink text, 60 px tall, WhatsApp icon, full card width; built with `useWhatsAppLink('womenOnlyHours')`, the same message as the services tile, so no new message is needed.
 - **Contrast**: ink on white ≈ 17:1; white on the ink card ≈ 17:1; the orange focus ring on ink ≈ 5.8:1.
 - **Alternatives**: the original orange button (blends into the orange block, the user's complaint); an ink button on the orange (merges visually with the ink card).
 

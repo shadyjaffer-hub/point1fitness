@@ -6,10 +6,11 @@
 - A labelled region named by its `h2`. Sessions are a list, one item per entry, in data order.
 - On the page exactly when `isWomenOnlyAbsent(useGymInfo())` is false. Menus and the services tile follow the same rule through `useMenuSections()`.
 
-## Booking button
+## WhatsApp button
 
-- One link, through `useWhatsAppLink(undefined, { messageKey: 'whatsapp.message.womenOnlyBooking' })`, `target="_blank" rel="noopener noreferrer"`, accessible name = label + `newTab`.
-- A later booking form replaces this link's target only.
+- One link, through `useWhatsAppLink('womenOnlyHours')`, `target="_blank" rel="noopener noreferrer"`, accessible name = label + `newTab`.
+- Label `womenOnly.ask`. No wording about booking or membership (spec FR-007).
+- A later form replaces this link's target only.
 - `services.womenOnlyHours` and the general service message are unchanged.
 
 ## Hours text (extends `specs/002-hero/contracts/hours.md`)

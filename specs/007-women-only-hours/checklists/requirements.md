@@ -31,4 +31,4 @@
 
 ## Notes
 
-- No open markers. One assumption for the user to confirm: women arrange a session before coming ("Book"). Changing it affects wording only.
+- No open markers. `/speckit-clarify` run on 2026-12-22: booking, access and staffing answered.

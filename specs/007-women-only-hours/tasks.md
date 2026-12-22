@@ -20,7 +20,7 @@ description: "Task list for 007 Women-only hours"
 
 ## Phase 1: Setup
 
-- [ ] T001 Run `npm ci`, then `npm test`, `npm run lint`, `npm run format:check` and `npm run build`, from the repository root (`package.json`), and note the baseline, including the home-page chunk sizes
+- [X] T001 Run `npm ci`, then `npm test`, `npm run lint`, `npm run format:check` and `npm run build`, from the repository root (`package.json`), and note the baseline, including the home-page chunk sizes
 
 ---
 
@@ -30,7 +30,7 @@ description: "Task list for 007 Women-only hours"
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T002 Before changing anything, add the missing Arabic assertion for the hero's women-only line to `src/routes/public/hero/HeroHours.test.tsx`: "مواعيد السيدات: السبت والحد والتلات · من 5 العصر لـ 8 بالليل · الاتنين والأربع والخميس · من 9 الصبح لـ 1 الضهر"; it must pass on the current code (FR-011)
+- [X] T002 Before changing anything, add the missing Arabic assertion for the hero's women-only line to `src/routes/public/hero/HeroHours.test.tsx`: "مواعيد السيدات: السبت والحد والتلات · من 5 العصر لـ 8 بالليل · الاتنين والأربع والخميس · من 9 الصبح لـ 1 الضهر"; it must pass on the current code (FR-011)
 - [ ] T003 [P] Add `hours.weekday.{sat…fri}` and `hours.dayJoin` to `src/i18n/en/common.json` and `src/i18n/ar/common.json` (research §1–§2)
 - [ ] T004 In one step, so types and tests never disagree: change `womenOnlySessionSchema` in `src/lib/schemas/gym.ts` per data-model.md `WomenOnlySession.weekdays`, `WomenOnlySession.starts` and `WomenOnlySession.ends`, exporting a `Weekday` type; move `womenOnlyHours` in `src/lib/mock/gym.json` to the new shape (data-model.md → Mock values); make `session()` in `src/hooks/useHoursText.ts` build its days from weekdays and add `dayList()` (contracts/women-only.md → Hours text) (FR-010, FR-011)
 - [ ] T005 Tests: `src/lib/schemas/gym.test.ts` (accepts the mock; rejects no weekdays, a repeated weekday, an unknown weekday, the old `days` key, end equal to or before start) and `src/hooks/useHoursText.test.tsx` (session fixture in the new shape with unchanged expected text; `dayList` in both languages)
@@ -57,14 +57,14 @@ description: "Task list for 007 Women-only hours"
 
 ---
 
-## Phase 4: User Story 2 - Ask to book on WhatsApp (Priority: P1)
+## Phase 4: User Story 2 - Ask about the hours on WhatsApp (Priority: P1)
 
-**Goal**: The white booking button
+**Goal**: The white WhatsApp button
 
-**Independent Test**: The button opens WhatsApp in a new tab with the booking message in the page's language
+**Independent Test**: The button opens WhatsApp in a new tab with the women-only message in the page's language
 
-- [ ] T013 [P] [US2] Add `womenOnly.book` and `whatsapp.message.womenOnlyBooking` to both `src/i18n/*/common.json` with the exact copy in spec FR-005 and User Story 2; leave `services.womenOnlyHours` alone (FR-007)
-- [ ] T014 [US2] Add the button to `src/routes/public/women-only/WomenOnly.tsx` and `WomenOnly.module.css`: white, ink text, WhatsApp icon, full card width, 60 px, visible hover and focus, new-tab accessible name (FR-005, FR-006; contracts/women-only.md → Booking button)
+- [ ] T013 [P] [US2] Add `womenOnly.ask` to both `src/i18n/*/common.json` with the exact copy in spec FR-005; no new WhatsApp message: `services.womenOnlyHours` is reused unchanged (FR-007)
+- [ ] T014 [US2] Add the button to `src/routes/public/women-only/WomenOnly.tsx` and `WomenOnly.module.css`: white, ink text, WhatsApp icon, full card width, 60 px, visible hover and focus, new-tab accessible name (FR-005, FR-006; contracts/women-only.md → WhatsApp button)
 - [ ] T015 [US2] Tests in `src/routes/public/women-only/WomenOnly.test.tsx`: number, exact message in both languages, `target`, `rel`, accessible name
 
 ---
