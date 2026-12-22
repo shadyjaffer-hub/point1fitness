@@ -56,6 +56,7 @@
     "gymMembership": "اشتراك الجيم",
     "classes": "الكلاسات",
     "nutritionPlans": "نظام الأكل",
+    "onlineCoaching": "الأونلاين كوتشينج",
     "womenOnlyHours": "مواعيد السيدات",
     "membership3Months": "اشتراك 3 شهور",
     "membership1Year": "اشتراك السنة",
@@ -78,6 +79,34 @@
     "headline": "ناس التزمت وفرقت.",
     "before": "قبل",
     "after": "بعد"
+  },
+  "onlineCoaching": {
+    "startingFrom": "ابتداءً من",
+    "currency": "ج.م",
+    "perMonth": "/ شهر",
+    "howItWorks": "بنبدأ إزاي",
+    "form": {
+      "title": "كلّم كوتش",
+      "intro": "سيب رقمك وحد من الكوتشز هيكلمك.",
+      "submit": "عايز حد يكلمني",
+      "privacy": "هنستخدم رقمك بس عشان نكلمك بخصوص الأونلاين كوتشينج.",
+      "sent": "حد من الكوتشز هيكلمك قريب على \u2066{{number}}\u2069."
+    }
+  },
+  "leadForm": {
+    "name": "اسمك",
+    "phone": "رقم الموبايل",
+    "phonePlaceholder": "01X XXXX XXXX",
+    "sending": "بنبعت…",
+    "errors": {
+      "name": "اكتب اسمك.",
+      "phone": "اكتب رقم موبايل مصري من 11 رقم، مثلاً \u2066010\u00a01234\u00a05678\u2069."
+    },
+    "failed": "الطلب ما اتبعتش. جرّب تاني.",
+    "thanks": "شكرًا يا \u2068{{name}}\u2069!",
+    "preferWhatsApp": "تفضّل واتساب؟",
+    "messageUs": "ابعتلنا رسالة",
+    "sendAnother": "ابعت طلب تاني"
   },
   "memberships": {
     "eyebrow": "الاشتراكات",
@@ -167,6 +196,7 @@
   "sections": {
     "services": "الخدمات",
     "transformations": "النتائج",
+    "onlineCoaching": "أونلاين كوتشينج",
     "memberships": "الاشتراكات",
     "womenOnly": "للسيدات"
   },

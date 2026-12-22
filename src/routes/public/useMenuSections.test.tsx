@@ -3,7 +3,9 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import transformations from '../../lib/mock/transformations.json';
 import gym from '../../lib/mock/gym.json';
+import onlineCoaching from '../../lib/mock/onlineCoaching.json';
 import { fetchGymInfo } from '../../lib/api/gym';
+import { fetchOnlineCoaching } from '../../lib/api/onlineCoaching';
 import { fetchTransformations } from '../../lib/api/transformations';
 import { fetchMemberships } from '../../lib/api/memberships';
 import { fetchOffers } from '../../lib/api/offers';
@@ -15,6 +17,7 @@ import { useMenuSections } from './useMenuSections';
 
 vi.mock('../../lib/api/transformations', { spy: true });
 vi.mock('../../lib/api/gym', { spy: true });
+vi.mock('../../lib/api/onlineCoaching', { spy: true });
 vi.mock('../../lib/api/offers', { spy: true });
 vi.mock('../../lib/api/memberships', { spy: true });
 
@@ -31,6 +34,9 @@ describe('useMenuSections', () => {
       .mockReset()
       .mockResolvedValue(gym as never);
     vi.mocked(fetchTransformations).mockReset();
+    vi.mocked(fetchOnlineCoaching)
+      .mockReset()
+      .mockResolvedValue(onlineCoaching as never);
     vi.mocked(fetchOffers).mockReset();
     vi.mocked(fetchOffers).mockResolvedValue([]);
     vi.mocked(fetchMemberships).mockReset().mockResolvedValue(makeMemberships());
@@ -80,8 +86,31 @@ describe('useMenuSections', () => {
     );
   });
 
-  it('lists Memberships right after Results in the registry, and no Offers item', () => {
-    expect(ids(PAGE_SECTIONS).slice(1, 3)).toEqual(['transformations', 'memberships']);
+  it('lists Online coaching between Results and Memberships in the registry', () => {
+    expect(ids(PAGE_SECTIONS).slice(1, 4)).toEqual([
+      'transformations',
+      'online-coaching',
+      'memberships',
+    ]);
+  });
+
+  it('keeps Online coaching while its content loads', () => {
+    vi.mocked(fetchOnlineCoaching).mockReturnValue(new Promise(() => {}));
+    const { result } = renderHook(() => useMenuSections(), { wrapper });
+    expect(ids(result.current)).toContain('online-coaching');
+  });
+
+  it('hides Online coaching when its content fails to load, leaving the other sections', async () => {
+    vi.mocked(fetchTransformations).mockResolvedValue(transformations as never);
+    vi.mocked(fetchOnlineCoaching).mockRejectedValue(new Error('x'));
+    const { result } = renderHook(() => useMenuSections(), { wrapper });
+    await waitFor(() => expect(ids(result.current)).not.toContain('online-coaching'));
+    expect(ids(result.current)).toEqual(
+      ids(PAGE_SECTIONS).filter((id) => id !== 'online-coaching'),
+    );
+  });
+
+  it('lists no Offers item in the registry', () => {
     expect(ids(PAGE_SECTIONS)).not.toContain('offers');
   });
 
@@ -113,7 +142,7 @@ describe('useMenuSections', () => {
   });
 
   it('lists Women-only right after Memberships in the registry', () => {
-    expect(ids(PAGE_SECTIONS).slice(2, 4)).toEqual(['memberships', 'women-only']);
+    expect(ids(PAGE_SECTIONS).slice(3, 5)).toEqual(['memberships', 'women-only']);
   });
 
   it('keeps Women-only while gym info loads', () => {
@@ -156,6 +185,7 @@ describe('useMenuSections', () => {
     ],
     ['memberships', queryKeys.memberships, fetchMemberships, makeMemberships() as unknown],
     ['women-only', queryKeys.gymInfo, fetchGymInfo, gym as unknown],
+    ['online-coaching', queryKeys.onlineCoaching, fetchOnlineCoaching, onlineCoaching as unknown],
   ])(
     'keeps a failed %s hidden while it retries, until it loads',
     async (id, key, fetcher, data) => {

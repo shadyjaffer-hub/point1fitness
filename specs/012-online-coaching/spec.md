@@ -6,7 +6,7 @@
 
 **Created**: 2026-12-22
 
-**Status**: Ready for review
+**Status**: Implemented
 
 **Input**: User description: "Feature 012: an Online coaching section on the landing page, Arabic (default) and English, placed right after Transformations. It presents online coaching by our coaches (training plan, nutrition plan, weekly check-ins) with a starting price, four benefits, three steps and its own short lead form (name and phone). No backend yet: validate and show the sent state through a lead-submission function the admin panel connects later. Form pieces reusable by the call-back form (010). Section content editable as data. No admin panel work."
 

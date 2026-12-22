@@ -1,0 +1,88 @@
+{
+  "eyebrow": {
+    "en": "Online coaching",
+    "ar": "أونلاين كوتشينج"
+  },
+  "headline": {
+    "en": "Train with us from anywhere.",
+    "ar": "اتمرن معانا\nمن أي مكان."
+  },
+  "intro": {
+    "en": "Our coaches build your training and nutrition plan around your goal and your day, then check in every week to adjust it. All you need is your phone.",
+    "ar": "الكوتشز بتوعنا بيعملولك برنامج تمرين ونظام أكل على حسب هدفك ويومك، وبيتابعوا معاك كل أسبوع يعدّلوه. كل اللي محتاجه موبايلك."
+  },
+  "monthlyPrice": 1500,
+  "benefits": [
+    {
+      "id": "training-plan",
+      "icon": "training",
+      "title": {
+        "en": "Training plan made for you",
+        "ar": "برنامج تمرين معمول مخصوص ليك"
+      },
+      "text": {
+        "en": "For the gym or for home, every exercise on video in our app.",
+        "ar": "في الجيم أو في البيت، وكل تمرينة مشروحة بالفيديو على الأبلكيشن."
+      }
+    },
+    {
+      "id": "nutrition-plan",
+      "icon": "nutrition",
+      "title": {
+        "en": "Nutrition plan you can stick to",
+        "ar": "نظام أكل تقدر تمشي عليه"
+      },
+      "text": {
+        "en": "Built around food you already eat, with simple portions.",
+        "ar": "من الأكل اللي انت متعود عليه، وبكميات سهلة."
+      }
+    },
+    {
+      "id": "weekly-check-ins",
+      "icon": "checkIn",
+      "title": {
+        "en": "Weekly check-ins",
+        "ar": "متابعة كل أسبوع"
+      },
+      "text": {
+        "en": "Your coach reviews your progress and updates the plan.",
+        "ar": "الكوتش بيشوف تقدمك ويعدّل البرنامج."
+      }
+    },
+    {
+      "id": "coach-on-whatsapp",
+      "icon": "chat",
+      "title": {
+        "en": "Your coach on WhatsApp",
+        "ar": "الكوتش معاك على واتساب"
+      },
+      "text": {
+        "en": "Questions answered, no waiting for your next session.",
+        "ar": "أي سؤال بيترد عليه، من غير ما تستنى."
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "leave-number",
+      "text": {
+        "en": "Leave your name and number",
+        "ar": "سيب اسمك ورقمك"
+      }
+    },
+    {
+      "id": "coach-calls",
+      "text": {
+        "en": "A coach calls you to learn your goal",
+        "ar": "كوتش هيكلمك يعرف هدفك"
+      }
+    },
+    {
+      "id": "start",
+      "text": {
+        "en": "Get your plans and start",
+        "ar": "استلم برنامجك وابدأ"
+      }
+    }
+  ]
+}

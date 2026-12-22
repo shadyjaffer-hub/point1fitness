@@ -16,11 +16,13 @@ export interface PageSection {
  * (specs/003-services-strip/contracts/services-strip.md). 004 adds `transformations`
  * (menu label "Results"; specs/004-transformations/contracts/transformations.md). 006 registers
  * `memberships` (specs/006-memberships-offers/contracts/memberships.md); 005's separate `offers`
- * section was merged into it.
+ * section was merged into it. 012 registers `online-coaching`
+ * (specs/012-online-coaching/contracts/online-coaching.md).
  */
 export const SECTION_IDS = {
   services: 'services',
   transformations: 'transformations',
+  onlineCoaching: 'online-coaching',
   memberships: 'memberships',
   womenOnly: 'women-only',
 } as const;
@@ -34,6 +36,7 @@ export const SECTION_IDS = {
 export const PAGE_SECTIONS: readonly PageSection[] = [
   { id: SECTION_IDS.services, labelKey: 'sections.services' }, // 003 services strip
   { id: SECTION_IDS.transformations, labelKey: 'sections.transformations' }, // 004 "Results"
+  { id: SECTION_IDS.onlineCoaching, labelKey: 'sections.onlineCoaching' }, // 012 online coaching
   { id: SECTION_IDS.memberships, labelKey: 'sections.memberships' }, // 006 memberships & offers
   { id: SECTION_IDS.womenOnly, labelKey: 'sections.womenOnly' }, // 007 women-only hours
 ];

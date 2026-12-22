@@ -11,7 +11,7 @@ import styles from './SiteHeader.module.css';
 
 /**
  * Public site header: logo, section menu, language switch, WhatsApp button.
- * Below 900 px the menu folds behind a button (FR-007a); with no sections there's no button.
+ * Below 960 px the menu folds behind a button (FR-007a; 012 moved it from 900 px); with no sections there's no button.
  */
 export function SiteHeader({ sections: sectionsProp }: { sections?: readonly PageSection[] }) {
   // The page's registry minus sections with nothing to show (004); tests pass their own.

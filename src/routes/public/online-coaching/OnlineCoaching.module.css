@@ -1,0 +1,218 @@
+/*
+ * Online coaching (specs/012-online-coaching). An ink panel on the light ground with the white
+ * lead form card. Logical properties only; uppercase and tracking come from the tokens, so neither
+ * reaches Arabic. Orange text on ink is the light orange; brand orange is a fill only.
+ */
+.section {
+  padding-block: var(--section-space);
+  padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  max-inline-size: 75rem;
+  margin-inline: auto;
+  padding: 2rem 1rem;
+  border-radius: var(--radius-card-lg);
+  background: var(--color-ink);
+  color: var(--color-ground);
+}
+
+/* While loading: about the loaded height, so the page below doesn't jump much. */
+.panel:empty {
+  min-block-size: 90rem;
+}
+
+.eyebrow {
+  color: var(--color-orange-on-dark);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: var(--display-transform);
+  letter-spacing: var(--eyebrow-tracking);
+}
+
+.eyebrow:lang(ar) {
+  font-size: 0.9375rem;
+}
+
+.title {
+  margin-block-start: 1rem;
+  /* "ANYWHERE." is the longest word, ≈ 7.3× the font size; it fits from 320 px. */
+  font-size: clamp(2rem, 9.5vw, 3.75rem); /* family, weight, case, tracking: global h2 */
+  line-height: var(--display-leading);
+  white-space: pre-line; /* the content may hold a line break */
+}
+
+.title:lang(ar) {
+  font-size: clamp(2.25rem, 11vw, 4rem);
+}
+
+.intro {
+  max-inline-size: 35rem;
+  margin-block-start: 1rem;
+  color: var(--color-muted-on-dark-soft);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.625rem;
+  align-items: baseline;
+  margin-block-start: 1rem;
+}
+
+.priceNote {
+  color: var(--color-muted-on-dark);
+  font-size: 0.9375rem;
+}
+
+.amount {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4vw + 1rem, 3rem);
+  font-weight: 800;
+  font-stretch: var(--display-stretch);
+  line-height: 1.2;
+}
+
+.currency {
+  font-size: 0.42em;
+}
+
+.benefits,
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefits {
+  display: grid;
+  gap: 1.25rem 1.75rem;
+}
+
+.benefit {
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+}
+
+.benefitIcon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--radius-input);
+  background: var(--color-dark-surface);
+  color: var(--color-orange-on-dark);
+}
+
+.benefitTitle {
+  font-weight: 700;
+}
+
+.benefitText {
+  margin-block-start: 0.125rem;
+  color: var(--color-muted-on-dark);
+  font-size: 0.875rem;
+}
+
+.how {
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--color-dark-hairline);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin-block-start: 0.875rem;
+}
+
+.step {
+  display: flex;
+  flex: 1;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.stepNumber {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-orange);
+  color: var(--color-on-orange);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 2.5rem;
+  }
+
+  .panel:empty {
+    min-block-size: 73rem;
+  }
+
+  .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps {
+    flex-direction: row;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .section {
+    padding-inline: max(2rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+}
+
+/* Side by side: the form sits at the reading end, level with the label, across both rows. */
+@media (min-width: 1024px) {
+  .panel {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 2.25rem 3.5rem;
+    padding: 3.5rem;
+  }
+
+  .panel:empty {
+    min-block-size: 51rem;
+  }
+
+  .form {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .title {
+    font-size: clamp(2.75rem, 4.6vw, 3.75rem);
+  }
+
+  .title:lang(ar) {
+    font-size: clamp(3rem, 5vw, 4rem);
+  }
+
+  .intro {
+    font-size: 1.125rem;
+  }
+}
