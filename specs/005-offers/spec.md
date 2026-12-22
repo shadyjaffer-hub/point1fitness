@@ -92,7 +92,7 @@ When the studio runs more than one offer at the same time (e.g. a site-wide wint
 ### Edge Cases
 
 - **No live offer** (none in the data, all scheduled for later, or all ended): no offer bar, no Offers section, no "Offers" menu item; nothing on the page points to a missing section.
-- **Offer data loading**: the page must not jump under the visitor's finger. The bar does not appear until the data is in; if it then appears it pushes the page down only once, at load, before the visitor has started scrolling in practice (see FR-020). If the data fails to load, no bar and no section; the rest of the page, menus and WhatsApp buttons keep working.
+- **Offer data loading**: the page must not jump under the visitor's finger. The bar is in the first painted frame and never shifts the page afterwards (FR-020). If the data fails to load, no bar and no section; the rest of the page, menus and WhatsApp buttons keep working.
 - **Start and end moments**: see FR-001; a visitor abroad sees the same offer at the same moments.
 - **Page left open past the start or end of an offer**: an offer that ends while the page is open disappears (US3 scenario 3); an offer that starts while the page is open appears without a reload.
 - **% off produces a fraction**: the offer price is rounded to whole pounds.
