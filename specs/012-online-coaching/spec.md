@@ -199,7 +199,7 @@ A visitor taps "Online coaching" / "أونلاين كوتشينج" in the header
 ## Assumptions
 
 - **Saving is not connected yet.** Until the admin panel's leads work is done, the thank-you shows but the request goes nowhere. The user accepted this on 2026-12-22 because nobody uses the site yet. The leads work must connect the lead-submission step, and must do so before the site is promoted.
-- 1,500 EGP / month is a placeholder until the gym confirms it. The site is public, so it should be confirmed before this feature is merged.
+- The starting price is 1,500 EGP / month (confirmed by the user, 2026-12-22).
 - The Arabic wording for the name error, phone error, sending, sent, send-another and could-not-send states isn't in the design; it is proposed here for the user to approve.
 - Clients outside Egypt are not served by the form for now (Egyptian mobiles only); they can use WhatsApp.
 - The interest value `online-coaching` follows the brief. The planned `leads` table in `/docs/architecture.md` lists values with underscores (`personal_training`); the two are lined up when that table is built.

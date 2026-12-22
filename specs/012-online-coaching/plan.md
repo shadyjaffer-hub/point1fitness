@@ -124,7 +124,7 @@ docs/features.md                              # 012 status; leads note under "La
 ## Dependencies and risks
 
 - **Requests are not saved yet.** The thank-you shows and the lead is dropped. `submitLead` carries a comment saying so, `docs/features.md` lists connecting it under the admin-panel work, and the PR description repeats it.
-- **Placeholder price on a public site**: 1,500 EGP / month needs confirming before merge.
+- **Price on a public site**: 1,500 EGP / month, confirmed by the user on 2026-12-22.
 - **Existing tests that pin menu order** (`useMenuSections.test.tsx`: "Memberships right after Results", "Women-only right after Memberships") change because the page order changed, not to make them pass.
 - **Header fold width** affects every public page between 900 and 959 px, in both languages. Header padding keeps its 900 px step so the logo still lines up with the page.
 - **010** adds an interest choice; the form takes it as an extra field (contracts/lead-form.md). It is not built or tested here beyond passing a different interest and an extra field in `LeadForm.test.tsx`.
