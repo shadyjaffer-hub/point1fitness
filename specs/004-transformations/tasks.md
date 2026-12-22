@@ -19,18 +19,18 @@ description: "Tasks for 004 Transformations"
 
 ## Phase 1: Setup
 
-- [ ] T001 [P] Add translations in both `src/i18n/en/common.json` and `src/i18n/ar/common.json`: `sections.transformations`, `transformations.eyebrow`, `transformations.headline`, `transformations.before`, `transformations.after`, using the values in data-model.md → Interface text. Arabic must have every key English has
+- [X] T001 [P] Add translations in both `src/i18n/en/common.json` and `src/i18n/ar/common.json`: `sections.transformations`, `transformations.eyebrow`, `transformations.headline`, `transformations.before`, `transformations.after`, using the values in data-model.md → Interface text. Arabic must have every key English has
 
 ---
 
 ## Phase 2: Foundational (blocks all stories)
 
-- [ ] T002 Move the `imageUrl` refinement and the photo object from `src/lib/schemas/hero.ts` into a new `src/lib/schemas/photo.ts`, exporting `photoSchema` and `Photo` (data-model.md `Photo.sources`, `Photo.width`, `Photo.height`, `Photo.alt`). In `hero.ts`, keep `heroPhotoSchema` (`= photoSchema`) and `HeroPhoto` exported, so 002's code and `src/lib/schemas/hero.test.ts` work unchanged (research.md §3). Run the hero tests to confirm
-- [ ] T003 [P] Write schema tests in `src/lib/schemas/transformations.test.ts`. They must check: the mock file parses; an entry without `before`/`after` is valid; an entry with a valid `before` photo is valid; an empty list is valid; empty `name`/`result` text, a missing language, an unknown key (e.g. `befor`) and duplicate `id`s are rejected; a photo URL starting `//` or `/\` is rejected (data-model.md `Transformation.id`, `Transformation.name`, `Transformation.result`, `Transformation.before`, `Transformation.after`)
-- [ ] T004 Create `transformationSchema` (a strict object) and `transformationsSchema` (an array with a unique-`id` refinement) in `src/lib/schemas/transformations.ts`, using `localizedTextSchema` and `photoSchema.optional()`, and export the `Transformation` type (data-model.md `Transformation.id`, `Transformation.name`, `Transformation.result`, `Transformation.before`, `Transformation.after`). Depends on T002. Makes T003 pass once T005 exists
-- [ ] T005 [P] Create `src/lib/mock/transformations.json` with the three dummy entries and no photos, from data-model.md → Mock values. Keep the result strings' minus sign as "−" (U+2212), not an ASCII hyphen
-- [ ] T006 Add `transformations: ['transformations'] as const` to `src/lib/api/queryKeys.ts`. Create `fetchTransformations()` in `src/lib/api/transformations.ts`, which parses the mock with `transformationsSchema`, mirroring `src/lib/api/hero.ts`, with a JSDoc pointing to `contracts/transformations.md`. Create `useTransformations()` in `src/hooks/useTransformations.ts`, mirroring `useHeroContent` (depends on T004, T005)
-- [ ] T007 Add `transformations: 'transformations'` to `SECTION_IDS` in `src/routes/public/sections.ts`, and update the JSDoc there. Do not register it in `PAGE_SECTIONS` yet; that is US2
+- [X] T002 Move the `imageUrl` refinement and the photo object from `src/lib/schemas/hero.ts` into a new `src/lib/schemas/photo.ts`, exporting `photoSchema` and `Photo` (data-model.md `Photo.sources`, `Photo.width`, `Photo.height`, `Photo.alt`). In `hero.ts`, keep `heroPhotoSchema` (`= photoSchema`) and `HeroPhoto` exported, so 002's code and `src/lib/schemas/hero.test.ts` work unchanged (research.md §3). Run the hero tests to confirm
+- [X] T003 [P] Write schema tests in `src/lib/schemas/transformations.test.ts`. They must check: the mock file parses; an entry without `before`/`after` is valid; an entry with a valid `before` photo is valid; an empty list is valid; empty `name`/`result` text, a missing language, an unknown key (e.g. `befor`) and duplicate `id`s are rejected; a photo URL starting `//` or `/\` is rejected (data-model.md `Transformation.id`, `Transformation.name`, `Transformation.result`, `Transformation.before`, `Transformation.after`)
+- [X] T004 Create `transformationSchema` (a strict object) and `transformationsSchema` (an array with a unique-`id` refinement) in `src/lib/schemas/transformations.ts`, using `localizedTextSchema` and `photoSchema.optional()`, and export the `Transformation` type (data-model.md `Transformation.id`, `Transformation.name`, `Transformation.result`, `Transformation.before`, `Transformation.after`). Depends on T002. Makes T003 pass once T005 exists
+- [X] T005 [P] Create `src/lib/mock/transformations.json` with the three dummy entries and no photos, from data-model.md → Mock values. Keep the result strings' minus sign as "−" (U+2212), not an ASCII hyphen
+- [X] T006 Add `transformations: ['transformations'] as const` to `src/lib/api/queryKeys.ts`. Create `fetchTransformations()` in `src/lib/api/transformations.ts`, which parses the mock with `transformationsSchema`, mirroring `src/lib/api/hero.ts`, with a JSDoc pointing to `contracts/transformations.md`. Create `useTransformations()` in `src/hooks/useTransformations.ts`, mirroring `useHeroContent` (depends on T004, T005)
+- [X] T007 Add `transformations: 'transformations'` to `SECTION_IDS` in `src/routes/public/sections.ts`, and update the JSDoc there. Do not register it in `PAGE_SECTIONS` yet; that is US2
 
 **Checkpoint**: `npm test` passes, including the new schema tests and the unchanged hero tests.
 
@@ -42,16 +42,16 @@ description: "Tasks for 004 Transformations"
 
 **Independent Test**: Open the home page in Arabic and English at 360, 768 and 1280 px (quickstart checks 1–3, 5, 6).
 
-- [ ] T008 [P] [US1] Write tests in `src/routes/public/transformations/Transformations.test.tsx`, rendering with a test QueryClient and i18n, as the hero and strip tests do. They must check:
+- [X] T008 [P] [US1] Write tests in `src/routes/public/transformations/Transformations.test.tsx`, rendering with a test QueryClient and i18n, as the hero and strip tests do. They must check:
   - the section has `id="transformations"` and is labelled by an `h2` with the headline, under the eyebrow
   - the cards are list items in data order, showing the name, the result and the Before/After labels, in English and after switching to Arabic
   - an entry without photos renders no `<img>`
   - an entry with a `before` photo renders one `<img>` with its alt text in the page language, a `srcset`, `width`/`height` and `loading="lazy"`
   - an empty list or a failed query renders nothing
   - while pending, the heading renders with no cards (FR-003, FR-004, FR-007, FR-009, FR-014; contracts/transformations.md state table)
-- [ ] T009 [US1] Create `TransformationCard` in `src/routes/public/transformations/TransformationCard.tsx`. It holds two frames in reading order (before, then after). Each frame shows its label and, when a photo is present, an `<img>` with `srcset`/`sizes`, `width`/`height`, `loading="lazy"`, `decoding="async"` and localized alt text. Below the frames is a row with the name (`<strong>`) and the result (`<p dir="auto">`) (research.md §4, §9; data-model.md `Transformation.before`, `Transformation.after`)
-- [ ] T010 [US1] Create `Transformations` in `src/routes/public/transformations/Transformations.tsx`. It uses `useTransformations()` and renders `<section id={SECTION_IDS.transformations} aria-labelledby>` with the eyebrow, the `h2` headline and a `<ul>` of cards, following the pending, success, empty and error states in `contracts/transformations.md` (research.md §7, §8). Depends on T006, T007, T009; makes T008 pass
-- [ ] T011 [US1] Style the section in `src/routes/public/transformations/Transformations.module.css`, using logical properties only:
+- [X] T009 [US1] Create `TransformationCard` in `src/routes/public/transformations/TransformationCard.tsx`. It holds two frames in reading order (before, then after). Each frame shows its label and, when a photo is present, an `<img>` with `srcset`/`sizes`, `width`/`height`, `loading="lazy"`, `decoding="async"` and localized alt text. Below the frames is a row with the name (`<strong>`) and the result (`<p dir="auto">`) (research.md §4, §9; data-model.md `Transformation.before`, `Transformation.after`)
+- [X] T010 [US1] Create `Transformations` in `src/routes/public/transformations/Transformations.tsx`. It uses `useTransformations()` and renders `<section id={SECTION_IDS.transformations} aria-labelledby>` with the eyebrow, the `h2` headline and a `<ul>` of cards, following the pending, success, empty and error states in `contracts/transformations.md` (research.md §7, §8). Depends on T006, T007, T009; makes T008 pass
+- [X] T011 [US1] Style the section in `src/routes/public/transformations/Transformations.module.css`, using logical properties only:
   - section padding and `max-inline-size: 75rem`, as in the strip
   - an eyebrow in `--color-orange-text` with `--display-transform` and `--eyebrow-tracking`; the headline in `--font-display` with `--display-leading`, `--display-transform` and `--display-tracking`, matching the hero's typography at section size
   - white cards with `--radius-card`
@@ -60,7 +60,7 @@ description: "Tasks for 004 Transformations"
   - a reserved `min-block-size` while pending
   - no `:dir()`, and no letter-spacing or uppercase reaching Arabic (all through the tokens)
   - (FR-010, FR-011, FR-012, FR-013; research.md §4, §5)
-- [ ] T012 [US1] Render `<Transformations />` right after `<ServicesStrip />` in `src/routes/public/HomePage.tsx`
+- [X] T012 [US1] Render `<Transformations />` right after `<ServicesStrip />` in `src/routes/public/HomePage.tsx`
 
 **Checkpoint**: US1 tests pass. Quickstart checks 1–3, 5 (section part) and 6 pass in the browser.
 
@@ -72,10 +72,10 @@ description: "Tasks for 004 Transformations"
 
 **Independent Test**: Quickstart checks 4 and 5 (menu part).
 
-- [ ] T013 [P] [US2] Write tests in `src/routes/public/useMenuSections.test.tsx`: the result includes `transformations`, right after `services`, while the query is pending and when it has entries; it excludes `transformations` when the query succeeds with `[]` or fails; other sections are untouched (contracts/transformations.md → `useMenuSections()`)
-- [ ] T014 [US2] Register `{ id: SECTION_IDS.transformations, labelKey: 'sections.transformations' }` in `PAGE_SECTIONS` right after `services`, in `src/routes/public/sections.ts`
-- [ ] T015 [US2] Create `useMenuSections()` in `src/routes/public/useMenuSections.ts`. It reads `useTransformations()` and returns `PAGE_SECTIONS` without `transformations` once the query is in error, or has succeeded with no entries. The JSDoc says 005 Offers adds its condition here (research.md §6). Depends on T006, T014; makes T013 pass
-- [ ] T016 [US2] In `src/layouts/public/SiteHeader.tsx` and `src/layouts/public/SiteFooter.tsx`, call `useMenuSections()` unconditionally and use it when no `sections` prop is passed (`sections ?? menuSections`). Leave `ServicesStrip` and `SeeMembershipsButton` on the static `PAGE_SECTIONS`. Run the existing shell tests and give any test that renders the header without a QueryClient one, using the existing test helper if there is one (depends on T015)
+- [X] T013 [P] [US2] Write tests in `src/routes/public/useMenuSections.test.tsx`: the result includes `transformations`, right after `services`, while the query is pending and when it has entries; it excludes `transformations` when the query succeeds with `[]` or fails; other sections are untouched (contracts/transformations.md → `useMenuSections()`)
+- [X] T014 [US2] Register `{ id: SECTION_IDS.transformations, labelKey: 'sections.transformations' }` in `PAGE_SECTIONS` right after `services`, in `src/routes/public/sections.ts`
+- [X] T015 [US2] Create `useMenuSections()` in `src/routes/public/useMenuSections.ts`. It reads `useTransformations()` and returns `PAGE_SECTIONS` without `transformations` once the query is in error, or has succeeded with no entries. The JSDoc says 005 Offers adds its condition here (research.md §6). Depends on T006, T014; makes T013 pass
+- [X] T016 [US2] In `src/layouts/public/SiteHeader.tsx` and `src/layouts/public/SiteFooter.tsx`, call `useMenuSections()` unconditionally and use it when no `sections` prop is passed (`sections ?? menuSections`). Leave `ServicesStrip` and `SeeMembershipsButton` on the static `PAGE_SECTIONS`. Run the existing shell tests and give any test that renders the header without a QueryClient one, using the existing test helper if there is one (depends on T015)
 
 **Checkpoint**: US2 tests pass. The menu shows "Results" in both languages, and emptying the mock hides it.
 
@@ -83,9 +83,9 @@ description: "Tasks for 004 Transformations"
 
 ## Phase 5: Polish & Cross-Cutting
 
-- [ ] T017 Update the `HomePage.tsx` JSDoc and the `sections.ts` comments to mention 004. Check that no component hardcodes copy and that the CSS uses only logical properties (`grep` for `left|right|margin-left|padding-right` in the new files)
-- [ ] T018 Run `npm run lint`, `npm run format:check`, `npm test` and `npm run build`, and fix anything they report
-- [ ] T019 Walk through `quickstart.md` checks 1–7 in a browser (Playwright screenshots at 360, 768 and 1280 px in both languages). Confirm in Arabic that "−8" and "+5" keep their sign next to the number; if not, reword the mock data (research.md §9). Measure contrast with a contrast tool: the `--color-orange-text` eyebrow on `--color-ground` and the Before/After label (`--color-muted`) on `--color-sand` must each be at least 4.5:1 (FR-016). Compare against `specs/004-transformations/design/`
+- [X] T017 Update the `HomePage.tsx` JSDoc and the `sections.ts` comments to mention 004. Check that no component hardcodes copy and that the CSS uses only logical properties (`grep` for `left|right|margin-left|padding-right` in the new files)
+- [X] T018 Run `npm run lint`, `npm run format:check`, `npm test` and `npm run build`, and fix anything they report
+- [X] T019 Walk through `quickstart.md` checks 1–7 in a browser (Playwright screenshots at 360, 768 and 1280 px in both languages). Confirm in Arabic that "−8" and "+5" keep their sign next to the number; if not, reword the mock data (research.md §9). Measure contrast with a contrast tool: the `--color-orange-text` eyebrow on `--color-ground` and the Before/After label (`--color-muted`) on `--color-sand` must each be at least 4.5:1 (FR-016). Compare against `specs/004-transformations/design/`
 
 ---
 

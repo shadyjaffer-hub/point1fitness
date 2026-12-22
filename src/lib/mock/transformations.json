@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sara-m",
+    "name": { "en": "Sara M.", "ar": "سارة م." },
+    "result": { "en": "−8 kg · 12 weeks", "ar": "8 كيلو أقل · 12 أسبوع" }
+  },
+  {
+    "id": "karim-a",
+    "name": { "en": "Karim A.", "ar": "كريم ع." },
+    "result": { "en": "+5 kg muscle · 16 weeks", "ar": "5 كيلو عضل زيادة · 16 أسبوع" }
+  },
+  {
+    "id": "nour-h",
+    "name": { "en": "Nour H.", "ar": "نور هـ." },
+    "result": { "en": "−10% body fat · 10 weeks", "ar": "10% دهون أقل · 10 أسابيع" }
+  }
+]

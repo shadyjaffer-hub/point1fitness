@@ -30,13 +30,13 @@ Unknown keys are rejected (strict object), so a typo such as `befor` fails inste
 
 ```json
 [
-  { "id": "sara-m",  "name": { "en": "Sara M.",  "ar": "سارة م." }, "result": { "en": "−8 kg · 12 weeks",        "ar": "−8 كيلو · 12 أسبوع" } },
-  { "id": "karim-a", "name": { "en": "Karim A.", "ar": "كريم ع." }, "result": { "en": "+5 kg muscle · 16 weeks", "ar": "+5 كيلو عضل · 16 أسبوع" } },
-  { "id": "nour-h",  "name": { "en": "Nour H.",  "ar": "نور هـ." }, "result": { "en": "−10% body fat · 10 weeks", "ar": "−10% دهون · 10 أسابيع" } }
+  { "id": "sara-m",  "name": { "en": "Sara M.",  "ar": "سارة م." }, "result": { "en": "−8 kg · 12 weeks",        "ar": "8 كيلو أقل · 12 أسبوع" } },
+  { "id": "karim-a", "name": { "en": "Karim A.", "ar": "كريم ع." }, "result": { "en": "+5 kg muscle · 16 weeks", "ar": "5 كيلو عضل زيادة · 16 أسبوع" } },
+  { "id": "nour-h",  "name": { "en": "Nour H.",  "ar": "نور هـ." }, "result": { "en": "−10% body fat · 10 weeks", "ar": "10% دهون أقل · 10 أسابيع" } }
 ]
 ```
 
-These are dummy members with no photos (Clarifications Q1, Q2).
+These are dummy members with no photos (Clarifications Q1, Q2). The Arabic results are reworded from the design ("−8 كيلو" → "8 كيلو أقل") so they start with the number: a leading "−"/"+" renders on the wrong side of the digits in RTL ("8−"), checked in the browser on 2026-12-22 (research §9). Arabic results entered later should do the same.
 
 ## Interface text — `src/i18n/{ar,en}/common.json`
 
