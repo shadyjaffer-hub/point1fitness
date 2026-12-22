@@ -1,5 +1,5 @@
 import gym from '../mock/gym.json';
-import { gymInfoSchema, openingHoursSchema } from './gym';
+import { gymInfoSchema, openingHoursSchema, womenOnlySessionSchema } from './gym';
 
 const days = { en: 'Friday', ar: 'الجمعة' };
 
@@ -10,7 +10,10 @@ describe('gymInfoSchema', () => {
       { days: { en: 'Sat – Thu', ar: 'من السبت للخميس' }, opens: '13:00', closes: '23:00' },
       { days, closed: true },
     ]);
-    expect(info.womenOnlyHours).toHaveLength(2);
+    expect(info.womenOnlyHours).toEqual([
+      { weekdays: ['sat', 'sun', 'tue'], starts: '17:00', ends: '20:00' },
+      { weekdays: ['mon', 'wed', 'thu'], starts: '09:00', ends: '13:00' },
+    ]);
   });
 
   it('accepts an empty women-only list', () => {
@@ -34,5 +37,26 @@ describe('openingHoursSchema', () => {
     ['a time that is not HH:MM', { days, opens: '1 PM', closes: '23:00' }],
   ])('rejects %s', (_, entry) => {
     expect(openingHoursSchema.safeParse(entry).success).toBe(false);
+  });
+});
+
+describe('womenOnlySessionSchema', () => {
+  const session = { weekdays: ['sat', 'sun'], starts: '09:00', ends: '13:00' };
+
+  it('accepts a session on one or more weekdays', () => {
+    expect(womenOnlySessionSchema.safeParse(session).success).toBe(true);
+    expect(womenOnlySessionSchema.safeParse({ ...session, weekdays: ['fri'] }).success).toBe(true);
+  });
+
+  it.each([
+    ['no weekdays', { ...session, weekdays: [] }],
+    ['a repeated weekday', { ...session, weekdays: ['sat', 'sun', 'sat'] }],
+    ['an unknown weekday', { ...session, weekdays: ['Saturday'] }],
+    ['the old days text', { days, starts: '09:00', ends: '13:00' }],
+    ['days text next to weekdays', { ...session, days }],
+    ['an end equal to the start', { ...session, ends: '09:00' }],
+    ['an end past midnight', { ...session, starts: '22:00', ends: '01:00' }],
+  ])('rejects %s', (_, entry) => {
+    expect(womenOnlySessionSchema.safeParse(entry).success).toBe(false);
   });
 });

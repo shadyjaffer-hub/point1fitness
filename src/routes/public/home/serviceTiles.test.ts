@@ -7,7 +7,7 @@ const tile = (service: string) => {
   return found;
 };
 
-// Test-only registry: the real Memberships (006) and Women-only (007) sections don't exist yet.
+// A test-only list, so these tests don't depend on what the page registers.
 const withSections: PageSection[] = [
   { id: SECTION_IDS.memberships, labelKey: 'sections.services' },
   { id: SECTION_IDS.womenOnly, labelKey: 'sections.services' },

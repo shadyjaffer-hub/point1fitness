@@ -117,6 +117,36 @@
       "see": "شوف العرض"
     }
   },
+  "womenOnly": {
+    "eyebrow": "مواعيد السيدات",
+    "headline": "الجيم كله\nليكي وبس.",
+    "intro": "{{sessions}} في الأسبوع الاستوديو كله بيبقى للسيدات بس، {{times}}. نفس الأجهزة، كوتشز وفريق كله سيدات، ووقتك انتي.",
+    "sessions_zero": "{{number}} مرة",
+    "sessions_one": "مرة واحدة",
+    "sessions_two": "مرتين",
+    "sessions_few": "{{number}} مرات",
+    "sessions_many": "{{number}} مرة",
+    "sessions_other": "{{number}} مرة",
+    "numbers": {
+      "one": "1",
+      "two": "2",
+      "three": "3",
+      "four": "4",
+      "five": "5",
+      "six": "6",
+      "seven": "7",
+      "eight": "8",
+      "nine": "9",
+      "ten": "10"
+    },
+    "times": {
+      "morning": "الصبح",
+      "afternoon": "بعد الضهر",
+      "evening": "بالليل"
+    },
+    "everyWeek": "كل أسبوع",
+    "ask": "اسألي عن مواعيد السيدات"
+  },
   "header": {
     "sections": "أقسام الصفحة",
     "openMenu": "افتح القائمة",
@@ -137,7 +167,8 @@
   "sections": {
     "services": "الخدمات",
     "transformations": "النتائج",
-    "memberships": "الاشتراكات"
+    "memberships": "الاشتراكات",
+    "womenOnly": "للسيدات"
   },
   "hero": {
     "whatsapp": "كلمنا على واتساب",
@@ -158,6 +189,16 @@
       "noon": "الضهر",
       "afternoon": "العصر",
       "evening": "بالليل"
+    },
+    "dayJoin": " و",
+    "weekday": {
+      "sat": "السبت",
+      "sun": "الحد",
+      "mon": "الاتنين",
+      "tue": "التلات",
+      "wed": "الأربع",
+      "thu": "الخميس",
+      "fri": "الجمعة"
     }
   }
 }

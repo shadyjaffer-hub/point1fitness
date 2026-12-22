@@ -2,10 +2,15 @@ import { act, screen, waitFor, within } from '@testing-library/react';
 import { PAGE_SECTIONS } from '../sections';
 import i18n from '../../../i18n';
 import gym from '../../../lib/mock/gym.json';
+import { fetchGymInfo } from '../../../lib/api/gym';
+import { fetchMemberships } from '../../../lib/api/memberships';
 import { whatsappNumberSchema } from '../../../lib/schemas/gym';
 import { renderWithProviders } from '../../../test/render';
 import type { PageSection } from '../sections';
 import { ServicesStrip } from './ServicesStrip';
+
+vi.mock('../../../lib/api/gym', { spy: true });
+vi.mock('../../../lib/api/memberships', { spy: true });
 
 /** The number as links use it (the mock may hold the local 01… form). */
 const studioNumber = whatsappNumberSchema.parse(gym.whatsapp);
@@ -92,6 +97,62 @@ describe('ServicesStrip', () => {
         'href',
         '#women-only',
       );
+    });
+  });
+
+  // specs/007-women-only-hours FR-009: without the test-only list, tiles follow the real page.
+  describe('Tiles follow the sections on the page (007)', () => {
+    beforeEach(() => {
+      vi.mocked(fetchGymInfo).mockClear();
+    });
+
+    afterEach(() => {
+      vi.mocked(fetchGymInfo).mockReset();
+      vi.mocked(fetchMemberships).mockReset();
+    });
+
+    it('jump to Memberships and Women-only on the shipped data', async () => {
+      renderWithProviders(<ServicesStrip />);
+      await waitFor(() => expect(screen.getAllByRole('link')).toHaveLength(5));
+      expect(screen.getByRole('link', { name: 'Gym membership' })).toHaveAttribute(
+        'href',
+        '#memberships',
+      );
+      expect(screen.getByRole('link', { name: 'Women-only hours' })).toHaveAttribute(
+        'href',
+        '#women-only',
+      );
+    });
+
+    it('opens WhatsApp from the women-only tile when there are no sessions', async () => {
+      vi.mocked(fetchGymInfo).mockResolvedValue({
+        ...gym,
+        whatsapp: studioNumber,
+        womenOnlyHours: [],
+      } as never);
+      renderWithProviders(<ServicesStrip />);
+      await waitFor(() => expect(tileLink('Women-only hours')).toHaveAttribute('target', '_blank'));
+      expect(messageOf(tileLink('Women-only hours'))).toBe(
+        "Hi Point 1! I'm interested in the women-only hours. Can you tell me more?",
+      );
+    });
+
+    it('shows the women-only tile as plain text when gym info fails', async () => {
+      vi.mocked(fetchGymInfo).mockRejectedValue(new Error('offline'));
+      renderWithProviders(<ServicesStrip />);
+      await waitFor(() =>
+        expect(screen.queryByRole('link', { name: /^Women-only hours/ })).toBeNull(),
+      );
+      expect(screen.getByText('Women-only hours')).toBeInTheDocument();
+      // The switch to plain text must not start another request, which would loop.
+      expect(fetchGymInfo).toHaveBeenCalledTimes(1);
+    });
+
+    it('opens WhatsApp from the membership tile when the plans fail to load', async () => {
+      vi.mocked(fetchMemberships).mockRejectedValue(new Error('offline'));
+      renderWithProviders(<ServicesStrip />);
+      await waitFor(() => expect(tileLink('Gym membership')).toHaveAttribute('target', '_blank'));
+      expect(messageOf(tileLink('Gym membership'))).toContain('a gym membership');
     });
   });
 

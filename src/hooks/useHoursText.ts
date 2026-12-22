@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_LANGUAGE, isLanguage } from '../i18n/languages';
 import { describeTime } from '../lib/hours';
-import type { OpeningHoursEntry, WomenOnlySession } from '../lib/schemas/gym';
+import type { OpeningHoursEntry, Weekday, WomenOnlySession } from '../lib/schemas/gym';
 import { localize } from '../lib/schemas/localized';
 
 /**
@@ -32,13 +32,22 @@ export function useHoursText() {
       return t('hours.entry', { days, range: range(item.opens, item.closes) });
     }
 
+    const dayNames = (weekdays: readonly Weekday[]) =>
+      weekdays.map((day) => t(`hours.weekday.${day}`));
+
+    /** Days on their own line, as in the women-only card: "Sat · Sun · Tue". */
+    function dayList(weekdays: readonly Weekday[]): string {
+      return dayNames(weekdays).join(t('hours.separator'));
+    }
+
+    /** Days and times in running text, as in the hero: "Sat, Sun, Tue · 5 PM – 8 PM". */
     function session(item: WomenOnlySession): string {
       return t('hours.entry', {
-        days: localize(item.days, language),
+        days: dayNames(item.weekdays).join(t('hours.dayJoin')),
         range: range(item.starts, item.ends),
       });
     }
 
-    return { time, range, entry, session };
+    return { time, range, entry, session, dayList };
   }, [t, language]);
 }

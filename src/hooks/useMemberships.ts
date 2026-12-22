@@ -1,5 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query';
 import { queryKeys } from '../lib/api/queryKeys';
+import { hasSettled } from './hasSettled';
 
 /**
  * Shared by useMemberships and the public layout's route, which fetches plans with the offers
@@ -21,5 +22,5 @@ export function useMemberships() {
  * (useMenuSections) both use this, so they never disagree (contracts/memberships.md).
  */
 export function isMembershipsAbsent(query: ReturnType<typeof useMemberships>): boolean {
-  return !query.isPending && !query.data?.plans.length;
+  return hasSettled(query) && !query.data?.plans.length;
 }

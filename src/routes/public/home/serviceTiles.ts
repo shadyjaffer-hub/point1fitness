@@ -14,7 +14,7 @@ type SectionId = (typeof SECTION_IDS)[keyof typeof SECTION_IDS];
 
 /**
  * One tile of the services strip (specs/003-services-strip/data-model.md › ServiceTile).
- * A tile with a `section` jumps there once that section is registered, and opens WhatsApp until then.
+ * A tile with a `section` jumps there while that section is on the page, and opens WhatsApp otherwise.
  */
 export interface ServiceTile {
   /** Label: servicesStrip.tiles.<service>. In-sentence name for messages: services.<service>. */

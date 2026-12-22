@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchTransformations } from '../lib/api/transformations';
 import { queryKeys } from '../lib/api/queryKeys';
+import { hasSettled } from './hasSettled';
 
 export function useTransformations() {
   return useQuery({ queryKey: queryKeys.transformations, queryFn: fetchTransformations });
@@ -12,5 +13,5 @@ export function useTransformations() {
  * section and the menu (useMenuSections) both use this, so they never disagree.
  */
 export function isTransformationsAbsent(query: ReturnType<typeof useTransformations>): boolean {
-  return !query.isPending && !query.data?.length;
+  return hasSettled(query) && !query.data?.length;
 }
