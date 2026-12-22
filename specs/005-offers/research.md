@@ -47,7 +47,7 @@
 
 ## 9. Orange on dark (eyebrow)
 
-- **Decision**: The section's eyebrow on `--color-ink` uses `--color-orange` (#F2711F), ≈ 5.8:1 on #1D1D1B: passes AA for small text. `--color-orange-text` (#A84A0E) is for light grounds only and fails on dark. Bonus chip and button: orange fill with ink text (≈ 5.8:1). Terms and "Was" use `--color-muted-on-dark` (#B5ADA2, ≈ 8:1). Add a note to the tokens comment that orange text is allowed on the ink ground.
+- **Decision**: The section's eyebrow on `--color-ink` uses `--color-orange` (#F2711F), ≈ 5.8:1 on #1D1D1B: passes AA for small text. `--color-orange-text` (#A84A0E) is for light grounds only and fails on dark. Bonus chip and button: orange fill with ink text (≈ 5.8:1). Terms and "Was" use `--color-muted-on-dark` (#B5ADA2, ≈ 8:1). This is noted in the header comment of `Offers.module.css` (T017), next to where it is used; `tokens.css` is unchanged.
 
 ## 10. WhatsApp message
 

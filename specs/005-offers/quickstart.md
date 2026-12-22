@@ -12,7 +12,7 @@ The mock "Winter offer" runs 1–31 December 2026. Outside that month nothing sh
 
 ## Check
 
-1. **Bar (US2)**: Arabic home page: an orange bar above the header reads "عرض الشتا وفّر لحد 50% على الاشتراكات · العرض بيخلص بعد N يوم HH:MM:SS شوف العرض", ticking each second. "See the offer" scrolls to the section. English: "Winter offer Save up to 50% on memberships · ends in Nd HH:MM:SS See the offer". At 360 px it wraps, nothing cut.
+1. **Bar (US2)**: Arabic home page: an orange bar above the header reads "عرض الشتا وفّر لحد 50% على الاشتراكات · العرض بيخلص بعد N يوم HH:MM:SS شوف العرض", ticking each second. "See the offer" scrolls to the section with its heading visible below the header (FR-005). English: "Winter offer Save up to 50% on memberships · ends in Nd HH:MM:SS See the offer". At 360 px it wraps, nothing cut.
 2. **Section (US1)**: After Transformations: dark panel, eyebrow "Limited-time offer · Ends 31 December", headline "Winter offer", four countdown boxes, "Claim the offer on WhatsApp", three cards (Was 2,500 → 2,000; Was 6,000 → 3,000 + 1 month free when 2 join; Was 10,000 → 5,000 + 2 months free when 2 join), terms. Desktop: cards in a row, countdown on the reading-end side; phone: stacked, countdown under the headline.
 3. **WhatsApp (FR-011)**: The button opens wa.me with "…claim the Winter offer." in the page's language, in a new tab.
 4. **Countdown off (US3)**: set `showCountdown: false`: no boxes; the bar shows "· ends 31 December".

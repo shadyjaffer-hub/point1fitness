@@ -107,6 +107,8 @@ src/
 │   ├── schemas/offers.ts (+ .test.ts)        # new
 │   ├── api/offers.ts, api/queryKeys.ts       # new fetch + query key
 │   └── mock/offers.json                      # new: winter (live in Dec 2026), Ramadan (scheduled), Orange Friday (ended)
+├── theme/global.css                          # adds .visually-hidden (countdown sentence, FR-014)
+├── test/offers.ts                            # new: makeOffer + dateFromToday test helpers
 └── i18n/{ar,en}/common.json                  # sections.offers, offers.*, whatsapp.message.offer
 ```
 
