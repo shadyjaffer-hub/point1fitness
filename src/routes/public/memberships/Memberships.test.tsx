@@ -298,6 +298,7 @@ describe('Memberships', () => {
       expect(tabs.map((tab) => tab.textContent)).toEqual(['Winter offer', 'Couples offer']);
       expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
       expect(screen.getByRole('tabpanel')).toHaveAccessibleName('Winter offer');
+      expect(screen.getByRole('tabpanel')).toHaveAttribute('tabindex', '0');
       const plansId = screen.getByRole('list', { name: '' }).id;
       expect(tabs[0]?.getAttribute('aria-controls')).toContain(plansId);
     });

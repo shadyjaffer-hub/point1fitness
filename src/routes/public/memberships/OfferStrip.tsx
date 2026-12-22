@@ -43,6 +43,8 @@ export function OfferStrip({ offers, selected, onSelect, baseId, plansId }: Offe
         id={bodyId}
         role={hasTabs ? 'tabpanel' : undefined}
         aria-labelledby={hasTabs ? tabId(selected.id) : undefined}
+        // The panel holds nothing focusable, so it takes focus itself (WAI-ARIA tabs pattern).
+        tabIndex={hasTabs ? 0 : undefined}
         className={styles.stripBody}
       >
         <div className={styles.stripText}>
