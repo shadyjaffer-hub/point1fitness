@@ -45,7 +45,9 @@ export function TransformationCard({
       </div>
       <div className={styles.caption}>
         <strong className={styles.name}>{localize(entry.name, language)}</strong>
-        {/* dir="auto" keeps a leading "−"/"+" next to its number in Arabic (research §9). */}
+        {/* dir="auto": a result typed in the other script lays out in its own direction. It does
+            not fix a leading "−"/"+" in Arabic, so Arabic results start with the number
+            (data-model.md, research §9). */}
         <p className={styles.result} dir="auto">
           {localize(entry.result, language)}
         </p>

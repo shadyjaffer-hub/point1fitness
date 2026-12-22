@@ -24,10 +24,10 @@ export const SECTION_IDS = {
 } as const;
 
 /**
- * Sections on the landing page, in page order. The menus show these through useMenuSections,
- * which leaves out a section with nothing to show (004). Each section feature (003–011) adds its entry
+ * Sections on the landing page, in page order. Each section feature (003–011) adds its entry
  * here, its label under `sections.<id>` in both translation files, and renders itself in
- * HomePage with id={id}. See specs/001-page-shell/contracts/page-sections.md.
+ * HomePage with id={id}. See specs/001-page-shell/contracts/page-sections.md. The menus show
+ * these through useMenuSections, which leaves out a section with nothing to show (004).
  */
 export const PAGE_SECTIONS: readonly PageSection[] = [
   { id: SECTION_IDS.services, labelKey: 'sections.services' }, // 003 services strip
