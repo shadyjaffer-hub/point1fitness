@@ -1,0 +1,30 @@
+# Quickstart: Offers
+
+## Run
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run lint && npm test && npm run build   # build runs the type check
+```
+
+The mock "Winter offer" runs 1–31 December 2026. Outside that month nothing shows: change its dates in `src/lib/mock/offers.json` to include today to check by hand.
+
+## Check
+
+1. **Bar (US2)**: Arabic home page: an orange bar above the header reads "عرض الشتا وفّر لحد 50% على الاشتراكات · العرض بيخلص بعد N يوم HH:MM:SS شوف العرض", ticking each second. "See the offer" scrolls to the section. English: "Winter offer Save up to 50% on memberships · ends in Nd HH:MM:SS See the offer". At 360 px it wraps, nothing cut.
+2. **Section (US1)**: After Transformations: dark panel, eyebrow "Limited-time offer · Ends 31 December", headline "Winter offer", four countdown boxes, "Claim the offer on WhatsApp", three cards (Was 2,500 → 2,000; Was 6,000 → 3,000 + 1 month free when 2 join; Was 10,000 → 5,000 + 2 months free when 2 join), terms. Desktop: cards in a row, countdown on the reading-end side; phone: stacked, countdown under the headline.
+3. **WhatsApp (FR-011)**: The button opens wa.me with "…claim the Winter offer." in the page's language, in a new tab.
+4. **Countdown off (US3)**: set `showCountdown: false`: no boxes; the bar shows "· ends 31 December".
+5. **Prices (FR-010)**: change the 1-month discount to `{ "type": "percent", "percent": 15 }` → 2,125; to `{ "type": "none" }` → 2,500 and no struck price.
+6. **Two offers (US4)**: give "Ramadan offer" dates that include today and end later than Winter: tabs "Winter offer" (selected) and "Ramadan offer"; arrow keys switch (mirrored in Arabic); the bar shows Winter.
+7. **Ending live (FR-003)**: set the winter end date to today and your clock near midnight Cairo time (or trust the fake-timer test): at 00:00 Cairo it disappears without reload.
+8. **None live (FR-002)**: dates in the past: no bar, no section, no "Offers" in the menus.
+9. **A11y (FR-023)**: one `h1` (hero), the offer name is an `h2`; "Was" read before the old price; the countdown isn't announced every second; no Arabic uppercase/letter-spacing.
+
+## Automated tests (Vitest)
+
+- `offers.test.ts` (lib): Cairo window in winter and summer (DST), status at the boundaries, ordering and ties, next boundary, prices (price/percent rounding/none), countdown parts.
+- `offers.test.ts` (schema): mock parses; end before start, bad dates, price ≥ regular, percent out of range, duplicate ids, unknown keys rejected.
+- `OfferBar.test.tsx`, `Offers.test.tsx`, `Countdown.test.tsx`: states table, soonest-first, tabs and keyboard, countdown/end-date switch, disappearance at the end with fake timers, WhatsApp message, both languages.
+- `useMenuSections.test.tsx`: "Offers" shown only with a live offer.
