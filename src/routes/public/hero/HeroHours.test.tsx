@@ -31,6 +31,9 @@ describe('HeroHours', () => {
     expect(await screen.findByText(/^مفتوحين/)).toHaveTextContent(
       'مفتوحين من السبت للخميس · من 1 الضهر لـ 11 بالليل · الجمعة إجازة',
     );
+    expect(screen.getByText(/^مواعيد السيدات:/)).toHaveTextContent(
+      'مواعيد السيدات: السبت والحد والتلات · من 5 العصر لـ 8 بالليل · الاتنين والأربع والخميس · من 9 الصبح لـ 1 الضهر',
+    );
   });
 
   it('hides the women-only line when there are no sessions', async () => {
