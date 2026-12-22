@@ -47,7 +47,8 @@
       "general": "أهلاً Point 1! ممكن أعرف تفاصيل أكتر عن الجيم؟",
       "service": "أهلاً Point 1! عندي اهتمام بـ{{service}}، ممكن تفاصيل أكتر؟",
       "classesSchedule": "أهلاً Point 1! ممكن تبعتولي جدول الكلاسات بتاع الأسبوع ده؟",
-      "offer": "أهلاً Point 1! ممكن أحجز {{offer}}؟"
+      "plan": "أهلاً Point 1! حابب أسأل عن اشتراك {{plan}}.",
+      "planOffer": "أهلاً Point 1! حابب أسأل عن اشتراك {{plan}} في {{offer}}."
     }
   },
   "services": {
@@ -78,10 +79,23 @@
     "before": "قبل",
     "after": "بعد"
   },
-  "offers": {
-    "eyebrow": "عرض لفترة محدودة · لحد {{date}}",
-    "was": "بدل",
+  "memberships": {
+    "eyebrow": "الاشتراكات",
+    "headline": "اختار اشتراكك.",
+    "startingFrom": "ابتداءً من",
     "price": "{{amount}} ج.م",
+    "perMonth": "{{amount}} ج.م / شهر",
+    "bestValue": "أوفر باقة",
+    "ask": "اسأل عن الباقة دي",
+    "askLabel": "اسأل عن الباقة دي: {{plan}}",
+    "includes": "كل اشتراك فيه",
+    "save": "وفّر {{percent}}%",
+    "offer": {
+      "eyebrow": "عرض لفترة محدودة · لحد {{date}}"
+    }
+  },
+  "offers": {
+    "was": "بدل",
     "currency": "ج.م",
     "bonus_zero": "+ {{count}} شهر مجانًا",
     "bonus_one": "+ شهر مجاني",
@@ -90,7 +104,6 @@
     "bonus_many": "+ {{count}} شهر مجانًا",
     "bonus_other": "+ {{count}} شهر مجانًا",
     "bonusGroup": "لو اشتركتوا اتنين",
-    "claim": "احجز العرض على واتساب",
     "tabs": "العروض الحالية",
     "countdown": {
       "days": "يوم",
@@ -125,7 +138,7 @@
   "sections": {
     "services": "الخدمات",
     "transformations": "النتائج",
-    "offers": "العروض"
+    "memberships": "الاشتراكات"
   },
   "hero": {
     "whatsapp": "كلمنا على واتساب",

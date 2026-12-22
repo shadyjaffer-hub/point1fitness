@@ -47,7 +47,8 @@
       "general": "Hi Point 1! I'd like to know more about the studio.",
       "service": "Hi Point 1! I'm interested in {{service}}. Can you tell me more?",
       "classesSchedule": "Hi Point 1! Can you send me this week's class schedule?",
-      "offer": "Hi Point 1! I'd like to claim the {{offer}}."
+      "plan": "Hi Point 1! I'd like to ask about the {{plan}} membership.",
+      "planOffer": "Hi Point 1! I'd like to ask about the {{plan}} membership with the {{offer}}."
     }
   },
   "services": {
@@ -78,15 +79,27 @@
     "before": "Before",
     "after": "After"
   },
-  "offers": {
-    "eyebrow": "Limited-time offer · Ends {{date}}",
-    "was": "Was",
+  "memberships": {
+    "eyebrow": "Memberships",
+    "headline": "Pick your commitment.",
+    "startingFrom": "Starting from",
     "price": "{{amount}} EGP",
+    "perMonth": "{{amount}} EGP / month",
+    "bestValue": "Best value",
+    "ask": "Ask about this plan",
+    "askLabel": "Ask about this plan: {{plan}}",
+    "includes": "Every membership includes",
+    "save": "Save {{percent}}%",
+    "offer": {
+      "eyebrow": "Limited-time offer · ends {{date}}"
+    }
+  },
+  "offers": {
+    "was": "Was",
     "currency": "EGP",
     "bonus_one": "+{{count}} month free",
     "bonus_other": "+{{count}} months free",
     "bonusGroup": "when 2 join",
-    "claim": "Claim the offer on WhatsApp",
     "tabs": "Current offers",
     "countdown": {
       "days": "days",
@@ -121,7 +134,7 @@
   "sections": {
     "services": "Services",
     "transformations": "Results",
-    "offers": "Offers"
+    "memberships": "Memberships"
   },
   "hero": {
     "whatsapp": "Chat with us on WhatsApp",

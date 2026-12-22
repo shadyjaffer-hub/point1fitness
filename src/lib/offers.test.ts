@@ -21,16 +21,7 @@ function offer(id: string, startDate: string, endDate: string): Offer {
     barText: { en: 'x', ar: 'x' },
     showCountdown: false,
     terms: { en: 'x', ar: 'x' },
-    plans: [
-      {
-        id: 'p',
-        name: { en: 'p', ar: 'p' },
-        regularPrice: 100,
-        discount: { type: 'none' },
-        bonusMonths: 0,
-        bonusNeedsGroup: false,
-      },
-    ],
+    plans: [{ planId: 'p', discount: { type: 'none' }, bonusMonths: 0, bonusNeedsGroup: false }],
   };
 }
 

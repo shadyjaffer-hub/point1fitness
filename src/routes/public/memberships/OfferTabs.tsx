@@ -2,8 +2,8 @@ import { useRef, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { LiveOffer } from '../../../lib/offers';
 import { localize } from '../../../lib/schemas/localized';
-import { useOfferFormat } from './useOfferFormat';
-import styles from './Offers.module.css';
+import { useOfferFormat } from '../offers/useOfferFormat';
+import styles from './Memberships.module.css';
 
 interface OfferTabsProps {
   offers: readonly LiveOffer[];
@@ -11,14 +11,16 @@ interface OfferTabsProps {
   onSelect: (id: string) => void;
   /** Builds the ids that tie each tab to the panel. */
   tabId: (offerId: string) => string;
-  panelId: string;
+  /** Ids of what the selected tab changes: the strip body and the plans list (research §5). */
+  controls: string;
 }
 
 /**
- * One tab per live offer, when two or more are live (FR-008a, research §7). WAI-ARIA tabs with
- * automatic activation: arrow keys move and select (mirrored in Arabic), Home/End jump.
+ * One tab per live offer, when two or more are live (006 FR-013; moved from 005's dark panel into
+ * the peach strip). WAI-ARIA tabs with automatic activation: arrow keys move and select (mirrored
+ * in Arabic), Home/End jump.
  */
-export function OfferTabs({ offers, selectedId, onSelect, tabId, panelId }: OfferTabsProps) {
+export function OfferTabs({ offers, selectedId, onSelect, tabId, controls }: OfferTabsProps) {
   const { t, i18n } = useTranslation();
   const format = useOfferFormat();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -59,7 +61,7 @@ export function OfferTabs({ offers, selectedId, onSelect, tabId, panelId }: Offe
             role="tab"
             id={tabId(offer.id)}
             aria-selected={selected}
-            aria-controls={panelId}
+            aria-controls={controls}
             tabIndex={selected ? 0 : -1}
             className={styles.tab}
             onClick={() => onSelect(offer.id)}

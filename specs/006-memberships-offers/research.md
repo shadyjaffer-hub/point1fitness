@@ -55,7 +55,7 @@ The hero and strip still link to `#memberships` while it is absent on error; acc
 
 ## §9 Peach tint
 
-- **Decision**: add `--color-peach: #fde6d6` (strip, bonus chip) and `--color-peach-hairline: #f6cfb5` to `tokens.css`. Orange text `#A84A0E` on `#fde6d6` ≈ 5.6:1, ink ≈ 14:1 (AA).
+- **Decision**: add `--color-peach: #fde6d6` (strip, bonus chip) and `--color-peach-hairline: #f6cfb5` to `tokens.css`. Orange text `#A84A0E` on `#fde6d6` ≈ 4.8:1, ink ≈ 14:1 (AA; measured 2026-12-22).
 - **Rationale**: matches the design's peach; tokens rather than literals.
 
 ## §10 What is removed from 005

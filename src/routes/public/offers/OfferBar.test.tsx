@@ -22,7 +22,10 @@ describe('OfferBar', () => {
     expect(await screen.findByText('Winter offer')).toBeInTheDocument();
     expect(screen.getByText('Save up to 50% on memberships')).toBeInTheDocument();
     expect(screen.getByRole('timer')).toHaveTextContent(/^ends in \d+d \d\d:\d\d:\d\d$/);
-    expect(screen.getByRole('link', { name: 'See the offer' })).toHaveAttribute('href', '#offers');
+    expect(screen.getByRole('link', { name: 'See the offer' })).toHaveAttribute(
+      'href',
+      '#memberships',
+    );
   });
 
   it('shows the exact time left', async () => {

@@ -3,13 +3,16 @@ import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import transformations from '../../lib/mock/transformations.json';
 import { fetchTransformations } from '../../lib/api/transformations';
+import { fetchMemberships } from '../../lib/api/memberships';
 import { fetchOffers } from '../../lib/api/offers';
-import { dateFromToday, makeOffer } from '../../test/offers';
+import { makeMemberships } from '../../test/memberships';
+import { makeOffer } from '../../test/offers';
 import { PAGE_SECTIONS } from './sections';
 import { useMenuSections } from './useMenuSections';
 
 vi.mock('../../lib/api/transformations', { spy: true });
 vi.mock('../../lib/api/offers', { spy: true });
+vi.mock('../../lib/api/memberships', { spy: true });
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -23,6 +26,7 @@ describe('useMenuSections', () => {
     vi.mocked(fetchTransformations).mockReset();
     vi.mocked(fetchOffers).mockReset();
     vi.mocked(fetchOffers).mockResolvedValue([]);
+    vi.mocked(fetchMemberships).mockReset().mockResolvedValue(makeMemberships());
   });
 
   it('lists Results right after Services in the registry', () => {
@@ -65,43 +69,39 @@ describe('useMenuSections', () => {
     const { result } = renderHook(() => useMenuSections(), { wrapper });
     await waitFor(() => expect(ids(result.current)).not.toContain('transformations'));
     expect(ids(result.current)).toEqual(
-      ids(PAGE_SECTIONS).filter((id) => id !== 'transformations' && id !== 'offers'),
+      ids(PAGE_SECTIONS).filter((id) => id !== 'transformations'),
     );
   });
 
-  it('lists Offers right after Results in the registry', () => {
-    expect(ids(PAGE_SECTIONS).slice(1, 3)).toEqual(['transformations', 'offers']);
+  it('lists Memberships right after Results in the registry, and no Offers item', () => {
+    expect(ids(PAGE_SECTIONS).slice(1, 3)).toEqual(['transformations', 'memberships']);
+    expect(ids(PAGE_SECTIONS)).not.toContain('offers');
   });
 
-  it('hides Offers while the offers load', () => {
-    vi.mocked(fetchOffers).mockReturnValue(new Promise(() => {}));
+  it('keeps Memberships while the plans load', () => {
+    vi.mocked(fetchMemberships).mockReturnValue(new Promise(() => {}));
     const { result } = renderHook(() => useMenuSections(), { wrapper });
-    expect(ids(result.current)).not.toContain('offers');
-  });
-
-  it('shows Offers while an offer is live', async () => {
-    vi.mocked(fetchTransformations).mockResolvedValue(transformations as never);
-    vi.mocked(fetchOffers).mockResolvedValue([makeOffer()]);
-    const { result } = renderHook(() => useMenuSections(), { wrapper });
-    await waitFor(() => expect(ids(result.current)).toContain('offers'));
+    expect(ids(result.current)).toContain('memberships');
   });
 
   it.each([
-    ['none exist', []],
-    [
-      'the only offer has ended',
-      [makeOffer({ startDate: dateFromToday(-20), endDate: dateFromToday(-5) })],
-    ],
-    [
-      'the only offer is scheduled',
-      [makeOffer({ startDate: dateFromToday(5), endDate: dateFromToday(20) })],
-    ],
-  ])('hides Offers when %s', async (_label, list) => {
+    ['no offer is live', []],
+    ['an offer is live', [makeOffer()]],
+  ])('shows Memberships and never Offers when %s', async (_label, list) => {
     vi.mocked(fetchTransformations).mockResolvedValue(transformations as never);
     vi.mocked(fetchOffers).mockResolvedValue(list);
     const { result } = renderHook(() => useMenuSections(), { wrapper });
+    await waitFor(() => expect(vi.mocked(fetchMemberships)).toHaveBeenCalled());
     await waitFor(() => expect(ids(result.current)).toContain('transformations'));
-    await waitFor(() => expect(vi.mocked(fetchOffers)).toHaveBeenCalled());
+    expect(ids(result.current)).toContain('memberships');
     expect(ids(result.current)).not.toContain('offers');
+  });
+
+  it('hides Memberships when the plans fail to load, leaving the other sections', async () => {
+    vi.mocked(fetchTransformations).mockResolvedValue(transformations as never);
+    vi.mocked(fetchMemberships).mockRejectedValue(new Error('x'));
+    const { result } = renderHook(() => useMenuSections(), { wrapper });
+    await waitFor(() => expect(ids(result.current)).not.toContain('memberships'));
+    await waitFor(() => expect(ids(result.current)).toContain('transformations'));
   });
 });

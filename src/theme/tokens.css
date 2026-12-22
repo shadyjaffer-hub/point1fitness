@@ -24,6 +24,9 @@
   --color-orange: #f2711f;
   --color-on-orange: var(--color-ink);
   --color-orange-text: #a84a0e;
+  /* Peach tint (006): the offer strip and bonus chips; ink and --color-orange-text pass AA on it. */
+  --color-peach: #fde6d6;
+  --color-peach-hairline: #f6cfb5;
 
   /* Status pills (text on background) */
   --color-status-new: #8a3a06;
