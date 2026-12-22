@@ -30,6 +30,7 @@ Strict objects: an unknown key fails to parse.
 
 ## Derived (not stored) — `src/lib/offers.ts`
 
+- `STUDIO_TIME_ZONE` = `'Africa/Cairo'`; `studioMidnight(date, addDays = 0)` → the UTC instant of 00:00 in that zone on a calendar date, DST-aware (research §1).
 - `offerWindow(offer)` → `{ startsAt, endsAt }` UTC instants (ms): 00:00 Cairo on `startDate`; 00:00 Cairo on the day after `endDate` (exclusive).
 - `offerStatus(offer, now)` → `scheduled` (now < startsAt) · `live` (startsAt ≤ now < endsAt) · `ended`.
 - `liveOffers(offers, now)` → live offers by `endsAt` ascending, ties in data order.

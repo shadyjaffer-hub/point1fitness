@@ -98,7 +98,7 @@ src/
 │       ├── OfferDetails.tsx                           # new: eyebrow, headline, countdown, button, cards, terms
 │       ├── PlanCard.tsx                               # new: one plan's prices and bonus
 │       ├── Countdown.tsx                              # new: bar text and boxes variants, own 1 s tick (tested through OfferBar.test.tsx and Offers.test.tsx)
-│       └── useOfferFormat.ts                          # new: localized date/price/countdown formatting
+│       └── useOfferFormat.ts                          # new: localized amounts and dates; twoDigits for the countdown
 ├── hooks/
 │   ├── useOffers.ts                          # new: query hook + useLiveOffers (clock-aware)
 │   └── useWhatsAppLink.ts (+ test)           # option: message values (offer name)
