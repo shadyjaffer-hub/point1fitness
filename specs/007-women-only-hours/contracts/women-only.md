@@ -9,7 +9,7 @@
 ## WhatsApp button
 
 - One link, through `useWhatsAppLink('womenOnlyHours')`, `target="_blank" rel="noopener noreferrer"`, accessible name = label + `newTab`.
-- Label `womenOnly.ask`. No wording about booking or membership (spec FR-007).
+- Label `womenOnly.ask`, on one line from 360 px wide (research §6). No wording about booking or membership (spec FR-007).
 - A later form replaces this link's target only.
 - `services.womenOnlyHours` and the general service message are unchanged.
 

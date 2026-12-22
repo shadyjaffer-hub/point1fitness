@@ -6,6 +6,8 @@
 
 Add a **Women-only** section (`id="women-only"`) right after Memberships: an orange block with label, headline and intro at the reading start, and a dark card at the reading end listing the weekly sessions, closed by a large white WhatsApp button that asks about the hours with the site's existing women-only message.
 
+Re-planned after `/speckit-clarify`: women can simply show up, with or without a membership, so the button asks rather than books, and the intro says the coaches and staff are women.
+
 Everything comes from the existing gym-info query, so there is no new data record. One field changes shape: a session's free-text `days` becomes a list of `weekdays`. That lets the intro count the sessions and name the times of day, and lets the card and the hero write the same days in their own style. The hero's wording stays identical. Registering the section switches the services tile to a jump link and adds the menu item; both follow whether the section is really on the page.
 
 ## Technical Context
@@ -32,7 +34,7 @@ Everything comes from the existing gym-info query, so there is no new data recor
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Read fresh from `CLAUDE.md` on 2026-12-22, one row per bullet.
+Read fresh from `CLAUDE.md` on 2026-12-22, again after `/speckit-clarify`, one row per bullet.
 
 **Principle I — Non-negotiable technical rules**
 
@@ -102,7 +104,8 @@ specs/002-hero/contracts/hours.md          # session shape and functions
 
 - **Hero regression**: the hero reads the changed data. Its existing tests assert the exact line in English; an Arabic assertion for the women-only line is added before the change (FR-011).
 - **Services tile**: `ServicesStrip` reads the static registry today, so its tile would point at a missing section when the hours are empty. It switches to `useMenuSections()`. The "Gym membership" tile gains the same protection (FR-009).
-- **Long intro in Arabic plurals**: Arabic has six plural forms; each is written out and tested at 1, 2, 3 and 11.
+- **Long intro in Arabic plurals**: Arabic has six plural forms; each is written out and tested at 1, 2, 3, 6 and 11.
+- **Button label on small phones**: at 16 px the English label needs a 390 px wide phone to fit on one line; 360 and 375 px are common. Narrower than 390 px it drops to 15 px with tighter padding, and wraps in the middle at 320 px (research §6).
 - **Staff claim**: "women coaches and staff" is confirmed by the user and lives in the translation files; it must be changed there if staffing changes.
 
 ## Complexity Tracking

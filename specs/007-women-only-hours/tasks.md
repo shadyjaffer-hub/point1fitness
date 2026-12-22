@@ -64,7 +64,7 @@ description: "Task list for 007 Women-only hours"
 **Independent Test**: The button opens WhatsApp in a new tab with the women-only message in the page's language
 
 - [ ] T013 [P] [US2] Add `womenOnly.ask` to both `src/i18n/*/common.json` with the exact copy in spec FR-005; no new WhatsApp message: `services.womenOnlyHours` is reused unchanged (FR-007)
-- [ ] T014 [US2] Add the button to `src/routes/public/women-only/WomenOnly.tsx` and `WomenOnly.module.css`: white, ink text, WhatsApp icon, full card width, 60 px, visible hover and focus, new-tab accessible name (FR-005, FR-006; contracts/women-only.md → WhatsApp button)
+- [ ] T014 [US2] Add the button to `src/routes/public/women-only/WomenOnly.tsx` and `WomenOnly.module.css`: white, ink text, WhatsApp icon, full card width, at least 60 px, label on one line from 360 px (research §6), visible hover and focus, new-tab accessible name (FR-005, FR-006; contracts/women-only.md → WhatsApp button)
 - [ ] T015 [US2] Tests in `src/routes/public/women-only/WomenOnly.test.tsx`: number, exact message in both languages, `target`, `rel`, accessible name
 
 ---
@@ -77,7 +77,7 @@ description: "Task list for 007 Women-only hours"
 
 - [ ] T016 [US3] Add `sections.womenOnly` ("Women-only" / "للسيدات") to both `src/i18n/*/common.json` and register `women-only` after `memberships` in `src/routes/public/sections.ts` (FR-008)
 - [ ] T017 [US3] Hide it in `src/routes/public/useMenuSections.ts` when `isWomenOnlyAbsent`; tests in `src/routes/public/useMenuSections.test.tsx` for order, loading, sessions, empty and failed (FR-008)
-- [ ] T018 [US3] Make `src/routes/public/home/ServicesStrip.tsx` default to `useMenuSections()` instead of `PAGE_SECTIONS`; tests in `src/routes/public/home/ServicesStrip.test.tsx` without the `sections` prop: tile jumps with sessions, opens WhatsApp with the existing message when there are none, is plain text when gym info fails; the "Gym membership" tile opens WhatsApp when the plans fail to load (FR-007, FR-009); refresh the outdated comment in `src/routes/public/home/serviceTiles.test.ts` and the props note in `specs/003-services-strip/contracts/services-strip.md`
+- [ ] T018 [US3] Make `src/routes/public/home/ServicesStrip.tsx` default to `useMenuSections()` instead of `PAGE_SECTIONS`; tests in `src/routes/public/home/ServicesStrip.test.tsx` without the `sections` prop: tile jumps with sessions, opens WhatsApp with the existing message when there are none, is plain text when gym info fails; the "Gym membership" tile opens WhatsApp when the plans fail to load (FR-007, FR-009); refresh the outdated comments in `src/routes/public/home/serviceTiles.test.ts`, `src/routes/public/sections.ts` and `src/routes/public/useMenuSections.ts` and the props note in `specs/003-services-strip/contracts/services-strip.md`
 
 ---
 
@@ -85,7 +85,7 @@ description: "Task list for 007 Women-only hours"
 
 - [ ] T019 [P] Add the weekdays decision (2026-12-22) to the Key Architectural Decisions Log in `docs/architecture.md`
 - [ ] T020 Run `npm test`, `npm run lint`, `npm run format:check` and `npm run build`; fix everything; compare the home-page chunk sizes with T001 (SC-005)
-- [ ] T021 Run quickstart.md checks 2–9 in a browser at 320, 390, 768, 1024 and 1280 px in both languages and compare with `specs/007-women-only-hours/design/`, including contrast, heading order, focus and target sizes (FR-013, FR-014, SC-001–SC-004)
+- [ ] T021 Run quickstart.md checks 2–9 in a browser at 320, 360, 390, 768, 1024 and 1280 px in both languages and compare with `specs/007-women-only-hours/design/`, including contrast, heading order, focus and target sizes (FR-013, FR-014, SC-001–SC-004)
 - [ ] T022 Set 007 to `In review` in `docs/features.md` and go through `docs/code-review-checklist.md` against the spec (FR-015: nothing outside scope)
 
 ---

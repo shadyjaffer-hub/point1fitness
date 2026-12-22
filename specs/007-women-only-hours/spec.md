@@ -35,7 +35,7 @@ A woman scrolling the landing page reaches an orange block right after Membershi
 
 1. **Given** the shipped data, **When** the section renders in English, **Then** the card shows "Every week", "Sat · Sun · Tue" with "5 PM – 8 PM", and "Mon · Wed · Thu" with "9 AM – 1 PM", in that order.
 2. **Given** the shipped data, **When** it renders in Arabic, **Then** it is laid out right to left and shows "السبت · الحد · التلات" with "من 5 العصر لـ 8 بالليل", and "الاتنين · الأربع · الخميس" with "من 9 الصبح لـ 1 الضهر".
-3. **Given** the shipped data, **Then** the intro says "Six sessions a week" / "6 مرات في الأسبوع" names mornings and evenings, and says the coaches and staff are women.
+3. **Given** the shipped data, **Then** the intro says "Six sessions a week" / "6 مرات في الأسبوع", names mornings and evenings, and says the coaches and staff are women.
 4. **Given** a session's days or times change, or a session is added or removed, **When** the page reloads, **Then** the card, the number of sessions and the times of day named in the intro all follow, in both languages, with no code change.
 
 ---
