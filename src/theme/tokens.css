@@ -45,6 +45,18 @@
 
   /* Accessibility */
   --touch-target: 44px;
+
+  /*
+   * Space above and below each landing-page section (after the hero). Two neighbours add up to
+   * twice this: about 64 px between sections on phones, 96 px from 900 px wide.
+   */
+  --section-space: 2rem;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --section-space: 3rem;
+  }
 }
 
 /*
