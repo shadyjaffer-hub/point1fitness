@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useTransformations } from '../../../hooks/useTransformations';
+import { isTransformationsAbsent, useTransformations } from '../../../hooks/useTransformations';
 import { DEFAULT_LANGUAGE, isLanguage } from '../../../i18n/languages';
 import { SECTION_IDS } from '../sections';
 import { TransformationCard } from './TransformationCard';
@@ -16,9 +16,10 @@ export function Transformations() {
   const { t, i18n } = useTranslation();
   const language = isLanguage(i18n.resolvedLanguage) ? i18n.resolvedLanguage : DEFAULT_LANGUAGE;
   const headingId = useId();
-  const { data: entries, isPending } = useTransformations();
+  const query = useTransformations();
+  const { data: entries, isPending } = query;
 
-  if (!isPending && (!entries || entries.length === 0)) return null;
+  if (isTransformationsAbsent(query)) return null;
 
   return (
     <section

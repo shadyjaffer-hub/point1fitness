@@ -47,6 +47,6 @@ No `NEEDS CLARIFICATION` remained after `/speckit-clarify`. These are the design
 
 ## 9. Arabic copy
 
-From the AR design: eyebrow "النتائج", headline "ناس التزمت وفرقت.", labels "قبل" / "بعد", menu "النتائج". Mock entries: "سارة م." "−8 كيلو · 12 أسبوع", "كريم ع." "+5 كيلو عضل · 16 أسبوع", "نور هـ." "−10% دهون · 10 أسابيع".
+From the AR design: eyebrow "النتائج", headline "ناس التزمت وفرقت.", labels "قبل" / "بعد", menu "النتائج". Mock entries: "سارة م." "8 كيلو أقل · 12 أسبوع", "كريم ع." "5 كيلو عضل زيادة · 16 أسبوع", "نور هـ." "10% دهون أقل · 10 أسابيع".
 
-Result strings start with "−" or "+". In RTL text a leading sign can end up on the wrong side, so the result `<p>` gets `dir="auto"`, and the mock strings are checked visually in the Arabic page (quickstart). If a sign still renders on the wrong side, the fix goes in the data (e.g. "8 كيلو أقل"), not in code.
+The design's Arabic results start with "−" or "+" ("−8 كيلو"). Checked in the browser on 2026-12-22: in RTL the leading sign renders on the far side of the digits ("8−"), even with `dir="auto"` on the result. So the fix is in the data: Arabic results start with the number (data-model.md). `dir="auto"` stays, so a result typed in the other script lays out in its own direction.

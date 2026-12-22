@@ -27,7 +27,7 @@
 .title {
   max-inline-size: 18ch;
   margin-block: 0.5rem 1.75rem;
-  font-size: clamp(2.25rem, 5vw + 1rem, 3.75rem); /* family, weight, case, tracking: global h2 */
+  font-size: clamp(2.5rem, 6vw + 1rem, 3.75rem); /* family, weight, case, tracking: global h2 */
   line-height: var(--display-leading);
   overflow-wrap: break-word;
 }

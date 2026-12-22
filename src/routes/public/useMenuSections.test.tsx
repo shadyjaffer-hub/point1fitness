@@ -37,6 +37,21 @@ describe('useMenuSections', () => {
     await waitFor(() => expect(ids(result.current)).toContain('transformations'));
   });
 
+  it('keeps Results when a refetch fails but earlier data is still shown', async () => {
+    vi.mocked(fetchTransformations)
+      .mockResolvedValueOnce(transformations as never)
+      .mockRejectedValue(new Error('offline'));
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const keepClient = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+    );
+    const { result } = renderHook(() => useMenuSections(), { wrapper: keepClient });
+    await waitFor(() => expect(client.getQueryState(['transformations'])?.status).toBe('success'));
+    await client.refetchQueries({ queryKey: ['transformations'] });
+    await waitFor(() => expect(client.getQueryState(['transformations'])?.status).toBe('error'));
+    expect(ids(result.current)).toContain('transformations');
+  });
+
   it.each([
     ['there are none', () => vi.mocked(fetchTransformations).mockResolvedValue([])],
     ['they fail to load', () => vi.mocked(fetchTransformations).mockRejectedValue(new Error('x'))],
