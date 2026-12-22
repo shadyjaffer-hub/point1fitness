@@ -41,7 +41,7 @@
 
 @media (min-width: 900px) {
   .footer {
-    padding-inline: 2rem;
+    padding-inline: max(2rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 }
 

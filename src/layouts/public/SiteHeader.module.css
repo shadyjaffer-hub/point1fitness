@@ -32,7 +32,7 @@
 
 @media (min-width: 900px) {
   .header {
-    padding-inline: 2rem;
+    padding-inline: max(2rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 
   .menu {
@@ -57,7 +57,7 @@
     inset-block-start: 100%;
     inset-inline: 0;
     padding-block: 0.5rem 1rem;
-    padding-inline: 1rem;
+    padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
     border-block-start: 1px solid var(--color-dark-hairline);
     background: var(--color-ink);
   }
