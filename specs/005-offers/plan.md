@@ -2,6 +2,8 @@
 
 **Branch**: `feature/005-offers` | **Date**: 2026-12-22 | **Spec**: [spec.md](./spec.md)
 
+**Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
+
 ## Summary
 
 Add the landing page's offers: a slim orange **offer bar** above the header on the home page, and a dark **Offers section** right after Transformations (where Memberships, 006, will follow). Both show only while an offer is live, worked out from each offer's start and end dates in Cairo time. When several offers are live the bar shows the soonest-ending one and the section's panel gets a tab per offer (soonest end first). Each offer can show a live countdown (bar: "ends in 16d 01:45:04"; section: four boxes); with it off the bar shows the end date. Each plan card shows the regular price struck through, the offer price (new price, % off, or none) and any bonus months, with "when 2 join" when the bonus needs a group. One WhatsApp button per offer opens a chat with a message naming that offer.
@@ -32,24 +34,35 @@ Offers follow the content-as-data pattern of 002 and 004 (Zod schema, mock JSON,
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Read fresh from `CLAUDE.md`: "Non-negotiable technical rules" and "Branching & code review".
+Read fresh from `CLAUDE.md` on 2026-12-22, one row per bullet: "Non-negotiable technical rules" (Principle I) and "Branching & code review" (Principle II).
 
-| Rule | Status | Notes |
-|---|---|---|
-| Day-unlock computed server-side | N/A | No challenge content. The offer live check is a display rule for public marketing content, not an access gate (FR-004); the later Supabase query will also filter by date (data-model.md) |
-| Timestamps `timestamptz` UTC | Pass (justified) | Offer start/end are **calendar dates** in the studio's time zone, not instants (spec Assumptions). They become `date` columns plus the studio's IANA zone, and are turned into UTC instants in one function (`offerWindow`). No timestamps are stored |
-| RLS on every table | N/A | No tables (mock data). The later `offers` table needs RLS: public read of live offers only, admin write (data-model.md) |
-| Schema changes via migrations | N/A | No database changes; Zod schema only |
-| Soft deletes | N/A now | Noted for the later table: `deleted_at`, so a removed offer can be recovered |
-| Shared Zod schemas in `lib/`, server-side enforcement | Pass | `src/lib/schemas/offers.ts`. Server-side enforcement comes with Supabase |
-| Server state via TanStack Query | Pass | `useOffers`; `useLiveOffers` derives from it with a timer (local UI state); no `useEffect` fetching; no state library |
-| YouTube lazy-loaded | N/A | No video |
-| Tests for unlock/streak/achievements/RLS | N/A | None touched. Tests are still added for the date maths, prices, schema, bar, section, tabs and menu |
-| Never log secrets/personal data | Pass | Nothing logged |
-| Own branch; checklist review before merge | Pass | `feature/005-offers`; `docs/code-review-checklist.md` at review |
-| Feature scope only | Pass | No admin builder, no Memberships section. Small changes outside the feature: `useWhatsAppLink` gains message values (needed by FR-011), `useMenuSections` gains the offers condition (planned in 004), `PublicLayout` renders the bar |
+**Principle I — Non-negotiable technical rules**
 
-**Result**: Pass, no violations. Re-checked after Phase 1 design: unchanged.
+| # | Rule | Status | Notes |
+|---|---|---|---|
+| I.1 | Day-unlock computed server-side | N/A | No challenge content. The offer live check is a display rule for public marketing content, not an access gate (FR-004) |
+| I.2 | All timestamps `timestamptz` in UTC | Exception approved by the user (2026-12-22) | Offer start/end are studio-local **calendar dates** (spec Assumptions), not instants, so a `date` type rather than `timestamptz`. Turned into UTC instants in one function (`offerWindow`). Approved by the user; logged in `docs/architecture.md` (decisions log, 2026-12-22) and Complexity Tracking |
+| I.3 | RLS on every table | N/A | No tables (mock data). The later `offers` table needs RLS: public read of live, non-deleted offers; admin write (data-model.md) |
+| I.4 | Schema changes only via migration files | N/A | No database changes; Zod schema only |
+| I.5 | Soft deletes (`deleted_at`) | N/A now | No table. Noted for the later table (data-model.md) |
+| I.6 | Shared Zod schemas in `lib/`, enforced server-side | Pass | `src/lib/schemas/offers.ts`. Server-side enforcement comes with Supabase |
+| I.7 | Server state via TanStack Query; local UI state `useState`; no global state library | Pass | `useOffers` (TanStack Query). `useLiveOffers` and `Countdown` keep the current time in `useState` with a timer; no fetching in `useEffect`; no state library |
+| I.8 | YouTube embeds lazy-loaded | N/A | No video |
+| I.9 | Tests for day-unlock, streaks, achievements, RLS | N/A | None touched. Tests are still added for date maths, prices, schema, bar, section, tabs, countdown, menu |
+| I.10 | Never log secrets, tokens or personal data | Pass | Nothing logged |
+
+**Principle II — Branching & code review**
+
+| # | Rule | Status | Notes |
+|---|---|---|---|
+| II.1 | Own branch, never commit to `main` | Pass | `feature/005-offers` |
+| II.2 | Full `docs/code-review-checklist.md` before merge | Pending (gate at merge) | Run at the review step, before the PR merges |
+| II.3 | Prefer review from a fresh session | Pending | Recommended to the user at the review step |
+| II.4 | Schema changes via tracked migration files | N/A | No schema changes |
+
+**Scope**: No admin builder, no Memberships section. Small changes outside the feature, each needed by this spec: `useWhatsAppLink` gains message values (FR-011), `useMenuSections` gains the offers condition (FR-002), `PublicLayout` renders the bar (FR-005), `global.css` gains a visually-hidden class (FR-014).
+
+**Result**: No unjustified violations. I.2 was raised with the user and approved as an exception (Governance: "Constitution Check"). Re-checked after Phase 1 design: unchanged.
 
 ## Project Structure
 
@@ -110,4 +123,6 @@ src/
 
 ## Complexity Tracking
 
-No violations.
+| Violation | Why Needed | Simpler Alternative Rejected Because |
+|-----------|------------|-------------------------------------|
+| I.2: offer start/end stored as calendar dates (`date`), not `timestamptz` | The coach picks days ("1–31 December"), and the spec defines an offer as running from 00:00 on its first day to the end of its last day, Cairo time (FR-001). A date plus the studio's IANA zone records exactly that, with daylight saving handled in one function | Storing `timestamptz` instants: the admin builder would have to turn each day into an instant on save, and an offer saved in winter for a summer date would carry the wrong offset if Egypt's DST rules change. **User approved the exception on 2026-12-22** |
