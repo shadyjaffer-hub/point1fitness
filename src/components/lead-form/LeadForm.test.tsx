@@ -71,6 +71,12 @@ describe('LeadForm', () => {
       ]);
     });
 
+    it.each(['en', 'ar'] as const)('keeps the phone field left to right (%s)', async (language) => {
+      await i18n.changeLanguage(language);
+      renderWithProviders(form);
+      expect(phoneField(language)).toHaveAttribute('dir', 'ltr');
+    });
+
     it('shows that it is sending and ignores further submits', async () => {
       const held = heldSubmit();
       renderWithProviders(form);

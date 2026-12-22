@@ -37,6 +37,20 @@ describe('useSubmitLead', () => {
     expect(vi.mocked(submitLead).mock.calls).toEqual([[lead]]);
   });
 
+  it('remembers a sent number for as long as the page is open', async () => {
+    vi.useFakeTimers();
+    try {
+      const send = setup();
+      await send(lead);
+      await send({ ...lead, phone: '01112345678' }); // the first is no longer the current one
+      await act(() => vi.advanceTimersByTimeAsync(24 * 60 * 60 * 1000));
+      await send(lead);
+      expect(submitLead).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('hands over another number', async () => {
     const send = setup();
     await send(lead);

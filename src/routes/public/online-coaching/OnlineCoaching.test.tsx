@@ -116,25 +116,32 @@ describe('OnlineCoaching', () => {
       { name: 'Your name', phone: 'Phone number' },
       'Request a call',
       /on \u2066010 1234 5678\u2069\.$/,
+      "I'm interested in online coaching.",
     ],
     [
       'ar',
       { name: 'اسمك', phone: 'رقم الموبايل' },
       'عايز حد يكلمني',
       /على \u2066010 1234 5678\u2069\.$/,
+      'عندي اهتمام بـالأونلاين كوتشينج،',
     ],
-  ] as const)('hands over an online coaching lead (%s)', async (language, labels, submit, sent) => {
-    await i18n.changeLanguage(language);
-    renderWithProviders(<OnlineCoaching />);
-    const form = await screen.findByRole('form');
-    await userEvent.type(within(form).getByLabelText(labels.name), 'Ahmed');
-    await userEvent.type(within(form).getByLabelText(labels.phone), '+20 10 1234 5678');
-    await userEvent.click(within(form).getByRole('button', { name: submit }));
-    expect(await screen.findByText(sent)).toBeInTheDocument();
-    expect(vi.mocked(submitLead).mock.calls).toEqual([
-      [{ name: 'Ahmed', phone: '01012345678', interest: 'online-coaching', locale: language }],
-    ]);
-  });
+  ] as const)(
+    'hands over an online coaching lead (%s)',
+    async (language, labels, submit, sent, message) => {
+      await i18n.changeLanguage(language);
+      renderWithProviders(<OnlineCoaching />);
+      const form = await screen.findByRole('form');
+      await userEvent.type(within(form).getByLabelText(labels.name), 'Ahmed');
+      await userEvent.type(within(form).getByLabelText(labels.phone), '+20 10 1234 5678');
+      await userEvent.click(within(form).getByRole('button', { name: submit }));
+      expect(await screen.findByText(sent)).toBeInTheDocument();
+      const whatsApp = await screen.findByRole('link');
+      expect(new URL(whatsApp.getAttribute('href')!).searchParams.get('text')).toContain(message);
+      expect(vi.mocked(submitLead).mock.calls).toEqual([
+        [{ name: 'Ahmed', phone: '01012345678', interest: 'online-coaching', locale: language }],
+      ]);
+    },
+  );
 
   it('holds its place while loading', () => {
     vi.mocked(fetchOnlineCoaching).mockReturnValue(new Promise(() => {}));
