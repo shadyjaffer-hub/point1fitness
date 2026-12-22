@@ -4,7 +4,8 @@ import { LanguageSwitch } from '../../components/LanguageSwitch';
 import { Logo } from '../../components/Logo';
 import { WhatsAppButton } from '../../components/WhatsAppButton';
 import { CloseIcon, MenuIcon } from '../../components/icons';
-import { PAGE_SECTIONS, type PageSection } from '../../routes/public/sections';
+import type { PageSection } from '../../routes/public/sections';
+import { useMenuSections } from '../../routes/public/useMenuSections';
 import { SectionMenu } from './SectionMenu';
 import styles from './SiteHeader.module.css';
 
@@ -12,7 +13,10 @@ import styles from './SiteHeader.module.css';
  * Public site header: logo, section menu, language switch, WhatsApp button.
  * Below 900 px the menu folds behind a button (FR-007a); with no sections there's no button.
  */
-export function SiteHeader({ sections = PAGE_SECTIONS }: { sections?: readonly PageSection[] }) {
+export function SiteHeader({ sections: sectionsProp }: { sections?: readonly PageSection[] }) {
+  // The page's registry minus sections with nothing to show (004); tests pass their own.
+  const menuSections = useMenuSections();
+  const sections = sectionsProp ?? menuSections;
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);

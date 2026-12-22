@@ -2,4 +2,5 @@
 export const queryKeys = {
   gymInfo: ['gym-info'] as const,
   heroContent: ['hero-content'] as const,
+  transformations: ['transformations'] as const,
 };

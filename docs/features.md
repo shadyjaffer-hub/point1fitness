@@ -10,7 +10,7 @@ Statuses: `Next` → `In spec` → `In design` → `In build` → `In review` �
 | 001 | Page shell: header, language switch, footer, floating WhatsApp button, shared WhatsApp links | Done | `specs/001-page-shell/` | Designed in `/design/landing-v2/` |
 | 002 | Hero | Done | `specs/002-hero/` | Designed in `/design/landing-v2/` |
 | 003 | Services strip | Done | `specs/003-services-strip/` | Built in parallel with 002 (approved exception) |
-| 004 | Transformations | Planned |  |  |
+| 004 | Transformations | In review | `specs/004-transformations/` | Designed in `/design/landing-v2/` |
 | 005 | Offers (offer bar, section, countdown) | Planned |  |  |
 | 006 | Memberships | Planned |  |  |
 | 007 | Women-only hours | Planned |  |  |

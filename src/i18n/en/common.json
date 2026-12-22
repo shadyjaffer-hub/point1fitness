@@ -71,6 +71,12 @@
       "womenOnlyHours": "Women-only hours"
     }
   },
+  "transformations": {
+    "eyebrow": "Transformations",
+    "headline": "Members who showed up.",
+    "before": "Before",
+    "after": "After"
+  },
   "header": {
     "sections": "Page sections",
     "openMenu": "Open menu",
@@ -89,7 +95,8 @@
   },
   "newTab": "(opens in a new tab)",
   "sections": {
-    "services": "Services"
+    "services": "Services",
+    "transformations": "Results"
   },
   "hero": {
     "whatsapp": "Chat with us on WhatsApp",

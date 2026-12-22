@@ -71,6 +71,12 @@
       "womenOnlyHours": "مواعيد السيدات"
     }
   },
+  "transformations": {
+    "eyebrow": "النتائج",
+    "headline": "ناس التزمت وفرقت.",
+    "before": "قبل",
+    "after": "بعد"
+  },
   "header": {
     "sections": "أقسام الصفحة",
     "openMenu": "افتح القائمة",
@@ -89,7 +95,8 @@
   },
   "newTab": "(بيفتح في تاب جديدة)",
   "sections": {
-    "services": "الخدمات"
+    "services": "الخدمات",
+    "transformations": "النتائج"
   },
   "hero": {
     "whatsapp": "كلمنا على واتساب",

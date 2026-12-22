@@ -3,12 +3,16 @@ import { useTranslation } from 'react-i18next';
 import { Logo } from '../../components/Logo';
 import { SocialLinks } from '../../components/SocialLinks';
 import { useGymInfo } from '../../hooks/useGymInfo';
-import { PAGE_SECTIONS, type PageSection } from '../../routes/public/sections';
+import type { PageSection } from '../../routes/public/sections';
+import { useMenuSections } from '../../routes/public/useMenuSections';
 import { SectionMenu } from './SectionMenu';
 import styles from './SiteFooter.module.css';
 
 /** Public site footer: logo, section links, member log in, social links, copyright (FR-009). */
-export function SiteFooter({ sections = PAGE_SECTIONS }: { sections?: readonly PageSection[] }) {
+export function SiteFooter({ sections: sectionsProp }: { sections?: readonly PageSection[] }) {
+  // The page's registry minus sections with nothing to show (004); tests pass their own.
+  const menuSections = useMenuSections();
+  const sections = sectionsProp ?? menuSections;
   const { t } = useTranslation();
   const { data } = useGymInfo();
 
