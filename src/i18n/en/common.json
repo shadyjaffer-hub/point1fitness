@@ -179,6 +179,10 @@
     "everyWeek": "Every week",
     "ask": "Ask about women-only hours"
   },
+  "coaches": {
+    "eyebrow": "Coaches",
+    "headline": "Meet the team."
+  },
   "header": {
     "sections": "Page sections",
     "openMenu": "Open menu",
@@ -201,7 +205,8 @@
     "transformations": "Results",
     "onlineCoaching": "Online coaching",
     "memberships": "Memberships",
-    "womenOnly": "Women-only"
+    "womenOnly": "Women-only",
+    "coaches": "Coaches"
   },
   "hero": {
     "whatsapp": "Chat with us on WhatsApp",

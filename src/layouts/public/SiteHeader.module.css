@@ -39,10 +39,10 @@
 }
 
 /*
- * The menu is a row from 960 px. Five items in English need about 510 px beside the logo and
- * buttons; at 900 px they wrapped (012). A feature that adds an item checks it still fits at 960.
+ * The menu is a row from 1024 px. Six items in English need about 592 px beside the logo and
+ * buttons; at 960 px they wrapped (008). A feature that adds an item checks it still fits at 1024.
  */
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .menu {
     margin-inline-start: auto;
   }
@@ -53,7 +53,7 @@
 }
 
 /* Phones and tablets: the menu folds behind the button and opens as a panel. */
-@media (max-width: 959px) {
+@media (max-width: 1023px) {
   .menuButton {
     display: inline-flex;
   }

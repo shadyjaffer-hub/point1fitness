@@ -6,7 +6,7 @@
 
 **Created**: 2026-12-23
 
-**Status**: Clarified
+**Status**: Implemented
 
 **Input**: User description: "008 Coaches: "Meet the team" section with each coach's photo, name and role, in English and Arabic, as designed in design/landing-v2"
 

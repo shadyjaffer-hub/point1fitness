@@ -1,0 +1,22 @@
+[
+  {
+    "id": "youssef-adel",
+    "name": { "en": "Youssef Adel", "ar": "يوسف عادل" },
+    "role": { "en": "Head coach · personal training", "ar": "هيد كوتش · تدريب شخصي" }
+  },
+  {
+    "id": "menna-hassan",
+    "name": { "en": "Menna Hassan", "ar": "منة حسن" },
+    "role": { "en": "Nutrition coach", "ar": "كوتش تغذية" }
+  },
+  {
+    "id": "omar-said",
+    "name": { "en": "Omar Said", "ar": "عمر سعيد" },
+    "role": { "en": "Classes coach", "ar": "كوتش كلاسات" }
+  },
+  {
+    "id": "nada-tarek",
+    "name": { "en": "Nada Tarek", "ar": "ندى طارق" },
+    "role": { "en": "Women-only hours coach", "ar": "كوتش مواعيد السيدات" }
+  }
+]
