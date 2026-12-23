@@ -6,7 +6,7 @@
 
 **Created**: 2026-12-23
 
-**Status**: Draft
+**Status**: Clarified
 
 **Input**: User description: "008 Coaches: "Meet the team" section with each coach's photo, name and role, in English and Arabic, as designed in design/landing-v2"
 
@@ -15,6 +15,7 @@
 ### Session 2026-12-23
 
 - Q: Are the four coaches in the design the studio's real team? → A: No. They ship as sample content for now; the real team replaces them later as a data change.
+- Q: What do visitors see when a coach has no photo yet? → A: A plain warm-grey frame with no text, like the empty frames in Transformations (004).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -83,7 +84,7 @@ A visitor who wants to know who works at the studio taps "Coaches" / "الكوت
 **Photos**
 
 - **FR-005**: Every frame MUST have the same portrait shape, with or without a photo, so adding a photo later changes no layout.
-- **FR-006**: A coach without a photo MUST get a plain frame in the design's placeholder colour with no text in it. No stock photo, illustration or generated image of a person may stand in for a coach.
+- **FR-006**: A coach without a photo MUST get a plain warm-grey frame (the design's placeholder colour, as in 004) with no text or initials in it. No stock photo, illustration or generated image of a person may stand in for a coach.
 - **FR-007**: Each photo MUST have alternative text in both languages identifying the coach. An empty frame MUST be ignored by screen readers.
 - **FR-008**: Photos MUST NOT delay the content above them, and their space MUST be reserved before they load.
 
