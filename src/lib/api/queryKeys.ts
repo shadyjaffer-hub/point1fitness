@@ -6,4 +6,5 @@ export const queryKeys = {
   onlineCoaching: ['online-coaching'] as const,
   offers: ['offers'] as const,
   memberships: ['memberships'] as const,
+  coaches: ['coaches'] as const,
 };

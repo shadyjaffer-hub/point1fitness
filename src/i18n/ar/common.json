@@ -187,6 +187,10 @@
     "everyWeek": "كل أسبوع",
     "ask": "اسألي عن مواعيد السيدات"
   },
+  "coaches": {
+    "eyebrow": "الكوتشز",
+    "headline": "اتعرف على الفريق."
+  },
   "header": {
     "sections": "أقسام الصفحة",
     "openMenu": "افتح القائمة",
@@ -209,7 +213,8 @@
     "transformations": "النتائج",
     "onlineCoaching": "أونلاين كوتشينج",
     "memberships": "الاشتراكات",
-    "womenOnly": "للسيدات"
+    "womenOnly": "للسيدات",
+    "coaches": "الكوتشز"
   },
   "hero": {
     "whatsapp": "كلمنا على واتساب",

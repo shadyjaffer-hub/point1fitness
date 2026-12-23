@@ -27,4 +27,4 @@
 
 ## Header
 
-- The section menu folds behind its button below 960 px (was 900 px). Any feature that adds a menu item must check that the row still fits at 960 px in English.
+- The section menu folds behind its button below 1024 px (960 px here in 012; 008 moved it for a sixth item). The current rule is in `specs/008-coaches/contracts/coaches.md` → Header.

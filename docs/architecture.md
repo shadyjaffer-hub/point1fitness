@@ -117,6 +117,7 @@ Covers everything structurally certain. The two relationships that genuinely dep
 
 **`team_members`** and **`case_studies`** — public marketing content managed from the admin panel
 - Both: `title`/`name`, `body`/`bio`, `image_url`, `order_index`, `published` (boolean)
+- `team_members` also: `role`, the short line under the coach's name, e.g. "Nutrition coach" (Arabic and English; unrelated to `profiles.role`)
 
 ### Relationship summary
 ```

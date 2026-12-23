@@ -17,3 +17,6 @@ includes" perks. `offers.json` refers to plans by `planId`; `mockData.test.ts` c
 (1,500, confirmed 2026-12-22).
 
 `gym.json` → `apps` (012): the coaching app's real store links. Clear one (`""`) to hide its badge everywhere.
+
+`coaches.json` (008): sample coaches from the design, not the studio's team. The real names, roles and photos must
+replace them before the site is promoted.
