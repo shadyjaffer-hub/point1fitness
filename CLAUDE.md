@@ -45,6 +45,12 @@ Every product feature follows this, one feature at a time. (Setup and tooling wo
 
 One feature folder = one branch = one PR. Don't start the next feature until the current one is merged.
 
+### Who runs the Spec Kit steps
+- **Only the user starts a `/speckit-*` step.** Never run one yourself, chain several in one go, or treat "run /speckit-plan" written inside a longer prompt as permission: finish the step the user typed, report what it produced, and stop. The user reads the output and types the next command.
+- **No step is skipped.** Every feature, and every change to a feature that is already merged (however small), goes specify → clarify → plan → tasks → analyze → implement. A change to a merged feature updates that feature's existing `specs/NNN-short-name/` folder on a new branch; it is never "just implement".
+- **No code without tasks.** Don't edit `src/` for a feature until its `tasks.md` exists and covers the change. If a request would mean writing code before that, say so and ask the user to run the missing step.
+- **Say which step you're in.** Start every reply during feature work with the current step (e.g. "Step: /speckit-tasks — done"), and end with the next command the user should type.
+
 ## Branching & code review — mandatory, not optional
 - Every feature/fix is done on its own branch (`feature/xxx`, `fix/xxx`, `chore/xxx`) — never commit directly to `main`
 - Before any branch is merged to `main`, run through `/docs/code-review-checklist.md` in full. This includes confirming RLS policies are in place for any new/changed table, a migration file exists for any schema change, no secrets or debug leftovers are present, and the change matches the spec/scope it was built against.
