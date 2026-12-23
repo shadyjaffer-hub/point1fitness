@@ -14,7 +14,7 @@ description: "Task list for 012 Online coaching"
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependencies)
-- **[Story]**: Which user story the task belongs to (US1–US4)
+- **[Story]**: Which user story the task belongs to (US1–US5)
 
 ---
 
@@ -103,7 +103,6 @@ description: "Task list for 012 Online coaching"
 - [X] T027 Run all checks in `specs/012-online-coaching/quickstart.md` in a browser at 320, 360, 390, 768, 959, 960, 1024 and 1280 px in both languages and compare with `specs/012-online-coaching/design/` (FR-019–FR-021, SC-001, SC-003–SC-005)
 - [X] T028 Set 012 to `In review` in `docs/features.md` and go through `docs/code-review-checklist.md` against the spec (FR-022: nothing outside scope)
 
-
 ---
 
 ## Phase 8: User Story 5 - Get the coaching app (added 2026-12-23, `feature/012-app-badges`)
@@ -112,27 +111,29 @@ description: "Task list for 012 Online coaching"
 
 **Independent Test**: Both links show both badges in both places; an emptied link hides its badge; none hides the row
 
-- [X] T029 [US5] Add `appsSchema` and `apps` to `src/lib/schemas/gym.ts` per data-model.md `GymInfo.apps`, the two links to `src/lib/mock/gym.json`, a line in `src/lib/mock/README.md`, and tests in `src/lib/schemas/gym.test.ts` (FR-024)
+- [X] T029 [US5] Add `appsSchema` and `apps` to `src/lib/schemas/gym.ts` per data-model.md `GymInfo.apps.appStoreUrl` and `GymInfo.apps.googlePlayUrl`, the two links to `src/lib/mock/gym.json`, a line in `src/lib/mock/README.md`, and tests in `src/lib/schemas/gym.test.ts` (FR-024)
 - [X] T030 [P] [US5] Put the four official badge files in `src/assets/badges/`, with a README giving their sources (FR-025)
 - [X] T031 [P] [US5] Add `appBadges.*` to both `src/i18n/*/common.json` (FR-023, FR-026)
 - [X] T032 [US5] Build `src/components/AppBadges.tsx` and `AppBadges.module.css` with tests in `src/components/AppBadges.test.tsx`: one store, both, neither, language, link attributes and names (FR-023–FR-026)
 - [X] T033 [US5] Place it under the steps in `src/routes/public/online-coaching/OnlineCoaching.tsx` and in `src/layouts/public/SiteFooter.tsx`, with tests for both (FR-023)
 - [X] T034 [US5] Run all checks and quickstart step 13 in a browser, then go through `docs/code-review-checklist.md`
+- [X] T035 [US5] Hold the badge row's space in `OnlineCoaching.tsx` and `OnlineCoaching.module.css` while the gym info loads, with a test (spec → Edge Cases)
 
 ---
 
 ## Dependencies & Execution Order
 
-- Phase 1 → Phase 2 → US1 → US2 → US3 → US4 → Polish.
+- Phase 1 → Phase 2 → US1 → US2 → US3 → US4 → Polish. US5 (Phase 8) came later, after the rest was merged.
 - US1: T005 before T006; T006 and T007 before T008; then T009, T010.
 - US2: T011 before T012 before T013; T013 and T014 before T015; then T016, T017. The form itself (T011–T015, T017) doesn't need US1; T016 does.
 - US3 needs US2's form. US4 needs only US1.
+- US5 needs only US1: T029, T030 and T031 before T032; then T033, T034, T035.
 
 ## Parallel Examples
 
-- T003 with T004. T005 with T007. T011 with T014.
+- T003 with T004. T005 with T007. T011 with T014. T029 with T030 and T031.
 - After US1, US4 can run alongside US2, except that T014, T018 and T021 edit the same translation files.
 
 ## Implementation Strategy
 
-MVP = Phases 1–3: the offer is visible. US2 and US3 make the form usable and should ship together. All ship in one PR, per the feature workflow.
+MVP = Phases 1–3: the offer is visible. US2 and US3 make the form usable and should ship together. All ship in one PR, per the feature workflow. US5 ships in its own PR (`feature/012-app-badges`), because 012 was already merged.

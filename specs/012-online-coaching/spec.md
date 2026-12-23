@@ -127,7 +127,7 @@ A visitor who has read how online coaching works sees "Get the Point 1 coaching 
 - **Landline, foreign number, or 11 digits not starting 01**: rejected with the same phone message.
 - **Number pasted with hidden formatting characters, dashes, dots or brackets**: these are ignored.
 - **Language switched halfway**: what was typed stays, and any visible error changes language.
-- **Store links still loading or failed to load**: no app badges; the rest of the section and the footer work.
+- **Store links still loading**: no app badges yet; the section holds the row's space, so the page doesn't jump when they appear. **Failed to load**: no badges and no space held; the rest of the section and the footer work.
 - **Bots**: the form has a hidden field only bots fill in; a submission with it filled is not passed on.
 
 ## Design *(mandatory for any feature with screens)*
@@ -214,6 +214,7 @@ A visitor who has read how online coaching works sees "Get the Point 1 coaching 
 
 ### Key Entities
 
+- **Store links** (new, part of the gym data; admin-editable later): the coaching app's App Store page and Google Play page, each optional.
 - **Online coaching content** (new; admin-editable later): label, heading, intro, starting monthly price in EGP, benefits (icon, title, text), steps (text). All text in Arabic and English.
 - **Lead** (new shape; saved later): name, phone (local 11-digit form), interest (`online-coaching` here; 010 adds more), page language. Status, note and dates belong to the admin panel work.
 
@@ -225,8 +226,9 @@ A visitor who has read how online coaching works sees "Get the Point 1 coaching 
 - **SC-002**: 100% of valid Egyptian mobile numbers written in the listed formats are accepted and stored as the same 11 digits; numbers that are too short, too long or not starting 01 are always rejected.
 - **SC-003**: Changing the price once updates both languages with zero code changes.
 - **SC-004**: The whole form can be completed, corrected and sent with a keyboard alone and with a screen reader, in both languages.
-- **SC-005**: The section matches the approved screens at desktop and phone widths in both languages, with no sideways scrolling from 320 px up, and passes a WCAG 2.1 AA check.
+- **SC-005**: The section matches the approved screens at desktop and phone widths in both languages, with no sideways scrolling from 320 px up, and passes a WCAG 2.1 AA check. The app badges have no approved screen; they match their description in the Design section.
 - **SC-006**: The page still becomes interactive within ~3 s on a mid-range Android phone over 4G.
+- **SC-007**: From the section or the footer, a visitor reaches the app's page in their store in one tap, in both languages. Adding or emptying a store link changes both places with zero code changes.
 
 ## Assumptions
 

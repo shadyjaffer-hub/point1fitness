@@ -24,7 +24,7 @@ export function OnlineCoaching() {
   const headingId = useId();
   const query = useOnlineCoaching();
   const { data } = query;
-  const { data: gym } = useGymInfo();
+  const gym = useGymInfo();
 
   if (isOnlineCoachingAbsent(query)) return null;
 
@@ -72,9 +72,10 @@ export function OnlineCoaching() {
             <div>
               <Benefits benefits={data.benefits} language={language} />
               <Steps steps={data.steps} language={language} />
-              {gym && (
+              {gym.isPending && <div className={styles.appsLoading} />}
+              {gym.data && (
                 <div className={styles.apps}>
-                  <AppBadges apps={gym.apps} showTitle />
+                  <AppBadges apps={gym.data.apps} showTitle />
                 </div>
               )}
             </div>

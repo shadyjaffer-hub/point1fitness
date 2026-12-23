@@ -129,6 +129,42 @@ docs/features.md                              # 012 status; leads note under "La
 - **Header fold width** affects every public page between 900 and 959 px, in both languages. Header padding keeps its 900 px step so the logo still lines up with the page.
 - **010** adds an interest choice; the form takes it as an extra field (contracts/lead-form.md). It is not built or tested here beyond passing a different interest and an extra field in `LeadForm.test.tsx`.
 
+## Addition: app badges (2026-12-23)
+
+**Branch**: `feature/012-app-badges` | **Spec**: User Story 5, FR-023 to FR-026, SC-007. Written after the build, to bring this plan up to date; where it differs from the text above, this section applies.
+
+**Approach**: One shared component, `AppBadges`, shown under the steps and in the footer. The store links join the gym info record (`GymInfo.apps`, data-model.md), read through the existing `useGymInfo`. The artwork is four official SVG files imported as images, never redrawn in code. No new dependencies, tables or colours.
+
+**Performance**: the feature now has images: two small SVGs per language, 6–8 kB gzip together. The page's time to interactive was not measured again.
+
+```text
+src/
+├── components/AppBadges.tsx (+ .module.css, .test.tsx)   # new, shared by the section and the footer
+├── assets/badges/                                        # new: 4 official SVGs, README with sources
+├── routes/public/online-coaching/OnlineCoaching.tsx (+ .module.css, .test.tsx)   # row under the steps
+├── layouts/public/SiteFooter.tsx (+ .module.css, new .test.tsx)                  # badges row
+├── lib/schemas/gym.ts (+ .test.ts)                       # appsSchema
+├── lib/mock/gym.json, lib/mock/README.md                 # the two links
+└── i18n/{ar,en}/common.json                              # appBadges.*
+```
+
+**Constitution check** (`CLAUDE.md` read on 2026-12-23):
+
+| # | Status | Notes |
+|---|---|---|
+| I.1, I.2, I.5, I.8 | N/A | No challenge content, dates, tables or video |
+| I.3, I.4 | N/A now | No tables or schema changes. When gym info moves to the database: public read, admin write |
+| I.6 | Pass | Links are checked by the shared `appsSchema`; the server uses it once gym info is stored |
+| I.7 | Pass | Existing TanStack Query hook; no new state |
+| I.9 | N/A | None of the listed logic is touched. Tests are still added for the schema, badges, section and footer |
+| I.10 | Pass | Nothing is logged |
+| II.1 | Pass | Own branch and PR |
+| II.2 | Pending (gate at merge) | Checklist run by the building session; the second-pass review is open |
+| II.3 | Pending | Fresh-session review recommended to the user |
+| II.4 | N/A | No database changes |
+
+**Outside the section**: `SiteFooter` (001) changes because FR-023 asks for the badges there; 001's FR-009 points to it.
+
 ## Complexity Tracking
 
 No violations.

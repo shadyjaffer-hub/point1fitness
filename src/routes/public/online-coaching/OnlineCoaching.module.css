@@ -169,8 +169,21 @@
   line-height: 1;
 }
 
-.apps:not(:empty) {
+.apps:not(:empty),
+.appsLoading {
   margin-block-start: 1.75rem;
+}
+
+/* The height of the title and one row of badges. */
+.appsLoading {
+  min-block-size: 5.25rem;
+}
+
+/* Too narrow for two badges side by side: they stack. */
+@media (max-width: 385px) {
+  .appsLoading {
+    min-block-size: 9.25rem;
+  }
 }
 
 @media (min-width: 640px) {

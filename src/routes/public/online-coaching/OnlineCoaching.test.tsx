@@ -11,6 +11,7 @@ import { gymInfoSchema } from '../../../lib/schemas/gym';
 import { onlineCoachingSchema } from '../../../lib/schemas/onlineCoaching';
 import { renderWithProviders } from '../../../test/render';
 import { OnlineCoaching } from './OnlineCoaching';
+import styles from './OnlineCoaching.module.css';
 
 vi.mock('../../../lib/api/onlineCoaching', { spy: true });
 vi.mock('../../../lib/api/leads', { spy: true });
@@ -171,12 +172,26 @@ describe('OnlineCoaching', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 
+  it('holds the place of the app badges while gym info loads', async () => {
+    let loaded!: (info: typeof gym) => void;
+    vi.mocked(fetchGymInfo).mockReturnValue(new Promise((resolve) => (loaded = resolve)));
+    const { container } = renderWithProviders(<OnlineCoaching />);
+    await screen.findByRole('form');
+    const held = () => container.getElementsByClassName(styles.appsLoading!);
+    expect(held()).toHaveLength(1);
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    await act(async () => loaded(gym));
+    expect(await screen.findByRole('link', { name: /App Store/ })).toBeInTheDocument();
+    expect(held()).toHaveLength(0);
+  });
+
   it('keeps the section when gym info fails', async () => {
     vi.mocked(fetchGymInfo).mockRejectedValue(new Error('offline'));
     const { client } = renderWithProviders(<OnlineCoaching />);
     await screen.findByRole('form');
     await waitFor(() => expect(client.getQueryState(queryKeys.gymInfo)?.status).toBe('error'));
     expect(screen.getByRole('list', { name: 'How it works' })).toBeInTheDocument();
+    expect(document.getElementsByClassName(styles.appsLoading!)).toHaveLength(0);
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
   });
 
