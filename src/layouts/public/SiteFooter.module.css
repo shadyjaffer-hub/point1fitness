@@ -34,6 +34,16 @@
   text-decoration: underline;
 }
 
+/* A full row of its own, under the logo, links and copyright. */
+.apps {
+  flex: 0 0 100%;
+  order: 1;
+}
+
+.apps:empty {
+  display: none;
+}
+
 .copyright {
   font-size: 0.8125rem;
   color: var(--color-muted-on-dark);
@@ -53,5 +63,10 @@
 
   .links {
     justify-content: flex-start;
+  }
+
+  .apps {
+    flex: none;
+    order: 0; /* one column: the copyright stays last */
   }
 }

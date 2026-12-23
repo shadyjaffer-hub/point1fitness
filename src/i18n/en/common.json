@@ -93,6 +93,17 @@
       "sent": "One of our coaches will call you soon on \u2066{{number}}\u2069."
     }
   },
+  "appBadges": {
+    "title": "Get the Point 1 coaching app",
+    "appStore": {
+      "alt": "Download on the App Store",
+      "opens": "(opens the App Store in a new tab)"
+    },
+    "googlePlay": {
+      "alt": "Get it on Google Play",
+      "opens": "(opens Google Play in a new tab)"
+    }
+  },
   "leadForm": {
     "name": "Your name",
     "phone": "Phone number",

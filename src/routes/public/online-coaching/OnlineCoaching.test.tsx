@@ -1,22 +1,28 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import i18n from '../../../i18n';
+import { fetchGymInfo } from '../../../lib/api/gym';
 import { submitLead } from '../../../lib/api/leads';
 import { fetchOnlineCoaching } from '../../../lib/api/onlineCoaching';
 import { queryKeys } from '../../../lib/api/queryKeys';
+import gymMock from '../../../lib/mock/gym.json';
 import mock from '../../../lib/mock/onlineCoaching.json';
+import { gymInfoSchema } from '../../../lib/schemas/gym';
 import { onlineCoachingSchema } from '../../../lib/schemas/onlineCoaching';
 import { renderWithProviders } from '../../../test/render';
 import { OnlineCoaching } from './OnlineCoaching';
 
 vi.mock('../../../lib/api/onlineCoaching', { spy: true });
 vi.mock('../../../lib/api/leads', { spy: true });
+vi.mock('../../../lib/api/gym', { spy: true });
 
 const content = onlineCoachingSchema.parse(mock);
-/** The text of each item, list by list: the benefits, then the steps. */
+const gym = gymInfoSchema.parse(gymMock);
+/** The text of each item, list by list: the benefits, then the steps (not the app badges). */
 const listTexts = (section: HTMLElement) =>
   within(section)
     .getAllByRole('list')
+    .slice(0, 2)
     .map((list) =>
       within(list)
         .getAllByRole('listitem')
@@ -27,6 +33,7 @@ describe('OnlineCoaching', () => {
   beforeEach(async () => {
     vi.mocked(fetchOnlineCoaching).mockReset().mockResolvedValue(content);
     vi.mocked(submitLead).mockReset().mockResolvedValue();
+    vi.mocked(fetchGymInfo).mockReset().mockResolvedValue(gym);
     await i18n.changeLanguage('en');
   });
 
@@ -135,13 +142,43 @@ describe('OnlineCoaching', () => {
       await userEvent.type(within(form).getByLabelText(labels.phone), '+20 10 1234 5678');
       await userEvent.click(within(form).getByRole('button', { name: submit }));
       expect(await screen.findByText(sent)).toBeInTheDocument();
-      const whatsApp = await screen.findByRole('link');
+      const whatsApp = await screen.findByRole('link', { name: /WhatsApp|واتساب/ });
       expect(new URL(whatsApp.getAttribute('href')!).searchParams.get('text')).toContain(message);
       expect(vi.mocked(submitLead).mock.calls).toEqual([
         [{ name: 'Ahmed', phone: '01012345678', interest: 'online-coaching', locale: language }],
       ]);
     },
   );
+
+  it.each([
+    ['en', 'How it works', 'Get the Point 1 coaching app'],
+    ['ar', 'بنبدأ إزاي', 'نزّل أبلكيشن Point 1 للكوتشينج'],
+  ])('shows the app badges under the steps (%s)', async (language, how, title) => {
+    await i18n.changeLanguage(language);
+    renderWithProviders(<OnlineCoaching />);
+    const badges = await screen.findByRole('list', { name: title });
+    expect(within(badges).getAllByRole('link')).toHaveLength(2);
+    const steps = screen.getByRole('list', { name: how });
+    expect(steps.compareDocumentPosition(badges)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it('has no app badges or title when no store link is set', async () => {
+    vi.mocked(fetchGymInfo).mockResolvedValue({ ...gym, apps: {} });
+    const { client } = renderWithProviders(<OnlineCoaching />);
+    await screen.findByRole('form');
+    await waitFor(() => expect(client.getQueryData(queryKeys.gymInfo)).toBeDefined());
+    expect(screen.queryByText('Get the Point 1 coaching app')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('keeps the section when gym info fails', async () => {
+    vi.mocked(fetchGymInfo).mockRejectedValue(new Error('offline'));
+    const { client } = renderWithProviders(<OnlineCoaching />);
+    await screen.findByRole('form');
+    await waitFor(() => expect(client.getQueryState(queryKeys.gymInfo)?.status).toBe('error'));
+    expect(screen.getByRole('list', { name: 'How it works' })).toBeInTheDocument();
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
 
   it('holds its place while loading', () => {
     vi.mocked(fetchOnlineCoaching).mockReturnValue(new Promise(() => {}));

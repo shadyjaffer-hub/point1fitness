@@ -103,6 +103,22 @@ description: "Task list for 012 Online coaching"
 - [X] T027 Run all checks in `specs/012-online-coaching/quickstart.md` in a browser at 320, 360, 390, 768, 959, 960, 1024 and 1280 px in both languages and compare with `specs/012-online-coaching/design/` (FR-019–FR-021, SC-001, SC-003–SC-005)
 - [X] T028 Set 012 to `In review` in `docs/features.md` and go through `docs/code-review-checklist.md` against the spec (FR-022: nothing outside scope)
 
+
+---
+
+## Phase 8: User Story 5 - Get the coaching app (added 2026-12-23, `feature/012-app-badges`)
+
+**Goal**: Official store badges under the steps and in the footer, driven by the gym data
+
+**Independent Test**: Both links show both badges in both places; an emptied link hides its badge; none hides the row
+
+- [X] T029 [US5] Add `appsSchema` and `apps` to `src/lib/schemas/gym.ts` per data-model.md `GymInfo.apps`, the two links to `src/lib/mock/gym.json`, a line in `src/lib/mock/README.md`, and tests in `src/lib/schemas/gym.test.ts` (FR-024)
+- [X] T030 [P] [US5] Put the four official badge files in `src/assets/badges/`, with a README giving their sources (FR-025)
+- [X] T031 [P] [US5] Add `appBadges.*` to both `src/i18n/*/common.json` (FR-023, FR-026)
+- [X] T032 [US5] Build `src/components/AppBadges.tsx` and `AppBadges.module.css` with tests in `src/components/AppBadges.test.tsx`: one store, both, neither, language, link attributes and names (FR-023–FR-026)
+- [X] T033 [US5] Place it under the steps in `src/routes/public/online-coaching/OnlineCoaching.tsx` and in `src/layouts/public/SiteFooter.tsx`, with tests for both (FR-023)
+- [X] T034 [US5] Run all checks and quickstart step 13 in a browser, then go through `docs/code-review-checklist.md`
+
 ---
 
 ## Dependencies & Execution Order

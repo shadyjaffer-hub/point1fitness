@@ -93,6 +93,17 @@
       "sent": "حد من الكوتشز هيكلمك قريب على \u2066{{number}}\u2069."
     }
   },
+  "appBadges": {
+    "title": "نزّل أبلكيشن Point 1 للكوتشينج",
+    "appStore": {
+      "alt": "حمّل من App Store",
+      "opens": "(بيفتح App Store في تاب جديدة)"
+    },
+    "googlePlay": {
+      "alt": "نزّله من Google Play",
+      "opens": "(بيفتح Google Play في تاب جديدة)"
+    }
+  },
   "leadForm": {
     "name": "اسمك",
     "phone": "رقم الموبايل",

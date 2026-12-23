@@ -109,7 +109,7 @@ The header shows the logo and a menu of the page's sections. Tapping a menu item
 
 **Footer**
 
-- **FR-009**: Every public page MUST show a footer with the logo, the section links, a "Member log in" link to the member log-in page, links to the studio's Instagram, Facebook and TikTok, and a copyright line.
+- **FR-009**: Every public page MUST show a footer with the logo, the section links, a "Member log in" link to the member log-in page, links to the studio's Instagram, Facebook and TikTok, and a copyright line. (Since 2026-12-23 also the coaching app's store badges: `specs/012-online-coaching/spec.md` FR-023–FR-026.)
 - **FR-010**: Social links MUST open in a new tab. A social network with no profile set MUST NOT be shown; if none are set, the social links group is hidden.
 
 **Floating WhatsApp button**

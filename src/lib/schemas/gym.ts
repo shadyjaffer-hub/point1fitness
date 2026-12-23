@@ -65,10 +65,23 @@ export const socialsSchema = z.object({
   tiktok: profileUrl.optional(),
 });
 
+/** A link to one store, or not set. Empty text counts as not set, so a link can just be cleared. */
+const storeUrl = (hostname: RegExp) =>
+  z
+    .union([z.literal('').transform(() => undefined), z.url({ protocol: /^https$/, hostname })])
+    .optional();
+
+/** The coaching app's store pages. A store without a link gets no badge (012, FR-024). */
+export const appsSchema = z.object({
+  appStoreUrl: storeUrl(/^apps\.apple\.com$/),
+  googlePlayUrl: storeUrl(/^play\.google\.com$/),
+});
+
 export const gymInfoSchema = z.object({
   phone: z.string().min(1),
   whatsapp: whatsappNumberSchema,
   socials: socialsSchema,
+  apps: appsSchema,
   openingHours: z.array(openingHoursSchema),
   womenOnlyHours: z.array(womenOnlySessionSchema),
 });
@@ -78,4 +91,5 @@ export type OpeningHoursEntry = z.infer<typeof openingHoursSchema>;
 export type Weekday = z.infer<typeof weekdaySchema>;
 export type WomenOnlySession = z.infer<typeof womenOnlySessionSchema>;
 export type Socials = z.infer<typeof socialsSchema>;
+export type Apps = z.infer<typeof appsSchema>;
 export type SocialNetwork = keyof Socials;
