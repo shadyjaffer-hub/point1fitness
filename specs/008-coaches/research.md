@@ -38,7 +38,7 @@ No `NEEDS CLARIFICATION` remained after `/speckit-clarify`. These are the decisi
 ## 5. Section, list and heading
 
 - **Decision**: `<section id="coaches" aria-labelledby>` with an `h2`. Coaches are `<li>` in a `<ul role="list">` (Safari drops list semantics when bullets are removed; 012 does the same). The name is `<strong>`, then the role in a `<p>`, so each item reads name then role. An empty frame is `aria-hidden`.
-- Name and role use `dir="auto"`, so text entered in the other script still lays out in its own direction.
+- Name and role follow the page direction. `dir="auto"` was tried and removed in review: an Arabic role starting with Latin letters ("CrossFit كوتش") moved to the left side of its frame.
 
 ## 6. States
 

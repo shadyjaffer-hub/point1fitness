@@ -72,6 +72,20 @@ describe('Coaches', () => {
     expect(screen.queryByText('صورة الكوتش')).not.toBeInTheDocument();
   });
 
+  // Their own direction would move text starting with Latin letters to the frame's other side.
+  it('lays out names and roles in the page direction, whatever script they start with', async () => {
+    await i18n.changeLanguage('ar');
+    const latin = {
+      ...first,
+      name: { en: 'John Smith', ar: 'John Smith' },
+      role: { en: 'CrossFit coach', ar: 'CrossFit كوتش' },
+    };
+    vi.mocked(fetchCoaches).mockResolvedValue([latin] as never);
+    renderWithProviders(<Coaches />);
+    expect(await screen.findByText('John Smith')).not.toHaveAttribute('dir');
+    expect(screen.getByText('CrossFit كوتش')).not.toHaveAttribute('dir');
+  });
+
   it('shows more than four coaches', async () => {
     const more = [...coaches, { ...first, id: 'fifth' }, { ...first, id: 'sixth' }];
     vi.mocked(fetchCoaches).mockResolvedValue(more as never);

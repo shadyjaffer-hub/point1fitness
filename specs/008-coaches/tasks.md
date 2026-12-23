@@ -75,6 +75,7 @@ description: "Task list for 008 Coaches"
 - [X] T015 Run `npm test`, `npm run lint`, `npm run format:check` and `npm run build`; fix everything; compare the home-page chunk sizes with T001 (SC-005)
 - [X] T016 Run `specs/008-coaches/quickstart.md` checks 1–9 in a browser in both languages and compare with `specs/008-coaches/design/`: section at 320, 390, 768, 900, 920 and 1280 px, header at 1023 and 1024 px, and at 1024 px with a visible 17 px scrollbar in English (one row), page interactive within ~3 s with 4G and mid-range phone throttling on the production build, temporary photo and broken photo; undo every temporary edit to `src/lib/mock/coaches.json` (FR-005–FR-009, FR-012–FR-014, SC-001–SC-005)
 - [X] T017 Set 008 to `In review` in `docs/features.md`, add a line to its "Later" list that the sample coaches must be replaced with the real team before the site is promoted, and go through `docs/code-review-checklist.md` against the spec, confirming nothing outside scope was built (FR-004, FR-015)
+- [X] T018 Review fixes: name and role follow the page direction in `src/routes/public/coaches/CoachCard.tsx`, with a test in `Coaches.test.tsx` (FR-013); rewrap the comment in `src/routes/public/HomePage.tsx`; add `role` to `team_members` in `docs/architecture.md`
 
 ---
 

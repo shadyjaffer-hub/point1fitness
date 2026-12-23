@@ -36,13 +36,9 @@ export function CoachCard({ coach, language }: { coach: Coach; language: Languag
           />
         )}
       </div>
-      {/* dir="auto": text typed in the other script still lays out in its own direction. */}
-      <strong className={styles.name} dir="auto">
-        {localize(coach.name, language)}
-      </strong>
-      <p className={styles.role} dir="auto">
-        {localize(coach.role, language)}
-      </p>
+      {/* No dir="auto": it would move text starting with Latin letters to the other side in Arabic. */}
+      <strong className={styles.name}>{localize(coach.name, language)}</strong>
+      <p className={styles.role}>{localize(coach.role, language)}</p>
     </>
   );
 }
