@@ -22,7 +22,7 @@
 
 /* While loading: about the loaded height, so the page below doesn't jump much. */
 .panel:empty {
-  min-block-size: 90rem;
+  min-block-size: 97rem;
 }
 
 /* The label above the heading and "How it works" (an h3): the display font for both. */
@@ -169,13 +169,30 @@
   line-height: 1;
 }
 
+.apps:not(:empty),
+.appsLoading {
+  margin-block-start: 1.75rem;
+}
+
+/* The height of the title and one row of badges. */
+.appsLoading {
+  min-block-size: 5.25rem;
+}
+
+/* Too narrow for two badges side by side: they stack. */
+@media (max-width: 385px) {
+  .appsLoading {
+    min-block-size: 9.25rem;
+  }
+}
+
 @media (min-width: 640px) {
   .panel {
     padding: 2.5rem;
   }
 
   .panel:empty {
-    min-block-size: 73rem;
+    min-block-size: 80rem;
   }
 
   .benefits {
@@ -204,7 +221,7 @@
   }
 
   .panel:empty {
-    min-block-size: 51rem;
+    min-block-size: 58rem;
   }
 
   .form {

@@ -6,6 +6,10 @@
     "facebook": "https://www.facebook.com/example",
     "tiktok": "https://www.tiktok.com/@example"
   },
+  "apps": {
+    "appStoreUrl": "https://apps.apple.com/app/id6846859378",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.um.point1coaching"
+  },
   "openingHours": [
     {
       "days": {

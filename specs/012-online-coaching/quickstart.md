@@ -14,3 +14,4 @@ Setup: `npm ci`, then `npm run dev` and open the home page. Automated: `npm test
 10. **Menu** (US4): "Online coaching" is in the header and footer menus and jumps to the section. At 959 px the header shows the menu button; at 960 px one row, in English and Arabic.
 11. **Content fails** : make `fetchOnlineCoaching` throw → no section, no menu link, rest of the page fine. Undo.
 12. **Layout and accessibility** (FR-020, FR-021, SC-004, SC-005): 320, 360, 390, 768, 1024, 1280 px in both languages against `design/`. Keyboard only, then a screen reader if available. Focus ring visible on the card. Colours as in research §9.
+13. **App badges** (US5): both badges under the steps and in the footer, in the page's language, 48 px high. Each opens its store in a new tab. Empty `googlePlayUrl` in `src/lib/mock/gym.json` → only the App Store badge, in both places; empty both → no row and no title. Undo. Side by side at 390 px, wrapped at 320 px, no sideways scrolling.

@@ -6,7 +6,7 @@
 
 **Created**: 2026-12-22
 
-**Status**: Implemented
+**Status**: Implemented; app badges added 2026-12-23 on `feature/012-app-badges`
 
 **Input**: User description: "Feature 012: an Online coaching section on the landing page, Arabic (default) and English, placed right after Transformations. It presents online coaching by our coaches (training plan, nutrition plan, weekly check-ins) with a starting price, four benefits, three steps and its own short lead form (name and phone). No backend yet: validate and show the sent state through a lead-submission function the admin panel connects later. Form pieces reusable by the call-back form (010). Section content editable as data. No admin panel work."
 
@@ -18,6 +18,12 @@
 - Q: Should "Online coaching" be in the site's menu? → A: Yes, in the header and footer menus. The header menu folds behind its button below 960 px instead of 900 px, so the longer English menu never wraps.
 - Q: What happens when someone wants to send the form again? → A: The thank-you stays, with a "Send another request" link that brings back an empty form. The same number again shows the thank-you without a second request reaching the coaches.
 - Q: Are the name and number kept in the browser after sending? → A: Only while the page is open. A reload or closing the page clears them.
+
+### Session 2026-12-23 (app badges)
+
+- Q: Should the app badges also appear in the footer or in the form's "Sent" state? → A: In the footer as well as the section. Not in the "Sent" state.
+- Q: Should the "made for you" training perk in Memberships & offers link to the app? → A: No, it stays plain text.
+- Q: Which stores have the app? → A: Both. The Google Play link arrived the same day, so both badges show from the start. Either one still hides when its link is empty.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -93,6 +99,23 @@ A visitor taps "Online coaching" / "أونلاين كوتشينج" in the header
 
 ---
 
+### User Story 5 - Get the coaching app (Priority: P2)
+
+A visitor who has read how online coaching works sees "Get the Point 1 coaching app" / "نزّل أبلكيشن Point 1 للكوتشينج" under the steps, taps their store's badge and lands on the app's page. The same badges are in the footer.
+
+**Why this priority**: Supports the offer, but the lead form comes first.
+
+**Independent Test**: Open the home page in both languages and follow each badge. Empty one store link in the gym data and reload: its badge is gone from the section and the footer. Empty both: the whole row is gone.
+
+**Acceptance Scenarios**:
+
+1. **Given** both store links are set, **Then** the section and the footer each show the App Store and Google Play badges, side by side where they fit and wrapped where they don't.
+2. **Given** only one store link is set, **Then** only that store's badge shows. **Given** neither is set, **Then** the row, its title included, is not there.
+3. **Given** the Arabic page, **Then** the Arabic badges show. **Given** the English page, **Then** the English ones.
+4. **Given** a badge, **When** the visitor taps it, **Then** that store's page for the app opens in a new tab.
+
+---
+
 ### Edge Cases
 
 - **Content still loading**: the section keeps its place so the page doesn't jump. **Content failed to load**: the section and any menu link to it are left out; the rest of the page works.
@@ -104,6 +127,7 @@ A visitor taps "Online coaching" / "أونلاين كوتشينج" in the header
 - **Landline, foreign number, or 11 digits not starting 01**: rejected with the same phone message.
 - **Number pasted with hidden formatting characters, dashes, dots or brackets**: these are ignored.
 - **Language switched halfway**: what was typed stays, and any visible error changes language.
+- **Store links still loading**: no app badges yet; the section holds the row's space, so the page doesn't jump when they appear. **Failed to load**: no badges and no space held; the rest of the section and the footer work.
 - **Bots**: the form has a hidden field only bots fill in; a submission with it filled is not passed on.
 
 ## Design *(mandatory for any feature with screens)*
@@ -115,6 +139,7 @@ A visitor taps "Online coaching" / "أونلاين كوتشينج" in the header
 - **Live canvas**: https://claude.ai/artifact/77K6hC1JmYQwwCn2YtJ6iv (page "Online coaching (proposal)")
 - **Design system**: landing-v2 (tokens in `/docs/architecture.md` → Styling)
 - **Not drawn, defined here**: English phone (same order as Arabic, mirrored), Arabic form states, name error, sending and could-not-send states, and the "Send another request" link under the WhatsApp line.
+- **App badges** (added 2026-12-23, not drawn): the last row of the steps block, on the dark panel, desktop and phone. A bold line of text, then the badges side by side at the reading start, wrapping on narrow screens. In the footer: the badges alone on their own row. Both badges are drawn 48 px high at every width. The artwork is the stores' own, unmodified; Apple's black badge carries its official grey outline, which keeps it visible on the dark panel.
 - **Changed from the design**: the input border `#CFC7BA` is only 1.7:1 against the white card; WCAG AA asks 3:1 for the edge of a form field, so it becomes darker (FR-021).
 
 ## Requirements *(mandatory)*
@@ -162,6 +187,13 @@ A visitor taps "Online coaching" / "أونلاين كوتشينج" in the header
 - **FR-015**: A valid submission MUST go through one lead-submission step that receives name, normalised phone, interest and page language, checks them against the shared lead rules, and reports sent or not sent. Connecting real saving later MUST need no change to the form.
 - **FR-016**: The form's fields, phone rules, error display, sending and sent behaviour MUST be reusable by the call-back form (010), which adds an interest choice and its own wording.
 
+**App badges** (added 2026-12-23)
+
+- **FR-023**: Under the "How it works" steps the section MUST show "Get the Point 1 coaching app" / "نزّل أبلكيشن Point 1 للكوتشينج" with the App Store and Google Play badges. The footer of every public page MUST show the same badges. They MUST NOT appear in the form's "Sent" state, and the Memberships perks MUST NOT link to the app.
+- **FR-024**: The store links MUST come from the gym data (`apps.appStoreUrl`, `apps.googlePlayUrl`), both optional, each checked to be a secure link to its own store. A badge MUST show only when its link is set; with neither set, the whole row MUST be hidden. Adding or emptying a link MUST need no code change.
+- **FR-025**: Badges MUST be the stores' official artwork, unmodified (no recolouring, cropping or effects), in the page's language. Both MUST be the same height, about 48 px and never below 40 px, with clear space of at least a quarter of that height around each.
+- **FR-026**: Each badge MUST be one link with a touch target of at least 44 px, opening in a new tab without giving the store page access to ours. The image's text alternative MUST be "Download on the App Store" / "حمّل من App Store" and "Get it on Google Play" / "نزّله من Google Play", and the link's accessible name MUST also say that it opens the store.
+
 **Data**
 
 - **FR-017**: Label, heading, intro, starting price, benefits and steps MUST come from one content record in Arabic and English, checked when loaded. The price MUST be a number in exactly one place. Each benefit names one of a fixed set of icons. Form wording, errors and button text are interface text in the translation files. Nothing is written into components.
@@ -182,6 +214,7 @@ A visitor taps "Online coaching" / "أونلاين كوتشينج" in the header
 
 ### Key Entities
 
+- **Store links** (new, part of the gym data; admin-editable later): the coaching app's App Store page and Google Play page, each optional.
 - **Online coaching content** (new; admin-editable later): label, heading, intro, starting monthly price in EGP, benefits (icon, title, text), steps (text). All text in Arabic and English.
 - **Lead** (new shape; saved later): name, phone (local 11-digit form), interest (`online-coaching` here; 010 adds more), page language. Status, note and dates belong to the admin panel work.
 
@@ -193,8 +226,9 @@ A visitor taps "Online coaching" / "أونلاين كوتشينج" in the header
 - **SC-002**: 100% of valid Egyptian mobile numbers written in the listed formats are accepted and stored as the same 11 digits; numbers that are too short, too long or not starting 01 are always rejected.
 - **SC-003**: Changing the price once updates both languages with zero code changes.
 - **SC-004**: The whole form can be completed, corrected and sent with a keyboard alone and with a screen reader, in both languages.
-- **SC-005**: The section matches the approved screens at desktop and phone widths in both languages, with no sideways scrolling from 320 px up, and passes a WCAG 2.1 AA check.
+- **SC-005**: The section matches the approved screens at desktop and phone widths in both languages, with no sideways scrolling from 320 px up, and passes a WCAG 2.1 AA check. The app badges have no approved screen; they match their description in the Design section.
 - **SC-006**: The page still becomes interactive within ~3 s on a mid-range Android phone over 4G.
+- **SC-007**: From the section or the footer, a visitor reaches the app's page in their store in one tap, in both languages. Adding or emptying a store link changes both places with zero code changes.
 
 ## Assumptions
 
@@ -204,4 +238,5 @@ A visitor taps "Online coaching" / "أونلاين كوتشينج" in the header
 - Clients outside Egypt are not served by the form for now (Egyptian mobiles only); they can use WhatsApp.
 - The interest value `online-coaching` follows the brief. The planned `leads` table in `/docs/architecture.md` lists values with underscores (`personal_training`); the two are lined up when that table is built.
 - Server-side validation, rate limiting and access rules for leads arrive with saving (admin-panel work); the shared lead rules are written now so the server can use the same ones.
-- Dependencies: gym info (WhatsApp number) from 001; 004's Transformations section for placement.
+- The Arabic wording that tells screen readers a badge opens the store is proposed here for the user to approve.
+- Dependencies: gym info (WhatsApp number, store links) from 001; 004's Transformations section for placement.

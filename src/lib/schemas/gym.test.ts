@@ -1,5 +1,5 @@
 import gym from '../mock/gym.json';
-import { gymInfoSchema, openingHoursSchema, womenOnlySessionSchema } from './gym';
+import { appsSchema, gymInfoSchema, openingHoursSchema, womenOnlySessionSchema } from './gym';
 
 const days = { en: 'Friday', ar: 'الجمعة' };
 
@@ -18,6 +18,31 @@ describe('gymInfoSchema', () => {
 
   it('accepts an empty women-only list', () => {
     expect(gymInfoSchema.safeParse({ ...gym, womenOnlyHours: [] }).success).toBe(true);
+  });
+});
+
+describe('appsSchema', () => {
+  const appStoreUrl = 'https://apps.apple.com/app/id6846859378';
+  const googlePlayUrl = 'https://play.google.com/store/apps/details?id=com.um.point1coaching';
+
+  it('has both stores in the mock data', () => {
+    expect(gymInfoSchema.parse(gym).apps).toEqual({ appStoreUrl, googlePlayUrl });
+  });
+
+  it('treats a missing or empty link as not set', () => {
+    expect(appsSchema.parse({}).googlePlayUrl).toBeUndefined();
+    const apps = appsSchema.parse({ appStoreUrl, googlePlayUrl: '' });
+    expect(apps.appStoreUrl).toBe(appStoreUrl);
+    expect(apps.googlePlayUrl).toBeUndefined();
+  });
+
+  it.each([
+    ['the stores swapped', { appStoreUrl: googlePlayUrl, googlePlayUrl: appStoreUrl }],
+    ['a link that is not secure', { appStoreUrl: 'http://apps.apple.com/app/id6846859378' }],
+    ['another site', { googlePlayUrl: 'https://play.google.com.example.com/store' }],
+    ['text that is not a link', { appStoreUrl: 'soon' }],
+  ])('rejects %s', (_, apps) => {
+    expect(appsSchema.safeParse(apps).success).toBe(false);
   });
 });
 

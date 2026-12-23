@@ -20,6 +20,11 @@
   - "أهلاً Point 1! عندي اهتمام بـالأونلاين كوتشينج، ممكن تفاصيل أكتر؟"
 - The services strip is unchanged (its tiles are fixed for v1).
 
+## App badges (added 2026-12-23)
+
+- `<AppBadges apps={gym.apps} />` in `src/components/`, used by the section (with `showTitle`) and by `SiteFooter`. It renders nothing when no link is set; callers don't check. While gym info loads, the section holds the row's space; the footer doesn't.
+- Artwork: `src/assets/badges/`, one file per store and language. Never edit the files; sources are in that folder's README.
+
 ## Header
 
 - The section menu folds behind its button below 960 px (was 900 px). Any feature that adds a menu item must check that the row still fits at 960 px in English.

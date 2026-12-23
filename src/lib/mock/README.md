@@ -15,3 +15,5 @@ includes" perks. `offers.json` refers to plans by `planId`; `mockData.test.ts` c
 
 `onlineCoaching.json` (012): the online coaching section. `monthlyPrice` is the only place that price lives
 (1,500, confirmed 2026-12-22).
+
+`gym.json` → `apps` (012): the coaching app's real store links. Clear one (`""`) to hide its badge everywhere.

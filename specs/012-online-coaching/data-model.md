@@ -18,6 +18,17 @@
 
 Later: an admin-editable record. Its table needs a migration and RLS (public read, admin write).
 
+## GymInfo.apps (added 2026-12-23)
+
+`src/lib/schemas/gym.ts`, in the gym info record (001). Mock: `src/lib/mock/gym.json`.
+
+| Field | Type | Rules |
+|---|---|---|
+| `appStoreUrl` | link, optional | `https`, on `apps.apple.com`. Empty text counts as not set |
+| `googlePlayUrl` | link, optional | `https`, on `play.google.com`. Empty text counts as not set |
+
+A store without a link shows no badge. RLS later: as the rest of gym info (public read, admin write).
+
 ## Lead
 
 `src/lib/schemas/lead.ts`. One set of rules for the form, `submitLead`, and later the server.

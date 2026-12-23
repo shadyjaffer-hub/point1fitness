@@ -1,6 +1,8 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
+import { AppBadges } from '../../../components/AppBadges';
 import { LeadForm } from '../../../components/lead-form/LeadForm';
+import { useGymInfo } from '../../../hooks/useGymInfo';
 import { isOnlineCoachingAbsent, useOnlineCoaching } from '../../../hooks/useOnlineCoaching';
 import { localize } from '../../../lib/schemas/localized';
 import { useOfferFormat } from '../offers/useOfferFormat';
@@ -12,8 +14,9 @@ import styles from './OnlineCoaching.module.css';
 /**
  * Online coaching, right after Transformations (specs/012-online-coaching). What it is and what it
  * costs come from the content record (admin-editable later); the form is the shared lead form.
- * The source order is the phone's: intro and price, form, then benefits and steps. Loading holds
- * the space; with no content the section isn't rendered and useMenuSections hides its links.
+ * The source order is the phone's: intro and price, form, then benefits, steps and the app badges
+ * (whose links come from the gym info). Loading holds the space; with no content the section isn't
+ * rendered and useMenuSections hides its links.
  */
 export function OnlineCoaching() {
   const { t } = useTranslation();
@@ -21,6 +24,7 @@ export function OnlineCoaching() {
   const headingId = useId();
   const query = useOnlineCoaching();
   const { data } = query;
+  const gym = useGymInfo();
 
   if (isOnlineCoachingAbsent(query)) return null;
 
@@ -68,6 +72,12 @@ export function OnlineCoaching() {
             <div>
               <Benefits benefits={data.benefits} language={language} />
               <Steps steps={data.steps} language={language} />
+              {gym.isPending && <div className={styles.appsLoading} />}
+              {gym.data && (
+                <div className={styles.apps}>
+                  <AppBadges apps={gym.data.apps} showTitle />
+                </div>
+              )}
             </div>
           </>
         )}

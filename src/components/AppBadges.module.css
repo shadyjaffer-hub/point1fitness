@@ -1,0 +1,27 @@
+/*
+ * The stores' official badges, unmodified: size only, no colours, borders or effects. The gap is
+ * more than the clear space both stores ask for (a quarter of the badge height, 12px).
+ */
+.title {
+  margin-block-end: 0.75rem;
+  font-weight: 700;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: block;
+}
+
+.badge {
+  display: block;
+  inline-size: auto;
+  block-size: 3rem;
+}
