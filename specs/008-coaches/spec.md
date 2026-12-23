@@ -10,6 +10,12 @@
 
 **Input**: User description: "008 Coaches: "Meet the team" section with each coach's photo, name and role, in English and Arabic, as designed in design/landing-v2"
 
+## Clarifications
+
+### Session 2026-12-23
+
+- Q: Are the four coaches in the design the studio's real team? → A: No. They ship as sample content for now; the real team replaces them later as a data change.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - See who will coach me (Priority: P1)
@@ -116,7 +122,7 @@ A visitor who wants to know who works at the studio taps "Coaches" / "الكوت
 
 ## Assumptions
 
-- The four coaches in the design are treated as sample content and shown unmarked, as the sample members were in 004. Whether they are the studio's real coaches is not confirmed. Real names, roles and photos are a data change.
+- The four coaches in the design are sample content (Clarifications), shown unmarked, as the sample members were in 004. The studio's real names, roles and photos MUST replace them before the site is promoted; that is a data change, outside this feature.
 - No coach photos are available yet, so the section ships with plain frames. Each coach agrees to their photo being published before it is added; that agreement is kept outside the site.
 - The label and headline are fixed interface text, as in 004; only the coaches themselves are content.
 - The design has no tablet screen. Two per row is used there so that names and roles keep enough room.
