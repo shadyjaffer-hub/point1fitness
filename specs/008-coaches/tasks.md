@@ -33,7 +33,7 @@ description: "Task list for 008 Coaches"
 - [ ] T002 [P] Create `coachSchema`, `coachesSchema` and the `Coach` type in `src/lib/schemas/coaches.ts`, with `Coach.id`, `Coach.name`, `Coach.role`, `Coach.photo` and the list rules each as defined in `specs/008-coaches/data-model.md` → Coach; `Coach.photo` reuses `photoSchema` from `src/lib/schemas/photo.ts` (FR-010)
 - [ ] T003 [P] Create `src/lib/mock/coaches.json` with the four sample coaches in data-model.md → Mock values, no photos, and add a note to `src/lib/mock/README.md` that they are samples the real team must replace before the site is promoted (FR-006)
 - [ ] T004 Add `coaches` to `src/lib/api/queryKeys.ts`, `fetchCoaches()` in `src/lib/api/coaches.ts` and `useCoaches()` with `isCoachesAbsent()` in `src/hooks/useCoaches.ts`, following the transformations files (contracts/coaches.md → Content; research §6)
-- [ ] T005 Tests in `src/lib/schemas/coaches.test.ts`: the mock parses; photo optional; empty list accepted; empty name or role, a missing language, empty id, unknown key, duplicate ids, and `//` and `/\` photo addresses rejected
+- [ ] T005 Tests in `src/lib/schemas/coaches.test.ts`: the mock parses; photo optional; empty list accepted; empty name or role, a role with a line break, a missing language, empty id, unknown key, duplicate ids, and `//` and `/\` photo addresses rejected
 
 **Checkpoint**: `useCoaches()` returns the four sample coaches
 
@@ -62,7 +62,7 @@ description: "Task list for 008 Coaches"
 
 **Independent Test**: Both menu links scroll to the section in both languages; with no coaches the item is gone from both
 
-- [ ] T012 [P] [US2] Move the menu-row breakpoint from 960 px to 1024 px in `src/layouts/public/SiteHeader.module.css` (`min-width: 1024px`, `max-width: 1023px`) and update its comment and the doc comment in `src/layouts/public/SiteHeader.tsx` (FR-009; research §4)
+- [ ] T012 [P] [US2] Move the menu-row breakpoint from 960 px to 1024 px in `src/layouts/public/SiteHeader.module.css` (`min-width: 1024px`, `max-width: 1023px`) and update its comment and the doc comment in `src/layouts/public/SiteHeader.tsx`; update the header line in `specs/012-online-coaching/contracts/online-coaching.md` to 1024 px, pointing to `specs/008-coaches/contracts/coaches.md` → Header (FR-009; research §4)
 - [ ] T013 [US2] Add `sections.coaches` to both `src/i18n/*/common.json`, register `coaches` after `women-only` in `PAGE_SECTIONS` in `src/routes/public/sections.ts`, and update that file's comments (FR-009; data-model.md → Section registry)
 - [ ] T014 [US2] Leave the item out in `src/routes/public/useMenuSections.ts` when `isCoachesAbsent`, updating its comment; tests in `src/routes/public/useMenuSections.test.tsx` for order, loading, loaded, empty, failed, and back after a successful retry (FR-009)
 
@@ -73,8 +73,8 @@ description: "Task list for 008 Coaches"
 ## Phase 5: Polish & Cross-Cutting Concerns
 
 - [ ] T015 Run `npm test`, `npm run lint`, `npm run format:check` and `npm run build`; fix everything; compare the home-page chunk sizes with T001 (SC-005)
-- [ ] T016 Run `specs/008-coaches/quickstart.md` checks 1–8 in a browser in both languages and compare with `specs/008-coaches/design/`: section at 320, 390, 768, 900, 920 and 1280 px, header at 1023 and 1024 px, temporary photo and broken photo; undo every temporary edit to `src/lib/mock/coaches.json` (FR-005–FR-009, FR-012–FR-014, SC-001–SC-005)
-- [ ] T017 Set 008 to `In review` in `docs/features.md` and go through `docs/code-review-checklist.md` against the spec, confirming nothing outside scope was built (FR-004, FR-015)
+- [ ] T016 Run `specs/008-coaches/quickstart.md` checks 1–9 in a browser in both languages and compare with `specs/008-coaches/design/`: section at 320, 390, 768, 900, 920 and 1280 px, header at 1023 and 1024 px, and at 1024 px with a visible 17 px scrollbar in English (one row), page interactive within ~3 s with 4G and mid-range phone throttling on the production build, temporary photo and broken photo; undo every temporary edit to `src/lib/mock/coaches.json` (FR-005–FR-009, FR-012–FR-014, SC-001–SC-005)
+- [ ] T017 Set 008 to `In review` in `docs/features.md`, add a line to its "Later" list that the sample coaches must be replaced with the real team before the site is promoted, and go through `docs/code-review-checklist.md` against the spec, confirming nothing outside scope was built (FR-004, FR-015)
 
 ---
 

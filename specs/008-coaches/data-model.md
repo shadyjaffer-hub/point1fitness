@@ -10,7 +10,7 @@ When Supabase arrives this becomes the `team_members` table in `docs/architectur
 |---|---|---|
 | `id` | string | non-empty; unique within the list |
 | `name` | `LocalizedText` | both languages, non-empty |
-| `role` | `LocalizedText` | both languages, non-empty; free text, one line |
+| `role` | `LocalizedText` | both languages, non-empty; free text with no line breaks (rejected); may wrap on screen |
 | `photo` | `Photo` \| absent | shared `photoSchema`; absent = plain frame |
 
 Strict object: an unknown key (such as `foto`) is rejected instead of silently showing an empty frame.

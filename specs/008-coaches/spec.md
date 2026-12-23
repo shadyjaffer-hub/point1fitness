@@ -109,7 +109,7 @@ A visitor who wants to know who works at the studio taps "Coaches" / "الكوت
 
 ### Key Entities
 
-- **Coach** (new; later admin-editable): a stable identifier; name in Arabic and English; role in Arabic and English (free text, one line); an optional photo with alternative text in Arabic and English. Display order is list order. It is public marketing content and is not linked to a coach's login account.
+- **Coach** (new; later admin-editable): a stable identifier; name in Arabic and English; role in Arabic and English (free text with no line breaks; it may wrap on screen); an optional photo with alternative text in Arabic and English. Display order is list order. It is public marketing content and is not linked to a coach's login account.
 
 ## Success Criteria *(mandatory)*
 
